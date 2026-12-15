@@ -9,47 +9,48 @@ import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
 // Pages
+import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
-import RegexTester from "./pages/RegexTester";
-import NotFound from "./pages/NotFound";
-import ColorPaletteTool from "./pages/ColorPaletteTool";
-import ApiHub from "./pages/ApiHub";
-import AiHub from "./pages/AiHub";
-import Login from "./pages/Login";
-import Profile from "./pages/Profile";
-import ApiVault from "./pages/ApiVault";
-import DeveloperTools from "./pages/DeveloperTools";
-import WebTools from "./pages/WebTools";
-import DevPerks from "./pages/DevPerks";
-import DeveloperApis from "./pages/DeveloperApis";
-import FlexboxPlayground from "./pages/FlexboxPlayground";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Documentation from "./pages/Documentation";
-import TermsOfService from "./pages/TermsOfService";
-import CssFormatter from "./pages/CssFormatter";
-import HtmlValidator from "./pages/HtmlValidator";
-import JavascriptMinifier from "./pages/JavascriptMinifier";
-import GridGenerator from "./pages/GridGenerator";
-import JsonFormatter from "./pages/JsonFormatter";
-import CssAnimationGenerator from "./pages/CssAnimationGenerator";
-import HttpStatusCodes from "./pages/HttpStatusCodes";
-import MarkdownPreview from "./pages/MarkdownPreview";
-import MetaTagGenerator from "./pages/MetaTagGenerator";
-import ScrollbarCustomizer from "./pages/ScrollbarCustomizer";
-import HtmlToJsxConverter from "./pages/HtmlToJsxConverter";
-import Base64EncoderDecoder from "./pages/Base64EncoderDecoder";
-import ButtonGenerator from "./pages/ButtonGenerator";
-import SvgWaveGenerator from "./pages/SvgWaveGenerator";
-import CssGradientGenerator from "./pages/CssGradientGenerator";
-import BoxShadowGenerator from "./pages/BoxShadowGenerator";
-import TextShadowGenerator from "./pages/TextShadowGenerator";
-import BorderRadiusGenerator from "./pages/BorderRadiusGenerator";
-import UuidGenerator from "./pages/UuidGenerator";
-import TextCaseConverter from "./pages/TextCaseConverter";
-import LoremIpsumGenerator from "./pages/LoremIpsumGenerator";
-import SeoAnalyzer from "./pages/SeoAnalyzer";
-import CssFloatHelper from "./pages/CssFloatHelper";
-import CssPositioningTool from "./pages/CssPositioningTool";
+const RegexTester = lazy(() => import("./pages/RegexTester"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ColorPaletteTool = lazy(() => import("./pages/ColorPaletteTool"));
+const ApiHub = lazy(() => import("./pages/ApiHub"));
+const AiHub = lazy(() => import("./pages/AiHub"));
+const Login = lazy(() => import("./pages/Login"));
+const Profile = lazy(() => import("./pages/Profile"));
+const ApiVault = lazy(() => import("./pages/ApiVault"));
+const DeveloperTools = lazy(() => import("./pages/DeveloperTools"));
+const WebTools = lazy(() => import("./pages/WebTools"));
+const DevPerks = lazy(() => import("./pages/DevPerks"));
+const DeveloperApis = lazy(() => import("./pages/DeveloperApis"));
+const FlexboxPlayground = lazy(() => import("./pages/FlexboxPlayground"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Documentation = lazy(() => import("./pages/Documentation"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const CssFormatter = lazy(() => import("./pages/CssFormatter"));
+const HtmlValidator = lazy(() => import("./pages/HtmlValidator"));
+const JavascriptMinifier = lazy(() => import("./pages/JavascriptMinifier"));
+const GridGenerator = lazy(() => import("./pages/GridGenerator"));
+const JsonFormatter = lazy(() => import("./pages/JsonFormatter"));
+const CssAnimationGenerator = lazy(() => import("./pages/CssAnimationGenerator"));
+const HttpStatusCodes = lazy(() => import("./pages/HttpStatusCodes"));
+const MarkdownPreview = lazy(() => import("./pages/MarkdownPreview"));
+const MetaTagGenerator = lazy(() => import("./pages/MetaTagGenerator"));
+const ScrollbarCustomizer = lazy(() => import("./pages/ScrollbarCustomizer"));
+const HtmlToJsxConverter = lazy(() => import("./pages/HtmlToJsxConverter"));
+const Base64EncoderDecoder = lazy(() => import("./pages/Base64EncoderDecoder"));
+const ButtonGenerator = lazy(() => import("./pages/ButtonGenerator"));
+const SvgWaveGenerator = lazy(() => import("./pages/SvgWaveGenerator"));
+const CssGradientGenerator = lazy(() => import("./pages/CssGradientGenerator"));
+const BoxShadowGenerator = lazy(() => import("./pages/BoxShadowGenerator"));
+const TextShadowGenerator = lazy(() => import("./pages/TextShadowGenerator"));
+const BorderRadiusGenerator = lazy(() => import("./pages/BorderRadiusGenerator"));
+const UuidGenerator = lazy(() => import("./pages/UuidGenerator"));
+const TextCaseConverter = lazy(() => import("./pages/TextCaseConverter"));
+const LoremIpsumGenerator = lazy(() => import("./pages/LoremIpsumGenerator"));
+const SeoAnalyzer = lazy(() => import("./pages/SeoAnalyzer"));
+const CssFloatHelper = lazy(() => import("./pages/CssFloatHelper"));
+const CssPositioningTool = lazy(() => import("./pages/CssPositioningTool"));
 
 const queryClient = new QueryClient();
 
@@ -61,6 +62,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <AuthProvider>
+            <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/tools/regex-tester" element={<RegexTester />} />
@@ -119,6 +121,7 @@ const App = () => (
               
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
