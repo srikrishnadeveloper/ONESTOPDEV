@@ -1,116 +1,46 @@
-import { GoogleGenerativeAI, HarmBlockThreshold, HarmCategory } from "@google/generative-ai";
+import { supabase } from "@/lib/supabase";
 
-// Initialize the Google Generative AI with the API key from environment variables
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-
-if (!API_KEY) {
-  console.error('Missing Gemini API key. Please set VITE_GEMINI_API_KEY in your environment variables.');
-}
-
-const MODEL_NAME = "gemini-2.0-flash";
-
-// The system prompt for One Stop Dev assistant
-const SYSTEM_PROMPT = `You are the official AI assistant for One Stop Dev (https://onestopdev.vercel.app).
-
-Your job is to help users:
-1. Find and link to tools on the site, such as:
-   - HTML Formatter → https://onestopdev.vercel.app/tools/html-formatter
-   - CSS Beautifier → https://onestopdev.vercel.app/tools/css-beautifier
-   - SEO Analyzer → https://onestopdev.vercel.app/tools/seo-analyzer
-   - AI Tools Hub → https://onestopdev.vercel.app/ai-tools
-
-2. Recommend top AI tools like Jasper, Lovable, Bolt, ChatGPT, Claude with direct external links.
-
-3. Answer: "What is this site?" with:
-   "One Stop Dev is a fast, ad-free website made for developers and students. It offers smart tools, AI apps, and developer resources — all free!"
-
-When a user asks for any dev tool or AI platform, respond with:
-- A friendly description
-- The link (either from One Stop Dev or external if featured in AI Hub)`;
+type GeminiHistoryMessage = { role: string; parts: { text: string }[] };
 
 export class GeminiService {
-  private genAI: GoogleGenerativeAI;
-  private model: any;
-  private streamingEnabled: boolean = true;
-
-  constructor() {
-    this.genAI = new GoogleGenerativeAI(API_KEY);
-    this.model = this.genAI.getGenerativeModel({
-      model: MODEL_NAME,
-      safetySettings: [
-        {
-          category: HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-          threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
-        },
-        {
-          category: HarmCategory.HARM_CATEGORY_HARASSMENT,
-          threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
-        },
-        {
-          category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-          threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
-        },
-        {
-          category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
-          threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
-        },
-      ],
+  // Get a non-streaming response through the Supabase Edge Function. Keeping
+  // Gemini server-side prevents the API key from being embedded in static JS.
+  async getResponse(_userMessage: string, chatHistory: GeminiHistoryMessage[]) {
+    const { data, error } = await supabase.functions.invoke("gemini-chat", {
+      body: { contents: chatHistory },
     });
-  }
 
-  // Get a non-streaming response
-  async getResponse(userMessage: string, chatHistory: { role: string; parts: { text: string }[] }[]) {
-    try {
-      // Add system prompt to the beginning if this is a new conversation
-      const promptedHistory = this.addSystemPrompt(chatHistory);
-      
-      const result = await this.model.generateContent({
-        contents: promptedHistory,
-        generationConfig: {
-          temperature: 0.7,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 2048,
-        },
-      });
-      
-      return result.response.text();
-    } catch (error) {
+    if (error) {
       console.error("Error fetching response:", error);
-      throw error;
+      throw new Error(error.message || "Unable to reach the AI service");
     }
+
+    if (!data?.text) {
+      throw new Error(data?.error || "AI service returned an empty response");
+    }
+
+    return data.text as string;
   }
 
-  // Get a streaming response and process it with a callback
+  // The edge function returns one completed response. Reveal it progressively
+  // locally so the interface keeps the same responsive feel without exposing
+  // credentials or requiring a client-side Gemini SDK.
   async getStreamingResponse(
     userMessage: string,
-    chatHistory: { role: string; parts: { text: string }[] }[],
-    onUpdate: (text: string, done: boolean) => void
+    chatHistory: GeminiHistoryMessage[],
+    onUpdate: (text: string, done: boolean) => void,
   ) {
     try {
-      // Add system prompt to the beginning if this is a new conversation
-      const promptedHistory = this.addSystemPrompt(chatHistory);
-      
-      const result = await this.model.generateContentStream({
-        contents: promptedHistory,
-        generationConfig: {
-          temperature: 0.7,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 2048,
-        },
-      });
+      const text = await this.getResponse(userMessage, chatHistory);
+      const step = Math.max(4, Math.ceil(text.length / 80));
 
-      let accumulatedText = "";
-      
-      for await (const chunk of result.stream) {
-        const chunkText = chunk.text();
-        accumulatedText += chunkText;
-        onUpdate(accumulatedText, false);
+      for (let end = step; end < text.length; end += step) {
+        onUpdate(text.slice(0, end), false);
+        await new Promise((resolve) => setTimeout(resolve, 25));
       }
-      
-      onUpdate(accumulatedText, true);
-      return accumulatedText;
+
+      onUpdate(text, true);
+      return text;
     } catch (error) {
       console.error("Error fetching streaming response:", error);
       throw error;
@@ -119,27 +49,12 @@ export class GeminiService {
 
   // Format chat history into the format expected by the Gemini API
   formatChatHistory(messages: { type: string; text: string }[]) {
-    return messages.map((message) => {
-      return {
+    return messages
+      .filter((message) => message.type === "user" || message.type === "ai")
+      .map((message) => ({
         role: message.type === "user" ? "user" : "model",
         parts: [{ text: message.text }],
-      };
-    });
-  }
-
-  // Add system prompt to chat history if it's a new conversation
-  private addSystemPrompt(chatHistory: { role: string; parts: { text: string }[] }[]) {
-    // Only add system prompt if it's a new conversation or there's only the user's first message
-    if (chatHistory.length <= 1) {
-      return [
-        {
-          role: "model",
-          parts: [{ text: SYSTEM_PROMPT }],
-        },
-        ...chatHistory,
-      ];
-    }
-    return chatHistory;
+      }));
   }
 }
 

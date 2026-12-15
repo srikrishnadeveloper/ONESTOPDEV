@@ -121,14 +121,12 @@ src/
    VITE_SUPABASE_URL=your_supabase_project_url
    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
    
-   # Google Gemini AI Configuration  
-   VITE_GEMINI_API_KEY=your_gemini_api_key
    ```
    
    **⚠️ Important Security Notes:**
    - Never commit `.env.local` to version control
    - Keep your API keys secure and private
-   - Use environment variables in production deployments
+   - Do **not** use a `VITE_GEMINI_API_KEY`; `VITE_` variables are embedded in public browser bundles
 
 4. **Supabase Setup**
    
@@ -136,6 +134,12 @@ src/
    - Create a new project at [supabase.com](https://supabase.com)
    - Enable GitHub OAuth in Authentication settings
    - Create necessary tables for API vault functionality
+   - Configure the Gemini secret and deploy the proxy function:
+     ```bash
+     supabase secrets set GEMINI_API_KEY=your_gemini_api_key
+     supabase functions deploy gemini-chat
+     ```
+   - Optional: set `ALLOWED_ORIGINS` to a comma-separated list of deployed frontend origins if they differ from `https://onestopdev.vercel.app`
 
 5. **Start the development server**
    ```bash

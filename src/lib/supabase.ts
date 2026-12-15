@@ -19,6 +19,6 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 });
 
 // Debug log to verify initialization (remove in production)
-if (process.env.NODE_ENV === 'development') {
+if (import.meta.env.DEV) {
   console.log('Supabase client initialized successfully');
 }
