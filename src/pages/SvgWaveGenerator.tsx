@@ -13,6 +13,11 @@ import { useDebounce } from "@/hooks/useDebounce";
 import WebToolCard from "@/components/WebToolCard";
 import { LucideIcon } from "lucide-react";
 
+const sanitizeHexColor = (value: string, fallback: string) => {
+  const trimmed = value.trim();
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmed) ? trimmed : fallback;
+};
+
 // SVG Wave Generator Tool Component
 const SvgWaveGenerator = () => {
   // Toast for notifications
@@ -94,6 +99,9 @@ const SvgWaveGenerator = () => {
         break;
     }
     
+    const safePrimaryColor = sanitizeHexColor(debouncedPrimaryColor, "#4c1d95");
+    const safeSecondaryColor = sanitizeHexColor(debouncedSecondaryColor, "#8b5cf6");
+
     // Create gradient ID
     const gradientId = `wave-gradient-${Math.random().toString(36).substring(2, 11)}`;
     
@@ -104,8 +112,8 @@ const SvgWaveGenerator = () => {
     const code = `<svg width="100%" height="100%" viewBox="${viewBox}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${debouncedPrimaryColor}" />
-      <stop offset="100%" stop-color="${debouncedSecondaryColor}" />
+      <stop offset="0%" stop-color="${safePrimaryColor}" />
+      <stop offset="100%" stop-color="${safeSecondaryColor}" />
     </linearGradient>
   </defs>
   <g transform="${transform}">

@@ -99,25 +99,44 @@ const RegexTester = () => {
     }
   }, [pattern, flags, testString]);
 
+  const escapeHtml = (value: string) => value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
   const highlightMatches = () => {
-    if (!pattern || error || !matches.length) {
-      return testString;
+    if (!pattern || error) {
+      return escapeHtml(testString);
     }
 
-    let highlightedText = testString;
     try {
-      // This is a simple implementation. For a more robust solution, consider libraries like highlight.js
-      const regex = new RegExp(pattern, flags);
-      highlightedText = testString.replace(
-        regex,
-        (match) => `<mark class="bg-green-300 dark:bg-green-700">${match}</mark>`
-      );
-    } catch (err) {
-      // If there's an issue with the regex, just return the original string
-      return testString;
-    }
+      const effectiveFlags = flags.includes("g") ? flags : `${flags}g`;
+      const regex = new RegExp(pattern, effectiveFlags);
+      let highlightedText = "";
+      let lastIndex = 0;
+      let match: RegExpExecArray | null;
 
-    return highlightedText;
+      while ((match = regex.exec(testString)) !== null) {
+        highlightedText += escapeHtml(testString.slice(lastIndex, match.index));
+        highlightedText += `<mark class="bg-green-300 dark:bg-green-700">${escapeHtml(match[0])}</mark>`;
+        lastIndex = match.index + match[0].length;
+
+        if (match[0] === "") {
+          highlightedText += escapeHtml(testString.charAt(lastIndex));
+          lastIndex += 1;
+          regex.lastIndex = lastIndex;
+        }
+
+        if (!flags.includes("g")) break;
+      }
+
+      highlightedText += escapeHtml(testString.slice(lastIndex));
+      return highlightedText;
+    } catch {
+      return escapeHtml(testString);
+    }
   };
 
   return (
