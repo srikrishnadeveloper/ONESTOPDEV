@@ -99,32 +99,29 @@ const RegexTester = () => {
     }
   }, [pattern, flags, testString]);
 
-  const escapeHtml = (value: string) => value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-  const highlightMatches = () => {
+  const highlightSegments = (): Array<{ text: string; matched: boolean }> => {
     if (!pattern || error) {
-      return escapeHtml(testString);
+      return [{ text: testString, matched: false }];
     }
 
     try {
       const effectiveFlags = flags.includes("g") ? flags : `${flags}g`;
       const regex = new RegExp(pattern, effectiveFlags);
-      let highlightedText = "";
+      const segments: Array<{ text: string; matched: boolean }> = [];
       let lastIndex = 0;
       let match: RegExpExecArray | null;
 
       while ((match = regex.exec(testString)) !== null) {
-        highlightedText += escapeHtml(testString.slice(lastIndex, match.index));
-        highlightedText += `<mark class="bg-green-300 dark:bg-green-700">${escapeHtml(match[0])}</mark>`;
+        if (match.index > lastIndex) {
+          segments.push({ text: testString.slice(lastIndex, match.index), matched: false });
+        }
+        segments.push({ text: match[0], matched: true });
         lastIndex = match.index + match[0].length;
 
         if (match[0] === "") {
-          highlightedText += escapeHtml(testString.charAt(lastIndex));
+          if (lastIndex < testString.length) {
+            segments.push({ text: testString.charAt(lastIndex), matched: false });
+          }
           lastIndex += 1;
           regex.lastIndex = lastIndex;
         }
@@ -132,10 +129,12 @@ const RegexTester = () => {
         if (!flags.includes("g")) break;
       }
 
-      highlightedText += escapeHtml(testString.slice(lastIndex));
-      return highlightedText;
+      if (lastIndex < testString.length) {
+        segments.push({ text: testString.slice(lastIndex), matched: false });
+      }
+      return segments.length > 0 ? segments : [{ text: testString, matched: false }];
     } catch {
-      return escapeHtml(testString);
+      return [{ text: testString, matched: false }];
     }
   };
 
@@ -211,10 +210,13 @@ const RegexTester = () => {
             <div className="glass-card p-6 rounded-xl">
               <h3 className="font-medium mb-4">Matches</h3>
               <div className="p-4 bg-muted/50 border rounded-md overflow-auto">
-                <div
-                  dangerouslySetInnerHTML={{ __html: highlightMatches() }}
-                  className="whitespace-pre-wrap mb-4"
-                />
+                <div className="whitespace-pre-wrap mb-4">
+                  {highlightSegments().map((segment, index) => segment.matched ? (
+                    <mark key={index} className="bg-green-300 dark:bg-green-700">{segment.text}</mark>
+                  ) : (
+                    <span key={index}>{segment.text}</span>
+                  ))}
+                </div>
 
                 {pattern && !error && (
                   <>
