@@ -24,6 +24,7 @@ import {
 import AiToolCard from "@/components/ai/AiToolCard";
 import { aiToolsData } from "@/data/aiToolsData";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 
 type Category = 
   | "All Categories"
@@ -43,25 +44,43 @@ type SortOption = "Most Popular" | "Newest" | "Alphabetical";
 
 const AiHub = () => {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<Category>("All Categories");
   const [selectedPricing, setSelectedPricing] = useState<PricingModel>("All Pricing");
   const [sortBy, setSortBy] = useState<SortOption>("Most Popular");
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const isLoggedIn = !!user;
   const [showFilters, setShowFilters] = useState(false);
   
   useEffect(() => {
-    const userLoggedIn = localStorage.getItem("userLoggedIn") === "true";
-    setIsLoggedIn(userLoggedIn);
-    
-    if (userLoggedIn) {
-      const savedFavorites = localStorage.getItem("aiToolFavorites");
-      if (savedFavorites) {
-        setFavorites(JSON.parse(savedFavorites));
+    if (!user) {
+      setFavorites([]);
+      return;
+    }
+
+    const favoritesKey = `aiToolFavorites:${user.id}`;
+    let savedFavorites = localStorage.getItem(favoritesKey);
+
+    // One-time migration from the legacy global key, without sharing one
+    // browser's favorites across different authenticated accounts.
+    if (!savedFavorites) {
+      const legacyFavorites = localStorage.getItem("aiToolFavorites");
+      if (legacyFavorites) {
+        localStorage.setItem(favoritesKey, legacyFavorites);
+        localStorage.removeItem("aiToolFavorites");
+        savedFavorites = legacyFavorites;
       }
     }
-  }, []);
+
+    try {
+      const parsed = savedFavorites ? JSON.parse(savedFavorites) : [];
+      setFavorites(Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []);
+    } catch {
+      localStorage.removeItem(favoritesKey);
+      setFavorites([]);
+    }
+  }, [user]);
 
   const filteredTools = aiToolsData.filter(tool => {
     const matchesSearch = 
@@ -105,7 +124,7 @@ const AiHub = () => {
         ? prev.filter(id => id !== toolId)
         : [...prev, toolId];
       
-      localStorage.setItem("aiToolFavorites", JSON.stringify(newFavorites));
+      if (user) localStorage.setItem(`aiToolFavorites:${user.id}`, JSON.stringify(newFavorites));
       
       return newFavorites;
     });
