@@ -81,8 +81,8 @@ const CssFormatter = () => {
         // Minify CSS: remove comments, newlines, and excess whitespace
         return css
           .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
-          .replace(/([^0-9a-zA-Z\.#])\s+/g, '$1') // Remove space after some characters
-          .replace(/\s([^0-9a-zA-Z\.#]+)/g, '$1') // Remove space before some characters
+          .replace(/([^0-9a-zA-Z.#])\s+/g, '$1') // Remove space after some characters
+          .replace(/\s([^0-9a-zA-Z.#]+)/g, '$1') // Remove space before some characters
           .replace(/;}/g, '}') // Remove unnecessary semicolons
           .replace(/\n/g, '') // Remove new lines
           .replace(/\s+/g, ' ') // Convert multiple spaces to single space
@@ -90,7 +90,7 @@ const CssFormatter = () => {
       } else {
         // Format CSS for readability
         // Step 1: Normalize whitespace and remove comments
-        let normalized = css
+        const normalized = css
           .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
           .replace(/[\n\r]/g, '') // Remove all newlines
           .replace(/\s+/g, ' ') // Normalize spaces

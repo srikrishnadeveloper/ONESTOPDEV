@@ -14,6 +14,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Globe, Send, Copy, Trash2, Plus, X, ChevronRight, ChevronDown, AlertCircle, Clock, FileJson, Code, Server } from "lucide-react";
 import { cn } from "@/lib/utils";
+import * as LucideIcons from "lucide-react";
 import { webTools } from "@/data/webToolsData";
 import { useNavigate } from "react-router-dom";
 import { Light as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -65,7 +66,7 @@ const ApiRequestTester = () => {
   const [isBodyValid, setIsBodyValid] = useState<boolean>(true);
 
   // Response state
-  const [response, setResponse] = useState<any>(null);
+  const [response, setResponse] = useState<unknown>(null);
   const [responseHeaders, setResponseHeaders] = useState<Record<string, string>>({});
   const [statusCode, setStatusCode] = useState<number | null>(null);
   const [responseTime, setResponseTime] = useState<number | null>(null);
@@ -256,11 +257,12 @@ const ApiRequestTester = () => {
       } catch (e) {
         setResponse("No response body");
       }
-    } catch (err: any) {
-      setError(err.message || "An error occurred while sending the request");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "An error occurred while sending the request";
+      setError(message);
       toast({
         title: "Request Failed",
-        description: err.message || "Failed to send request",
+        description: message,
         variant: "destructive"
       });
     } finally {
@@ -285,7 +287,7 @@ const ApiRequestTester = () => {
   };
 
   // Format JSON for display
-  const formatJson = (json: any): string => {
+  const formatJson = (json: unknown): string => {
     return typeof json === "object" ? JSON.stringify(json, null, 2) : json;
   };
 
@@ -294,7 +296,7 @@ const ApiRequestTester = () => {
     if (code === null) return null;
 
     let color = "bg-gray-500";
-    let textColor = "text-white";
+    const textColor = "text-white";
 
     if (code >= 200 && code < 300) {
       color = "bg-green-500";
@@ -776,7 +778,7 @@ const ApiRequestTester = () => {
                         {(() => {
                           // Dynamic import for Lucide icons
                           const iconName = tool.icon as keyof typeof import("lucide-react");
-                          const LucideIcon = require("lucide-react")[iconName];
+                          const LucideIcon = LucideIcons[iconName] as React.ComponentType<{ size?: number }> | undefined;
                           return LucideIcon ? <LucideIcon size={18} /> : null;
                         })()}
                       </div>

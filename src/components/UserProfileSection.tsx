@@ -18,12 +18,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+
+interface Profile {
+  avatar_url?: string | null;
+  username?: string | null;
+  full_name?: string | null;
+  provider?: string | null;
+}
+
 interface UserProfileSectionProps {
   isSidebarOpen: boolean;
 }
 
 const UserProfileSection: React.FC<UserProfileSectionProps> = ({ isSidebarOpen }) => {
-  const [profile, setProfile] = useState<any>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const { user, isLoading, signOut } = useAuth();
 
   useEffect(() => {

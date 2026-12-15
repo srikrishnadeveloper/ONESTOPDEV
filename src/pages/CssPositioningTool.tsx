@@ -31,7 +31,7 @@ import { toast } from "@/hooks/use-toast";
 import { webTools } from "@/data/webToolsData";
 
 // Import react-draggable
-import Draggable from 'react-draggable';
+import Draggable, { type DraggableData, type DraggableEvent } from 'react-draggable';
 
 const CssPositioningTool = () => {
   const navigate = useNavigate();
@@ -86,7 +86,7 @@ const CssPositioningTool = () => {
   ]);
   
   // Handle drag events
-  const handleDrag = (e: any, data: { x: number; y: number }) => {
+  const handleDrag = (_e: DraggableEvent, data: DraggableData) => {
     setIsDragging(true);
     setPosition({ x: data.x, y: data.y });
     
@@ -102,7 +102,7 @@ const CssPositioningTool = () => {
   
   // Generate CSS code based on current settings
   const generateCSS = () => {
-    let parentCSS = `.parent-container {
+    const parentCSS = `.parent-container {
   position: ${parentPositionType};
   overflow: ${overflow ? "hidden" : "visible"};
   width: 100%;
@@ -112,7 +112,7 @@ const CssPositioningTool = () => {
   padding: 20px;
 }`;
 
-    let childCSS = `.positioned-element {
+    const childCSS = `.positioned-element {
   position: ${positionType};${positionType !== "static" ? `
   top: ${topValue}px;
   right: ${rightValue}px;
@@ -352,7 +352,7 @@ const CssPositioningTool = () => {
                 <div
                   className="relative mb-6"
                   style={{
-                    position: parentPositionType as any,
+                    position: parentPositionType as React.CSSProperties["position"],
                     overflow: overflow ? "hidden" : "visible",
                     height: "300px",
                     width: "100%",
@@ -364,7 +364,7 @@ const CssPositioningTool = () => {
                   {positionType === "static" ? (
                     <div
                       style={{
-                        position: positionType as any,
+                        position: positionType as React.CSSProperties["position"],
                         width: "100px",
                         height: "100px",
                         backgroundColor: "#2563eb",
@@ -387,7 +387,7 @@ const CssPositioningTool = () => {
                     >
                       <div
                         style={{
-                          position: positionType as any,
+                          position: positionType as React.CSSProperties["position"],
                           top: positionType === "static" ? undefined : `${topValue}px`,
                           right: positionType === "static" ? undefined : `${rightValue}px`,
                           bottom: positionType === "static" ? undefined : `${bottomValue}px`,

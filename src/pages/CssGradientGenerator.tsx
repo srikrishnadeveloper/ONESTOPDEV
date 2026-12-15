@@ -14,6 +14,14 @@ import WebToolCard from "@/components/WebToolCard";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
 
+
+type GradientPreset = {
+  name: string;
+  type: "linear" | "radial";
+  direction: string;
+  colors: Array<{ color: string; stop: number }>;
+};
+
 // CSS Gradient Generator Tool Component
 const CssGradientGenerator = () => {
   // Toast for notifications
@@ -176,7 +184,7 @@ const CssGradientGenerator = () => {
   ];
   
   // Apply preset
-  const applyPreset = (preset: any) => {
+  const applyPreset = (preset: GradientPreset) => {
     setGradientType(preset.type as "linear" | "radial");
     setDirection(preset.direction);
     setColors(preset.colors.slice(0, 4)); // Max 4 colors
