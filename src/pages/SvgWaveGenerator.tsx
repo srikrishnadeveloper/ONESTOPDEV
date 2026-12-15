@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useMemo } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,6 @@ const SvgWaveGenerator = () => {
   const [waveDirection, setWaveDirection] = useState<string>("top");
   const [segments, setSegments] = useState<number>(5);
   const [copied, setCopied] = useState<boolean>(false);
-  const [svgCode, setSvgCode] = useState<string>("");
   
   // Debounce wave parameters to prevent too many re-renders
   const debouncedHeight = useDebounce(waveHeight, 100);
@@ -41,8 +40,6 @@ const SvgWaveGenerator = () => {
   const debouncedDirection = useDebounce(waveDirection, 100);
   const debouncedSegments = useDebounce(segments, 100);
   
-  // Reference for the generated SVG element
-  const svgRef = useRef<SVGSVGElement>(null);
   
   // Generate path data for waves
   const generateWavePath = (width: number, height: number, intensity: number, segments: number): string => {
@@ -121,14 +118,12 @@ const SvgWaveGenerator = () => {
   </g>
 </svg>`;
     
-    return code;
+    return { code, viewBox, transform, gradientId, wavePath };
   };
   
-  // Effect to regenerate SVG when parameters change
-  useEffect(() => {
-    const newSvgCode = generateSvgCode();
-    setSvgCode(newSvgCode);
-  }, [
+  // Regenerate SVG data only when parameters change. Rendering through JSX
+  // keeps the preview safe without weakening copy/download output.
+  const svgData = useMemo(generateSvgCode, [
     debouncedHeight,
     debouncedIntensity,
     debouncedPrimaryColor,
@@ -136,6 +131,7 @@ const SvgWaveGenerator = () => {
     debouncedDirection,
     debouncedSegments
   ]);
+  const svgCode = svgData.code;
   
   // Handle copy SVG code to clipboard
   const handleCopy = () => {
@@ -359,10 +355,23 @@ const SvgWaveGenerator = () => {
                 </div>
                 
                 <div className="w-full h-64 bg-card border border-border rounded-lg overflow-hidden flex items-center justify-center relative">
-                  <div 
+                  <svg
                     className="w-full h-full"
-                    dangerouslySetInnerHTML={{ __html: svgCode }}
-                  />
+                    viewBox={svgData.viewBox}
+                    preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-label="Generated wave preview"
+                  >
+                    <defs>
+                      <linearGradient id={svgData.gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor={sanitizeHexColor(debouncedPrimaryColor, "#4c1d95")} />
+                        <stop offset="100%" stopColor={sanitizeHexColor(debouncedSecondaryColor, "#8b5cf6")} />
+                      </linearGradient>
+                    </defs>
+                    <g transform={svgData.transform || undefined}>
+                      <path d={svgData.wavePath} fill={`url(#${svgData.gradientId})`} />
+                    </g>
+                  </svg>
                 </div>
                 
                 <div className="flex flex-col sm:flex-row w-full gap-3 mt-6">
