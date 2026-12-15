@@ -6,6 +6,19 @@ import { cn } from "@/lib/utils"
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
+const safeChartKey = (value: string) => /^[a-zA-Z0-9_-]+$/.test(value) ? value : null
+const safeChartColor = (value: string) => {
+  const trimmed = value.trim()
+  if (trimmed.length === 0 || trimmed.length > 100) return null
+  if (/[{};<>]/.test(trimmed)) return null
+  if (!/^[-#()a-zA-Z0-9.,%\s]+$/.test(trimmed)) return null
+  const lower = trimmed.toLowerCase()
+  if (lower.startsWith('url(') || lower.startsWith('expression(') || lower.includes('javascript')) return null
+  return trimmed
+}
+const safeChartId = (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, '')
+
+
 export type ChartConfig = {
   [k in string]: {
     label?: React.ReactNode
@@ -42,7 +55,7 @@ const ChartContainer = React.forwardRef<
   }
 >(({ id, className, children, config, ...props }, ref) => {
   const uniqueId = React.useId()
-  const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
+  const chartId = `chart-${safeChartId(id || uniqueId.replace(/:/g, ""))}`
 
   return (
     <ChartContext.Provider value={{ config }}>
@@ -67,7 +80,7 @@ ChartContainer.displayName = "Chart"
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
-    ([_, config]) => config.theme || config.color
+    ([key, config]) => safeChartKey(key) && (config.theme || config.color)
   )
 
   if (!colorConfig.length) {
@@ -83,10 +96,11 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
 ${prefix} [data-chart=${id}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
-    const color =
+    const rawColor =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    const color = rawColor ? safeChartColor(rawColor) : null
+    return color ? `  --color-${safeChartKey(key)}: ${color};` : null
   })
   .join("\n")}
 }
