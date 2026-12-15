@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -48,7 +48,7 @@ const ApiVault = () => {
       console.log("Fetching API keys for user:", user?.id);
       if (!user) return [];
 
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabaseClient())
         .from("api_keys")
         .select("*")
         .order("created_at", { ascending: false });
@@ -68,7 +68,7 @@ const ApiVault = () => {
   const addApiKeyMutation = useMutation({
     mutationFn: async (newKey: typeof newApiKey) => {
       console.log("Adding new API key:", newKey.name);
-      const { data, error } = await supabase
+      const { data, error } = await (await getSupabaseClient())
         .from("api_keys")
         .insert([
           {
@@ -111,7 +111,7 @@ const ApiVault = () => {
   const deleteApiKeyMutation = useMutation({
     mutationFn: async (keyId: string) => {
       console.log("Deleting API key:", keyId);
-      const { error } = await supabase
+      const { error } = await (await getSupabaseClient())
         .from("api_keys")
         .delete()
         .eq("id", keyId);

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { User, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 import {
   Avatar,
   AvatarImage,
@@ -42,7 +42,7 @@ const UserProfileSection: React.FC<UserProfileSectionProps> = ({ isSidebarOpen }
           return;
         }
 
-        const { data, error } = await supabase
+        const { data, error } = await (await getSupabaseClient())
           .from('profiles')
           .select('*')
           .eq('id', user.id)

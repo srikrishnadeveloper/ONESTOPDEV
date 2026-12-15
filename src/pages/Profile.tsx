@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,7 +33,7 @@ const Profile = () => {
         setIsLoading(true);
         console.log('Fetching profile for user ID:', user.id);
 
-        const { data, error } = await supabase
+        const { data, error } = await (await getSupabaseClient())
           .from('profiles')
           .select('*')
           .eq('id', user.id)

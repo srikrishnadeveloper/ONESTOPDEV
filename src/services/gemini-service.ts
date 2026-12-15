@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 
 type GeminiHistoryMessage = { role: string; parts: { text: string }[] };
 
@@ -6,6 +6,7 @@ export class GeminiService {
   // Get a non-streaming response through the Supabase Edge Function. Keeping
   // Gemini server-side prevents the API key from being embedded in static JS.
   async getResponse(_userMessage: string, chatHistory: GeminiHistoryMessage[]) {
+    const supabase = await getSupabaseClient();
     const { data, error } = await supabase.functions.invoke("gemini-chat", {
       body: { contents: chatHistory },
     });

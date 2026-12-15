@@ -1,8 +1,8 @@
 
-import { useState, useEffect, createContext, useContext } from 'react';
+import { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { supabase } from '@/lib/supabase';
-import { User, Session } from '@supabase/supabase-js';
+import { getSupabaseClient } from '@/lib/supabase';
+import type { User, Session } from '@supabase/supabase-js';
 import { useToast } from './use-toast';
 
 // Define the context type
@@ -34,80 +34,70 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
+  const locationRef = useRef(location.pathname);
   const { toast } = useToast();
+
+  useEffect(() => {
+    locationRef.current = location.pathname;
+  }, [location.pathname]);
 
   // Effect to handle auth state changes
   useEffect(() => {
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
     const setupAuth = async () => {
       try {
-        console.log('Setting up auth listener');
-        
-        // Get initial session
+        const supabase = await getSupabaseClient();
         const { data: { session: initialSession }, error: sessionError } = await supabase.auth.getSession();
-        
+
+        if (cancelled) return;
         if (sessionError) {
           console.error('Error getting session:', sessionError);
           setIsLoading(false);
           return;
         }
-        
+
         if (initialSession) {
-          console.log('Initial session found:', initialSession);
           setSession(initialSession);
           setUser(initialSession.user);
         }
-        
-        // Set up listener for auth changes
-        const { data: { subscription } } = await supabase.auth.onAuthStateChange(
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(
           (event, currentSession) => {
-            console.log('Auth state change event:', event);
             setSession(currentSession);
             setUser(currentSession?.user ?? null);
-            
+
             if (event === 'SIGNED_IN') {
-              console.log('User signed in:', currentSession?.user);
-              
-              // If signing in from login page, redirect to home
-              if (location.pathname === '/login') {
-                navigate('/');
-              }
-              
-              toast({
-                title: "Signed in successfully",
-                description: "Welcome back!",
-              });
+              if (locationRef.current === '/login') navigate('/');
+              toast({ title: 'Signed in successfully', description: 'Welcome back!' });
             }
-            
+
             if (event === 'SIGNED_OUT') {
-              console.log('User signed out');
-              toast({
-                title: "Signed out",
-                description: "You have been signed out successfully.",
-              });
-              
-              // Redirect to home page after sign out
-              if (location.pathname === '/profile' || location.pathname === '/api-vault') {
-                navigate('/');
-              }
+              toast({ title: 'Signed out', description: 'You have been signed out successfully.' });
+              if (locationRef.current === '/profile' || locationRef.current === '/api-vault') navigate('/');
             }
           }
         );
-        
-        setIsLoading(false);
-        
-        // Cleanup function
-        return () => {
-          console.log('Cleaning up auth listener');
+
+        if (cancelled) {
           subscription.unsubscribe();
-        };
+          return;
+        }
+        unsubscribe = () => subscription.unsubscribe();
+        setIsLoading(false);
       } catch (error) {
         console.error('Error in auth setup:', error);
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
-    
+
     setupAuth();
-  }, [navigate, location.pathname, toast]);
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
+  }, [navigate, toast]);
 
   // Sign in with Google
   const signInWithGoogle = async () => {
@@ -115,6 +105,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
       console.log('Starting Google sign-in flow');
       
+      const supabase = await getSupabaseClient();
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -151,6 +142,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
       console.log('Starting GitHub sign-in flow');
       
+      const supabase = await getSupabaseClient();
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'github',
         options: {
@@ -187,6 +179,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setIsLoading(true);
       console.log('Signing out user');
       
+      const supabase = await getSupabaseClient();
       const { error } = await supabase.auth.signOut();
       
       if (error) {
