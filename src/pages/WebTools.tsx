@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Search, X, ArrowRight } from "lucide-react";
 import { webTools, webToolsTags, WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const WebTools = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -140,7 +140,7 @@ const WebTools = () => {
                 description={tool.description}
                 tags={tool.tags}
                 slug={tool.slug}
-                icon={tool.icon as keyof typeof LucideIcons}
+                icon={tool.icon as LucideIconName}
                 url={tool.url}
               />
             ))

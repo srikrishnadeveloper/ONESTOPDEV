@@ -234,6 +234,22 @@ export const webTools: WebTool[] = [
     slug: "css-positioning-tool",
     tags: ["CSS", "Layout", "Design"],
     icon: "Move"
+  },
+  {
+    id: "tool-32",
+    name: "API Request Tester",
+    description: "Test API endpoints with custom methods, headers, parameters, and request bodies.",
+    slug: "api-request-tester",
+    tags: ["DevOps", "JavaScript", "Utilities"],
+    icon: "Globe"
+  },
+  {
+    id: "tool-33",
+    name: "Image Compressor",
+    description: "Compress JPEG, PNG, and WebP images locally in your browser.",
+    slug: "image-compressor",
+    tags: ["Images", "Performance", "Utilities"],
+    icon: "Image"
   }
 ];
 

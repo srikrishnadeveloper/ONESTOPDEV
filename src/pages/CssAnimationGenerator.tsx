@@ -31,7 +31,7 @@ import {
   Trash2,
 } from "lucide-react";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
 
 // Animation types
@@ -553,7 +553,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                 description={tool.description}
                 tags={tool.tags}
                 slug={tool.slug}
-                icon={tool.icon as keyof typeof LucideIcons}
+                icon={tool.icon as LucideIconName}
               />
             ))}
           </div>

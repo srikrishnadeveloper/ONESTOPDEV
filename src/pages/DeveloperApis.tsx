@@ -10,7 +10,7 @@ import { Toggle } from "@/components/ui/toggle";
 import MainLayout from "@/layouts/MainLayout";
 import { apiList } from "@/data/apisData";
 import { cn } from "@/lib/utils";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const DeveloperApis = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -179,7 +179,7 @@ const DeveloperApis = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredApis.map((api) => {
               // Get the appropriate icon
-              const IconComponent = api.icon ? (LucideIcons[api.icon as keyof typeof LucideIcons] as React.ComponentType<{ className?: string }>) : LucideIcons.Code;
+              const IconComponent = api.icon ? (lucideIconMap[api.icon as LucideIconName] as React.ComponentType<{ className?: string }>) : lucideIconMap.Code;
               
               return (
                 <Card key={api.name} className="flex flex-col hover:shadow-lg transition-all duration-300 hover:-translate-y-1">

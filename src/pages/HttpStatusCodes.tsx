@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Copy, Check, Search, Info, CheckCircle, ArrowRight, AlertTriangle, AlertCircle, ServerCrash, X, ArrowUp, Server, Globe } from "lucide-react";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
 
 // Define the interface for HTTP status codes
@@ -563,7 +563,7 @@ const HttpStatusCodes = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {recommendedTools.map(tool => <WebToolCard key={tool.id} name={tool.name} description={tool.description} tags={tool.tags} slug={tool.slug} icon={tool.icon as keyof typeof LucideIcons} />)}
+            {recommendedTools.map(tool => <WebToolCard key={tool.id} name={tool.name} description={tool.description} tags={tool.tags} slug={tool.slug} icon={tool.icon as LucideIconName} />)}
           </div>
         </div>
 

@@ -8,7 +8,7 @@ import { Check, Copy, Layout, Palette, Code, Grid, Search, LucideIcon } from "lu
 import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
 import { webTools } from "@/data/webToolsData";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const FlexboxPlayground = () => {
   const navigate = useNavigate();
@@ -295,7 +295,7 @@ const FlexboxPlayground = () => {
           <h2 className="text-2xl font-bold mb-6">Recommended Tools</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {recommendedTools.map((tool) => {
-              const IconComponent = LucideIcons[tool.icon as keyof typeof LucideIcons] as React.ComponentType<React.SVGProps<SVGSVGElement>>;
+              const IconComponent = lucideIconMap[tool.icon as LucideIconName] as React.ComponentType<React.SVGProps<SVGSVGElement>>;
               
               return (
                 <Card 

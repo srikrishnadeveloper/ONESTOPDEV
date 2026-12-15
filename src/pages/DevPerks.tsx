@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Search, Filter, ExternalLink, X, Check, AlertCircle } from "lucide-react";
-import * as Icons from "lucide-react";
+import { lucideIconMap } from "@/lib/lucideIcons";
 import { perks, perkTags } from "@/data/perksData";
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
@@ -20,7 +20,7 @@ interface Perk {
   description: string;
   tags: string[];
   link: string;
-  icon: keyof typeof Icons;
+  icon: keyof typeof lucideIconMap;
   isVerified?: boolean;
   isNew?: boolean;
   comingSoon?: boolean;
@@ -176,7 +176,7 @@ const PerkCard = ({
   perk: Perk;
   onClick: () => void;
 }) => {
-  const IconComponent = Icons[perk.icon] as LucideIcon;
+  const IconComponent = lucideIconMap[perk.icon] as LucideIcon;
   return <Card className={cn("h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg", perk.comingSoon ? "opacity-75" : "cursor-pointer")}>
       <CardContent className="p-6 flex flex-col h-full">
         <div className="flex items-start justify-between gap-3 mb-4">

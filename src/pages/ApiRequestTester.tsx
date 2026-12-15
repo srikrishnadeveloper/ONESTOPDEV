@@ -14,7 +14,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Globe, Send, Copy, Trash2, Plus, X, ChevronRight, ChevronDown, AlertCircle, Clock, FileJson, Code, Server } from "lucide-react";
 import { cn } from "@/lib/utils";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { webTools } from "@/data/webToolsData";
 import { useNavigate } from "react-router-dom";
 import { Light as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -777,8 +777,8 @@ const ApiRequestTester = () => {
                       <div className="p-2 mr-3 bg-primary/10 text-primary rounded-md">
                         {(() => {
                           // Dynamic import for Lucide icons
-                          const iconName = tool.icon as keyof typeof import("lucide-react");
-                          const LucideIcon = LucideIcons[iconName] as React.ComponentType<{ size?: number }> | undefined;
+                          const iconName = tool.icon as LucideIconName;
+                          const LucideIcon = lucideIconMap[iconName] as React.ComponentType<{ size?: number }> | undefined;
                           return LucideIcon ? <LucideIcon size={18} /> : null;
                         })()}
                       </div>

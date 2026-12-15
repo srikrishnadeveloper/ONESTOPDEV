@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const ColorPaletteTool = () => {
   // State for color input and generated palette
@@ -25,7 +25,7 @@ const ColorPaletteTool = () => {
       description: "Visualize and experiment with CSS Flexbox layouts interactively.",
       slug: "flexbox-playground",
       tags: ["CSS", "Layout", "Design"],
-      icon: "Layout" as keyof typeof LucideIcons
+      icon: "Layout" as LucideIconName
     },
     {
       id: "tool-3",
@@ -33,7 +33,7 @@ const ColorPaletteTool = () => {
       description: "Format, validate, and analyze JSON with syntax highlighting.",
       slug: "json-formatter",
       tags: ["JavaScript", "Formatters", "Utilities"],
-      icon: "Code" as keyof typeof LucideIcons
+      icon: "Code" as LucideIconName
     },
     {
       id: "tool-4",
@@ -41,7 +41,7 @@ const ColorPaletteTool = () => {
       description: "Test and debug regular expressions with real-time highlighting.",
       slug: "regex-tester",
       tags: ["JavaScript", "Utilities"],
-      icon: "Search" as keyof typeof LucideIcons
+      icon: "Search" as LucideIconName
     }
   ];
 

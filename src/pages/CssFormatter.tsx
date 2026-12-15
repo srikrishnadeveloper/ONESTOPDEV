@@ -12,7 +12,7 @@ import { Copy, Check, Code, Layout, Palette, Grid, FileText } from "lucide-react
 import { useToast } from "@/components/ui/use-toast";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 // Sample recommended tools data
 const recommendedTools: WebTool[] = [
@@ -353,7 +353,7 @@ const CssFormatter = () => {
                 description={tool.description}
                 tags={tool.tags}
                 slug={tool.slug}
-                icon={tool.icon as keyof typeof LucideIcons}
+                icon={tool.icon as LucideIconName}
                 url={tool.url}
               />
             ))}

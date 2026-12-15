@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { toast } from "@/components/ui/use-toast";
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
@@ -499,7 +499,7 @@ const ButtonGenerator = () => {
                 description={tool.description}
                 tags={tool.tags}
                 slug={tool.slug}
-                icon={tool.icon as keyof typeof LucideIcons}
+                icon={tool.icon as LucideIconName}
               />
             ))}
           </div>

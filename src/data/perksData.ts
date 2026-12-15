@@ -1,5 +1,5 @@
 
-import * as Icons from "lucide-react";
+import type { LucideIconName } from "@/lib/lucideIcons";
 
 // Define the Perk type
 export interface Perk {
@@ -8,7 +8,7 @@ export interface Perk {
   description: string;
   tags: string[];
   link: string;
-  icon: keyof typeof Icons;
+  icon: LucideIconName;
   isVerified?: boolean;
   isNew?: boolean;
   comingSoon?: boolean;

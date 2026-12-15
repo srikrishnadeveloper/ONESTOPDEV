@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { webTools } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 interface GridItem {
   id: string;
@@ -668,7 +668,7 @@ const GridGenerator = () => {
                 description={tool.description}
                 tags={tool.tags}
                 slug={tool.slug}
-                icon={tool.icon as keyof typeof LucideIcons}
+                icon={tool.icon as LucideIconName}
               />
             ))}
           </div>

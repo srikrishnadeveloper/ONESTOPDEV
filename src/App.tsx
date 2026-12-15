@@ -51,6 +51,8 @@ const LoremIpsumGenerator = lazy(() => import("./pages/LoremIpsumGenerator"));
 const SeoAnalyzer = lazy(() => import("./pages/SeoAnalyzer"));
 const CssFloatHelper = lazy(() => import("./pages/CssFloatHelper"));
 const CssPositioningTool = lazy(() => import("./pages/CssPositioningTool"));
+const ApiRequestTester = lazy(() => import("./pages/ApiRequestTester"));
+const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 
 const queryClient = new QueryClient();
 
@@ -92,6 +94,8 @@ const App = () => (
               <Route path="/tools/seo-analyzer" element={<SeoAnalyzer />} />
               <Route path="/tools/css-float-helper" element={<CssFloatHelper />} />
               <Route path="/tools/css-positioning-tool" element={<CssPositioningTool />} />
+              <Route path="/tools/api-request-tester" element={<ApiRequestTester />} />
+              <Route path="/tools/image-compressor" element={<ImageCompressor />} />
               <Route path="/tools/developer-tools" element={<DeveloperTools />} />
               <Route path="/web-tools" element={<WebTools />} />
               <Route path="/api-hub" element={<ApiHub />} />

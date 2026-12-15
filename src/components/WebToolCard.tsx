@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, LucideIcon } from "lucide-react";
-import * as LucideIcons from "lucide-react";
+import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { Link } from "react-router-dom";
 
 interface WebToolCardProps {
@@ -11,7 +11,7 @@ interface WebToolCardProps {
   description: string;
   tags: string[];
   slug: string;
-  icon: keyof typeof LucideIcons;
+  icon: LucideIconName;
   url?: string;
   onClick?: () => void;
 }
@@ -26,7 +26,7 @@ const WebToolCard: React.FC<WebToolCardProps> = ({
   onClick,
 }) => {
   // Fix: explicitly cast to LucideIcon type
-  const IconComponent = LucideIcons[icon] as LucideIcon;
+  const IconComponent = lucideIconMap[icon] as LucideIcon;
 
   return (
     <Card 
