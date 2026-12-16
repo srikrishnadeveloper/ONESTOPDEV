@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /profile
+Disallow: /api-vault
+
+Sitemap: https://onestopdev.vercel.app/sitemap.xml

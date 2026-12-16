@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { useRouteSeo } from "@/hooks/useRouteSeo";
 
 // Pages
 import { lazy, Suspense } from "react";
@@ -51,11 +52,17 @@ const CssPositioningTool = lazy(() => import("./pages/CssPositioningTool"));
 const ApiRequestTester = lazy(() => import("./pages/ApiRequestTester"));
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 
+const RoutedSeo = () => {
+  useRouteSeo();
+  return null;
+};
+
 const App = () => (
     <ThemeProvider defaultTheme="system" storageKey="onestopdev-theme">
         <Toaster />
         <BrowserRouter>
           <AuthProvider>
+            <RoutedSeo />
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Index />} />
