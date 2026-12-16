@@ -38,8 +38,10 @@ const JavascriptMinifier = () => {
     if (error) setError(null);
   }, [inputJS]);
 
-  // Handle minification
-  const handleMinify = () => {
+  // Handle minification with a real JavaScript parser. Regex-only rewriting
+  // corrupts strings, regex literals, template literals, and URLs, so Terser is
+  // loaded on demand only when this tool is used.
+  const handleMinify = async () => {
     try {
       setError(null);
       if (!inputJS.trim()) {
@@ -48,32 +50,32 @@ const JavascriptMinifier = () => {
         return;
       }
 
-      // Simple minification
-      if (!beautifyMode) {
-        // Remove comments (except special comments with /*!), whitespace, and newlines
-        const minified = inputJS
-          // Preserve important comments
-          .replace(/\/\*[^!][\s\S]*?\*\/|\/\/[^\n]*\n/g, '')
-          // Remove extra spaces
-          .replace(/\s{2,}/g, ' ')
-          // Remove spaces around operators
-          .replace(/\s*([=+\-*/%&|^<>!?:;,.()])\s*/g, '$1')
-          // Remove trailing semicolons in blocks
-          .replace(/;\}/g, '}')
-          // Remove newlines
-          .replace(/\n/g, '')
-          .trim();
+      const { minify } = await import('terser');
+      const result = await minify(inputJS, beautifyMode
+        ? {
+            compress: false,
+            mangle: false,
+            format: {
+              beautify: true,
+              indent_level: 2,
+              comments: true,
+            },
+          }
+        : {
+            compress: true,
+            mangle: true,
+            format: {
+              comments: /^!/,
+            },
+          });
 
-        setOutputJS(minified);
-        setOriginalSize(new Blob([inputJS]).size);
-        setMinifiedSize(new Blob([minified]).size);
-        setStatsVisible(true);
-      } else {
-        // Beautify code
-        const beautified = beautifyJS(inputJS);
-        setOutputJS(beautified);
-        setStatsVisible(false);
-      }
+      const processed = result.code || '';
+      if (!processed) throw new Error('No output was generated');
+
+      setOutputJS(processed);
+      setOriginalSize(new Blob([inputJS]).size);
+      setMinifiedSize(new Blob([processed]).size);
+      setStatsVisible(true);
 
       toast({
         title: beautifyMode ? "JavaScript Beautified" : "JavaScript Minified",
@@ -86,58 +88,6 @@ const JavascriptMinifier = () => {
       setOutputJS("");
       setStatsVisible(false);
     }
-  };
-
-  // Beautify JavaScript
-  const beautifyJS = (code: string) => {
-    let result = '';
-    let indentLevel = 0;
-    let inString = false;
-    let currentStringChar = '';
-    let lastChar = '';
-    
-    for (let i = 0; i < code.length; i++) {
-      const char = code[i];
-      
-      // Handle strings
-      if ((char === '"' || char === "'" || char === '`') && lastChar !== '\\') {
-        if (inString && char === currentStringChar) {
-          inString = false;
-        } else if (!inString) {
-          inString = true;
-          currentStringChar = char;
-        }
-      }
-      
-      if (!inString) {
-        // Handle indentation
-        if (char === '{' || char === '[') {
-          result += char;
-          result += '\n' + ' '.repeat(++indentLevel * 2);
-          continue;
-        }
-        
-        if (char === '}' || char === ']') {
-          result += '\n' + ' '.repeat(--indentLevel * 2) + char;
-          continue;
-        }
-        
-        if (char === ';') {
-          result += char + '\n' + ' '.repeat(indentLevel * 2);
-          continue;
-        }
-        
-        if (char === ',') {
-          result += char + '\n' + ' '.repeat(indentLevel * 2);
-          continue;
-        }
-      }
-      
-      result += char;
-      lastChar = char;
-    }
-    
-    return result;
   };
 
   // Copy to clipboard
