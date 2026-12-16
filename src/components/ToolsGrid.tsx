@@ -1,7 +1,15 @@
 
 import { Link } from "react-router-dom";
 import ToolCard from "./ToolCard";
-import { Code, Terminal, FileCode, LayoutGrid, Regex, Database, Palette, Globe } from "lucide-react";
+import { webTools } from "@/data/webToolsData";
+import { lucideIconMap } from "@/lib/lucideIcons";
+
+// Render a registry icon by name without importing the full lucide module.
+const DynamicIcon = ({ name, size }: { name: keyof typeof lucideIconMap; size: number }) => {
+  const IconComponent = lucideIconMap[name];
+  if (!IconComponent) return null;
+  return <IconComponent size={size} />;
+};
 
 interface ToolsGridProps {
   title: string;
@@ -10,51 +18,15 @@ interface ToolsGridProps {
 }
 
 const ToolsGrid: React.FC<ToolsGridProps> = ({ title, subtitle, category }) => {
-  // Sample tools data - in a real application, this would come from an API or database
-  const tools = [
-    {
-      title: "HTML Validator",
-      description: "Validate your HTML code against W3C standards and fix common errors.",
-      icon: <Code size={20} />,
-      tags: ["HTML", "Validation"],
-      link: "/tools/html-validator",
-    },
-    {
-      title: "CSS Formatter",
-      description: "Format and beautify your CSS code with customizable options.",
-      icon: <LayoutGrid size={20} />,
-      tags: ["CSS", "Formatting"],
-      link: "/tools/css-formatter",
-    },
-    {
-      title: "JavaScript Minifier",
-      description: "Minify your JavaScript code to improve loading performance.",
-      icon: <FileCode size={20} />,
-      tags: ["JavaScript", "Performance"],
-      link: "/tools/javascript-minifier",
-    },
-    {
-      title: "Regex Tester",
-      description: "Test and debug regular expressions with live feedback and explanations.",
-      icon: <Regex size={20} />,
-      tags: ["Regex", "Testing"],
-      link: "/tools/regex-tester",
-    },
-    {
-      title: "Developer Tools",
-      description: "A curated collection of popular development tools, services, and resources.",
-      icon: <Globe size={20} />,
-      tags: ["Resources", "Tools"],
-      link: "/tools/developer-tools",
-    },
-    {
-      title: "Color Palette Generator",
-      description: "Generate beautiful color palettes with complementary colors and shades.",
-      icon: <Palette size={20} />,
-      tags: ["Colors", "Design"],
-      link: "/tools/color-palette",
-    },
-  ];
+  // Render the real catalog from webToolsData — the previous hardcoded list of
+  // six sample tools showed less than a quarter of what the site actually ships.
+  const tools = webTools.map((tool) => ({
+    title: tool.name,
+    description: tool.description,
+    icon: <DynamicIcon name={tool.icon} size={20} />,
+    tags: tool.tags,
+    link: `/tools/${tool.slug}`,
+  }));
 
   // Filter tools by category if provided
   const filteredTools = category

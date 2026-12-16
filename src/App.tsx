@@ -18,6 +18,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Profile = lazy(() => import("./pages/Profile"));
 const ApiVault = lazy(() => import("./pages/ApiVault"));
 const DeveloperTools = lazy(() => import("./pages/DeveloperTools"));
+const ToolsIndex = lazy(() => import("./pages/ToolsIndex"));
 const WebTools = lazy(() => import("./pages/WebTools"));
 const DevPerks = lazy(() => import("./pages/DevPerks"));
 const DeveloperApis = lazy(() => import("./pages/DeveloperApis"));
@@ -66,6 +67,7 @@ const App = () => (
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/tools" element={<ToolsIndex />} />
               <Route path="/tools/regex-tester" element={<RegexTester />} />
               <Route path="/tools/color-palette" element={<ColorPaletteTool />} />
               <Route path="/tools/flexbox-playground" element={<FlexboxPlayground />} />
