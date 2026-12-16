@@ -36,7 +36,7 @@ const JavascriptMinifier = () => {
   // Reset error when input changes
   useEffect(() => {
     if (error) setError(null);
-  }, [inputJS]);
+  }, [inputJS, error]);
 
   // Handle minification with a real JavaScript parser. Regex-only rewriting
   // corrupts strings, regex literals, template literals, and URLs, so Terser is

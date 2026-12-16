@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Copy, Check, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -49,7 +49,7 @@ const RegexTester = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
-  const testRegex = () => {
+  const testRegex = useCallback(() => {
     setError("");
     setMatches([]);
 
@@ -73,7 +73,7 @@ const RegexTester = () => {
         setError("Invalid regular expression");
       }
     }
-  };
+  }, [pattern, flags, testString]);
 
   const copyRegexToClipboard = () => {
     navigator.clipboard.writeText(`/${pattern}/${flags}`);
@@ -94,10 +94,8 @@ const RegexTester = () => {
 
   // Test regex when pattern, flags, or testString changes
   useEffect(() => {
-    if (pattern) {
-      testRegex();
-    }
-  }, [pattern, flags, testString]);
+    testRegex();
+  }, [testRegex]);
 
   const highlightSegments = (): Array<{ text: string; matched: boolean }> => {
     if (!pattern || error) {
