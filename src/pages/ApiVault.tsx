@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
@@ -454,4 +454,12 @@ const ApiVault = () => {
   );
 };
 
-export default ApiVault;
+const apiVaultQueryClient = new QueryClient();
+
+const ApiVaultPage = () => (
+  <QueryClientProvider client={apiVaultQueryClient}>
+    <ApiVault />
+  </QueryClientProvider>
+);
+
+export default ApiVaultPage;
