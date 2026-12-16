@@ -31,7 +31,6 @@ const Profile = () => {
         if (!user) return;
 
         setIsLoading(true);
-        console.log('Fetching profile for user ID:', user.id);
 
         const { data, error } = await (await getSupabaseClient())
           .from('profiles')
@@ -49,7 +48,6 @@ const Profile = () => {
           return;
         }
 
-        console.log('Profile data:', data);
         setProfile(data as ProfileData);
       } catch (error) {
         console.error('Unexpected error fetching profile:', error);

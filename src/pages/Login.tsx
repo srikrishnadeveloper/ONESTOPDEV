@@ -10,7 +10,6 @@ const Login = () => {
   const { signInWithGoogle, isLoading } = useAuth();
 
   const handleGoogleSignIn = async () => {
-    console.log("Initiating Google sign in...");
     await signInWithGoogle();
   };
 

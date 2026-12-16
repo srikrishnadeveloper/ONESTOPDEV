@@ -28,7 +28,6 @@ const DeveloperTools = () => {
     setFilteredTools(filtered);
     
     // Log for debugging
-    console.log(`Filtered to ${filtered.length} tools`);
   }, [searchQuery, selectedTags]);
 
   const toggleTag = (tag: string) => {
@@ -45,7 +44,6 @@ const DeveloperTools = () => {
   };
 
   const handleToolClick = (toolName: string) => {
-    console.log(`User clicked ${toolName}`);
   };
 
   return (

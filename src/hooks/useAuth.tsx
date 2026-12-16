@@ -103,7 +103,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const signInWithGoogle = async () => {
     try {
       setIsLoading(true);
-      console.log('Starting Google sign-in flow');
       
       const supabase = await getSupabaseClient();
       const { data, error } = await supabase.auth.signInWithOAuth({
@@ -123,7 +122,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return;
       }
       
-      console.log('Redirecting to Google auth URL:', data);
     } catch (error) {
       console.error('Error during Google sign-in:', error);
       toast({
@@ -140,7 +138,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const signInWithGithub = async () => {
     try {
       setIsLoading(true);
-      console.log('Starting GitHub sign-in flow');
       
       const supabase = await getSupabaseClient();
       const { data, error } = await supabase.auth.signInWithOAuth({
@@ -160,7 +157,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return;
       }
       
-      console.log('Redirecting to GitHub auth URL:', data);
     } catch (error) {
       console.error('Error during GitHub sign-in:', error);
       toast({
@@ -177,7 +173,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const signOut = async () => {
     try {
       setIsLoading(true);
-      console.log('Signing out user');
       
       const supabase = await getSupabaseClient();
       const { error } = await supabase.auth.signOut();

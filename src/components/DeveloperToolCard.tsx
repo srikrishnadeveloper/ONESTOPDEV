@@ -20,7 +20,6 @@ const DeveloperToolCard: React.FC<DeveloperToolCardProps> = ({ tool, onClick }) 
   const handleVisitClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     window.open(tool.url, "_blank", "noopener,noreferrer");
-    console.log(`User visited ${tool.name} website`);
   };
 
   return (

@@ -45,7 +45,6 @@ const ApiVault = () => {
   } = useQuery({
     queryKey: ["apiKeys", user?.id],
     queryFn: async () => {
-      console.log("Fetching API keys for user:", user?.id);
       if (!user) return [];
 
       const { data, error } = await (await getSupabaseClient())
