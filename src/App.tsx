@@ -1,7 +1,6 @@
 
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -55,7 +54,6 @@ const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 
 const App = () => (
     <ThemeProvider defaultTheme="system" storageKey="onestopdev-theme">
-      <TooltipProvider>
         <Toaster />
         <Sonner />
         <BrowserRouter>
@@ -124,7 +122,6 @@ const App = () => (
             </Suspense>
           </AuthProvider>
         </BrowserRouter>
-      </TooltipProvider>
     </ThemeProvider>
 );
 
