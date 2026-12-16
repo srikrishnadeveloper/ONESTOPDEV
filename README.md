@@ -134,7 +134,12 @@ src/
    Set up your Supabase project:
    - Create a new project at [supabase.com](https://supabase.com)
    - Enable GitHub OAuth in Authentication settings
-   - Create necessary tables for API vault functionality
+   - Apply the database migrations in order — they create the vault tables and enforce row-level security (without them the app cannot store keys, and any user could read others' secrets):
+     ```bash
+     supabase link --project-ref your-project-ref
+     supabase db push
+     ```
+     or paste `supabase/migrations/202612170000_vault_schema.sql` then `202612152359_secure_api_vault_profiles_rls.sql` into the dashboard SQL editor.
    - Configure the Gemini secret and deploy the proxy function:
      ```bash
      supabase secrets set GEMINI_API_KEY=your_gemini_api_key
