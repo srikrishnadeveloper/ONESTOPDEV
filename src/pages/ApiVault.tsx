@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -19,7 +19,6 @@ interface ApiKey {
   id: string;
   name: string;
   description: string | null;
-  key_value: string;
   created_at: string;
 }
 
@@ -35,6 +34,8 @@ const ApiVault = () => {
     key_value: "",
   });
   const [revealedKeyIds, setRevealedKeyIds] = useState<Set<string>>(new Set());
+  const [revealedKeyValues, setRevealedKeyValues] = useState<Record<string, string>>({});
+  const revealTimeoutsRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   // Query to fetch the user's API keys
   const {
@@ -49,7 +50,9 @@ const ApiVault = () => {
 
       const { data, error } = await (await getSupabaseClient())
         .from("api_keys")
-        .select("*")
+        // Never download every stored secret during the routine list view.
+        // Values are fetched one at a time only when the user explicitly reveals them.
+        .select("id,name,description,created_at")
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -130,6 +133,15 @@ const ApiVault = () => {
         newSet.delete(keyId);
         setRevealedKeyIds(newSet);
       }
+      setRevealedKeyValues((prev) => {
+        const next = { ...prev };
+        delete next[keyId];
+        return next;
+      });
+      if (revealTimeoutsRef.current[keyId]) {
+        clearTimeout(revealTimeoutsRef.current[keyId]);
+        delete revealTimeoutsRef.current[keyId];
+      }
     },
     onError: (error) => {
       toast({
@@ -154,23 +166,55 @@ const ApiVault = () => {
     addApiKeyMutation.mutate(newApiKey);
   };
 
-  // Toggle revealing an API key
-  const toggleRevealKey = (keyId: string) => {
-    const newSet = new Set(revealedKeyIds);
-    if (newSet.has(keyId)) {
-      newSet.delete(keyId);
-    } else {
-      newSet.add(keyId);
-      // Auto-hide after 30 seconds
-      setTimeout(() => {
-        setRevealedKeyIds((prev) => {
-          const updated = new Set(prev);
-          updated.delete(keyId);
-          return updated;
-        });
-      }, 30000);
+  const hideKey = (keyId: string) => {
+    setRevealedKeyIds((prev) => {
+      const updated = new Set(prev);
+      updated.delete(keyId);
+      return updated;
+    });
+    setRevealedKeyValues((prev) => {
+      const next = { ...prev };
+      delete next[keyId];
+      return next;
+    });
+    if (revealTimeoutsRef.current[keyId]) {
+      clearTimeout(revealTimeoutsRef.current[keyId]);
+      delete revealTimeoutsRef.current[keyId];
     }
-    setRevealedKeyIds(newSet);
+  };
+
+  // Fetch and reveal one API key value on demand. Keeping secrets out of the
+  // routine list response reduces exposure to browser extensions, XSS impact,
+  // accidental screen sharing, and client-side memory scraping.
+  const toggleRevealKey = async (keyId: string) => {
+    if (revealedKeyIds.has(keyId)) {
+      hideKey(keyId);
+      return;
+    }
+
+    try {
+      const { data, error } = await (await getSupabaseClient())
+        .from("api_keys")
+        .select("key_value")
+        .eq("id", keyId)
+        .single();
+
+      if (error || typeof data?.key_value !== "string") {
+        throw new Error(error?.message || "Unable to load API key");
+      }
+
+      setRevealedKeyValues((prev) => ({ ...prev, [keyId]: data.key_value }));
+      setRevealedKeyIds((prev) => new Set(prev).add(keyId));
+
+      if (revealTimeoutsRef.current[keyId]) clearTimeout(revealTimeoutsRef.current[keyId]);
+      revealTimeoutsRef.current[keyId] = setTimeout(() => hideKey(keyId), 30000);
+    } catch (error) {
+      toast({
+        title: "Failed to reveal API key",
+        description: error instanceof Error ? error.message : "Unknown error occurred",
+        variant: "destructive",
+      });
+    }
   };
 
   // Filter API keys based on search query
@@ -371,8 +415,8 @@ const ApiVault = () => {
                     <div className="p-3 bg-muted rounded-md flex items-center justify-between">
                       <div className="font-mono text-sm truncate max-w-[calc(100%-80px)]">
                         {revealedKeyIds.has(apiKey.id)
-                          ? apiKey.key_value
-                          : "•".repeat(Math.min(20, apiKey.key_value.length))}
+                          ? revealedKeyValues[apiKey.id] || "Loading..."
+                          : "••••••••••••"}
                       </div>
                       <Button
                         variant="ghost"
