@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -24,6 +24,7 @@ interface ApiKey {
 }
 
 const VAULT_VERIFIER_PLAINTEXT = "onestopdev-api-vault-key-v1";
+const VAULT_UNLOCK_TIMEOUT_MS = 5 * 60 * 1000;
 
 const ApiVault = () => {
   const { user, isLoading: isAuthLoading } = useAuth();
@@ -39,6 +40,7 @@ const ApiVault = () => {
   const [revealedKeyIds, setRevealedKeyIds] = useState<Set<string>>(new Set());
   const [revealedKeyValues, setRevealedKeyValues] = useState<Record<string, string>>({});
   const revealTimeoutsRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const vaultLockTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [addPassphrase, setAddPassphrase] = useState("");
   const [addPassphraseConfirm, setAddPassphraseConfirm] = useState("");
   const [verifiedPassphrase, setVerifiedPassphrase] = useState<string | null>(null);
@@ -48,6 +50,11 @@ const ApiVault = () => {
   const [unlocking, setUnlocking] = useState(false);
   const [pendingReveal, setPendingReveal] = useState<{ keyId: string; payload: string } | null>(null);
   const hasVaultVerifier = typeof user?.user_metadata?.vault_key_verifier === "string" && user.user_metadata.vault_key_verifier.length > 0;
+
+  useEffect(() => () => {
+    Object.values(revealTimeoutsRef.current).forEach(clearTimeout);
+    if (vaultLockTimeoutRef.current) clearTimeout(vaultLockTimeoutRef.current);
+  }, []);
 
   const unlockVault = async (passphrase: string): Promise<string> => {
     if (passphrase.length < 12) {
@@ -71,7 +78,15 @@ const ApiVault = () => {
       }
     }
 
+    if (vaultLockTimeoutRef.current) clearTimeout(vaultLockTimeoutRef.current);
     setVerifiedPassphrase(passphrase);
+    // Keep the passphrase only in memory and only for a bounded period. The
+    // verifier in Supabase is ciphertext, so a later lock never discards the
+    // ability to unlock again with the same passphrase.
+    vaultLockTimeoutRef.current = setTimeout(() => {
+      setVerifiedPassphrase(null);
+      vaultLockTimeoutRef.current = null;
+    }, VAULT_UNLOCK_TIMEOUT_MS);
     return passphrase;
   };
 
@@ -450,7 +465,7 @@ const ApiVault = () => {
                           />
                         )}
                         <p className="text-xs text-muted-foreground">
-                          Keys are encrypted in your browser before storage. This passphrase is never saved; losing it makes stored keys unrecoverable.
+                          Keys are encrypted in your browser before storage. This passphrase is never saved and the unlocked state expires after 5 minutes; losing the passphrase makes stored keys unrecoverable.
                         </p>
                       </div>
                     </div>
@@ -634,7 +649,7 @@ const ApiVault = () => {
               <DialogTitle>Unlock API Vault</DialogTitle>
               <DialogDescription>
                 {hasVaultVerifier
-                  ? "Enter your vault passphrase to decrypt this key. The passphrase is verified locally and never stored."
+                  ? "Enter your vault passphrase to decrypt this key. The passphrase is verified locally, never stored, and auto-locks after 5 minutes."
                   : "Create a vault passphrase for encrypted storage. It is never saved and cannot be recovered if forgotten."}
               </DialogDescription>
             </DialogHeader>
