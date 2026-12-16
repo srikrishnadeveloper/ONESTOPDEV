@@ -2,6 +2,7 @@
 import Hero from "@/components/Hero";
 import ToolsGrid from "@/components/ToolsGrid";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import MainLayout from "@/layouts/MainLayout";
 
@@ -30,10 +31,10 @@ const Index = () => {
                 you need to boost productivity.
               </p>
               <Button className="group" asChild>
-                <a href="/ai-hub">
+                <Link to="/ai-hub">
                   Explore AI Hub
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </Button>
             </div>
             <div className="md:w-1/2">
@@ -85,10 +86,10 @@ const Index = () => {
           
           <div className="text-center mt-10">
             <Button variant="ghost" className="group" asChild>
-              <a href="/api-vault">
+              <Link to="/api-vault">
                 View All APIs
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

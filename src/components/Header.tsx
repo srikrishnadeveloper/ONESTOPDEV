@@ -41,11 +41,11 @@ const Header: React.FC<HeaderProps> = ({ isSidebarOpen, toggleSidebar }) => {
           >
             {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </Button>
-          <a href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <span className="text-xl font-bold primary-gradient bg-clip-text text-transparent">
               OneStopDev
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Removed the GlobalSearch component that was here */}

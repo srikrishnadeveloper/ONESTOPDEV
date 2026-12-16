@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
+import { Link } from "react-router-dom";
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
@@ -368,10 +369,10 @@ const ColorPaletteTool = () => {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold">Recommended Tools</h2>
               <Button variant="outline" asChild>
-                <a href="/web-tools">
+                <Link to="/web-tools">
                   View All Tools
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
+                </Link>
               </Button>
             </div>
             
