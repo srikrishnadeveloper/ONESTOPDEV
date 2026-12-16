@@ -1,7 +1,7 @@
 
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { User, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -10,13 +10,9 @@ import {
   AvatarImage,
   AvatarFallback
 } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+
+const UserMenu = lazy(() => import("./UserMenu"));
+
 
 
 interface Profile {
@@ -68,60 +64,9 @@ const UserProfileSection: React.FC<UserProfileSectionProps> = ({ isSidebarOpen }
       isLoading ? (
         <Loader2 className="h-5 w-5 animate-spin" />
       ) : user ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative rounded-full">
-              <Avatar className="h-8 w-8">
-                {profile?.avatar_url ? (
-                  <AvatarImage src={profile.avatar_url} alt={profile.username || "User"} />
-                ) : (
-                  <AvatarFallback>
-                    {profile?.username?.charAt(0).toUpperCase() || user.email?.charAt(0).toUpperCase() || "U"}
-                  </AvatarFallback>
-                )}
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <div className="flex items-center justify-start gap-2 p-2">
-              <div className="flex flex-col space-y-1 leading-none">
-                {profile?.full_name && (
-                  <p className="font-medium">{profile.full_name}</p>
-                )}
-                {profile?.username && !profile?.full_name && (
-                  <p className="font-medium">{profile.username}</p>
-                )}
-                {user.email && (
-                  <p className="text-sm text-muted-foreground">
-                    {user.email}
-                  </p>
-                )}
-                {profile?.provider && (
-                  <p className="text-xs text-muted-foreground">
-                    via {profile.provider}
-                  </p>
-                )}
-              </div>
-            </div>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link to="/profile">
-                <User className="mr-2 h-4 w-4" />
-                Profile
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              className="text-destructive focus:text-destructive"
-              onSelect={(e) => {
-                e.preventDefault();
-                signOut();
-              }}
-            >
-              Log out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Suspense fallback={<Loader2 className="h-5 w-5 animate-spin" />}>
+          <UserMenu user={user} profile={profile} signOut={signOut} />
+        </Suspense>
       ) : (
         <Button size="sm" asChild>
           <Link to="/login">Sign In</Link>
