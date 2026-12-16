@@ -9,11 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { Copy, Check, Clipboard, Code, Table, FileText, Tag, ExternalLink } from "lucide-react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import markupLanguage from "react-syntax-highlighter/dist/esm/languages/prism/markup";
+import oneDark from "react-syntax-highlighter/dist/esm/styles/prism/one-dark";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+
+SyntaxHighlighter.registerLanguage("html", markupLanguage);
 
 // Sample recommended tools data
 const recommendedTools: WebTool[] = [

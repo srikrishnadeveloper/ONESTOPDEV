@@ -10,12 +10,15 @@ import { toast } from "@/components/ui/use-toast";
 import { Check, Copy, Brush, Code, Mouse } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import cssLanguage from "react-syntax-highlighter/dist/esm/languages/prism/css";
+import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { useNavigate } from "react-router-dom";
 import { webTools } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
+
+SyntaxHighlighter.registerLanguage("css", cssLanguage);
 
 interface ScrollbarStyle {
   width: number;

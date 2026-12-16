@@ -1,8 +1,9 @@
 
 import React, { useState } from "react";
 import MainLayout from "@/layouts/MainLayout";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import cssLanguage from "react-syntax-highlighter/dist/esm/languages/prism/css";
+import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -33,6 +34,8 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
+
+SyntaxHighlighter.registerLanguage("css", cssLanguage);
 
 // Animation types
 const animationTypes = [

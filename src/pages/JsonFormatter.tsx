@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import MainLayout from "@/layouts/MainLayout";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import jsonLanguage from "react-syntax-highlighter/dist/esm/languages/prism/json";
+import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +29,8 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
+
+SyntaxHighlighter.registerLanguage("json", jsonLanguage);
 
 const recommendedTools: WebTool[] = [
   {
