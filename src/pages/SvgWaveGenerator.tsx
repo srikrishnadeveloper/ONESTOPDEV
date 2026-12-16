@@ -199,21 +199,21 @@ const SvgWaveGenerator = () => {
       description: "Create custom CSS animations with a visual editor",
       tags: ["CSS", "Animation", "Design"],
       slug: "css-animation-generator",
-      icon: "Zap" as keyof typeof import("lucide-react")
+      icon: "Zap" as const
     },
     {
       name: "Button Generator",
       description: "Design custom buttons with live preview",
       tags: ["CSS", "HTML", "Design"],
       slug: "button-generator",
-      icon: "Square" as keyof typeof import("lucide-react")
+      icon: "Square" as const
     },
     {
       name: "Color Palette Generator",
       description: "Create beautiful color palettes for your projects",
       tags: ["Design", "CSS", "Color"],
       slug: "color-palette",
-      icon: "Palette" as keyof typeof import("lucide-react")
+      icon: "Palette" as const
     }
   ];
 

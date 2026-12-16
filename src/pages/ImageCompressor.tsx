@@ -12,6 +12,8 @@ import { useToast } from "@/components/ui/use-toast";
 import { Image as ImageIcon, Download, Upload, Copy, Settings, HelpCircle, AlertTriangle, Info, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { webTools } from "@/data/webToolsData";
+import { lucideIconMap } from "@/lib/lucideIcons";
+import { Link } from "react-router-dom";
 
 // Helper function to format file size
 const formatFileSize = (bytes: number): string => {
@@ -475,17 +477,7 @@ const ImageCompressor = () => {
                     <div className="p-2 mr-3 bg-primary/10 text-primary rounded-md">
                       {/* Import and use icon dynamically */}
                       {(() => {
-                        // Use dynamic import for Lucide icons
-                        const IconComponent = tool.icon === "Image" ? ImageIcon :
-                                            tool.icon === "Download" ? Download :
-                                            tool.icon === "Upload" ? Upload :
-                                            tool.icon === "Copy" ? Copy :
-                                            tool.icon === "Settings" ? Settings :
-                                            tool.icon === "HelpCircle" ? HelpCircle :
-                                            tool.icon === "AlertTriangle" ? AlertTriangle : 
-                                            tool.icon === "Info" ? Info :
-                                            tool.icon === "Loader2" ? Loader2 : ImageIcon;
-                        
+                        const IconComponent = lucideIconMap[tool.icon];
                         return <IconComponent size={18} />;
                       })()}
                     </div>
@@ -502,9 +494,9 @@ const ImageCompressor = () => {
                     asChild 
                     className="w-full"
                   >
-                    <a href={`/tools/${tool.slug}`}>
+                    <Link to={`/tools/${tool.slug}`}>
                       Launch Tool
-                    </a>
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>

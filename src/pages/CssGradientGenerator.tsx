@@ -168,7 +168,7 @@ const CssGradientGenerator = () => {
   };
   
   // Preset gradients
-  const gradientPresets = [
+  const gradientPresets: GradientPreset[] = [
     { name: "Sunset", type: "linear", direction: "to right", colors: [{ color: "#F97316", stop: 0 }, { color: "#D946EF", stop: 100 }] },
     { name: "Ocean", type: "linear", direction: "to bottom", colors: [{ color: "#0EA5E9", stop: 0 }, { color: "#8B5CF6", stop: 100 }] },
     { name: "Forest", type: "linear", direction: "to right", colors: [{ color: "#22C55E", stop: 0 }, { color: "#16A34A", stop: 100 }] },
@@ -202,21 +202,21 @@ const CssGradientGenerator = () => {
       description: "Create customizable SVG wave patterns for website backgrounds",
       tags: ["SVG", "CSS", "Design"],
       slug: "svg-wave-generator",
-      icon: "Waves" as keyof typeof import("lucide-react")
+      icon: "Waves" as const
     },
     {
       name: "Color Palette Generator",
       description: "Create beautiful color palettes for your projects",
       tags: ["CSS", "Design", "Color"],
       slug: "color-palette",
-      icon: "Palette" as keyof typeof import("lucide-react")
+      icon: "Palette" as const
     },
     {
       name: "Button Generator",
       description: "Design custom buttons with live preview",
       tags: ["CSS", "HTML", "Design"],
       slug: "button-generator",
-      icon: "Square" as keyof typeof import("lucide-react")
+      icon: "Square" as const
     }
   ];
 

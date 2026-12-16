@@ -40,7 +40,7 @@ const SeoAnalyzer = () => {
     images: { score: number; count: number; withAlt: number; withoutAlt: number; issues: string[] };
     links: { score: number; count: number; internal: number; external: number; issues: string[] };
     mobileOptimized: { score: number; issues: string[] };
-    pageSpeed: { score: number; issues: string[] };
+    htmlPerformance: { score: number; issues: string[] };
     contentQuality: { score: number; wordCount: number; issues: string[] };
   }>({
     title: { score: 0, value: "", issues: [] },
@@ -49,7 +49,7 @@ const SeoAnalyzer = () => {
     images: { score: 0, count: 0, withAlt: 0, withoutAlt: 0, issues: [] },
     links: { score: 0, count: 0, internal: 0, external: 0, issues: [] },
     mobileOptimized: { score: 0, issues: [] },
-    pageSpeed: { score: 0, issues: [] },
+    htmlPerformance: { score: 0, issues: [] },
     contentQuality: { score: 0, wordCount: 0, issues: [] }
   });
   
@@ -57,23 +57,34 @@ const SeoAnalyzer = () => {
   
   const validateUrl = (url: string) => {
     try {
-      new URL(url);
-      return true;
+      const parsed = new URL(url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
     } catch (err) {
       return false;
     }
   };
   
   const fetchHtml = async (url: string) => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      // Using a CORS proxy to fetch the website content
+      // Browsers block most cross-origin reads, so the public page HTML is
+      // fetched through AllOrigins. Only the public URL is sent there; no user
+      // account data or cookies are included in this third-party request.
       const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const response = await fetch(proxyUrl);
+      const response = await fetch(proxyUrl, {
+        signal: controller.signal,
+        credentials: 'omit',
+      });
+      if (!response.ok) throw new Error(`Proxy returned HTTP ${response.status}`);
       const data = await response.json();
+      if (typeof data.contents !== 'string') throw new Error('Proxy did not return HTML content');
       return data.contents;
     } catch (error) {
       console.error("Error fetching HTML:", error);
       throw new Error("Failed to fetch the website content");
+    } finally {
+      clearTimeout(timeout);
     }
   };
   
@@ -176,7 +187,7 @@ const SeoAnalyzer = () => {
       let imagesWithoutAlt = 0;
       
       imgElements.forEach(img => {
-        if (img.getAttribute("alt")) {
+        if (img.hasAttribute("alt")) {
           imagesWithAlt++;
         } else {
           imagesWithoutAlt++;
@@ -203,14 +214,19 @@ const SeoAnalyzer = () => {
       let internalLinks = 0;
       let externalLinks = 0;
       
+      const pageHost = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
       linkElements.forEach(link => {
         const href = link.getAttribute("href");
-        if (href) {
-          if (href.startsWith("http") && !href.includes(url)) {
-            externalLinks++;
-          } else {
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        try {
+          const linkHost = new URL(href, url).hostname.replace(/^www\./, '').toLowerCase();
+          if (linkHost === pageHost) {
             internalLinks++;
+          } else {
+            externalLinks++;
           }
+        } catch {
+          // Ignore malformed link URLs rather than misclassifying them.
         }
       });
       
@@ -250,25 +266,44 @@ const SeoAnalyzer = () => {
         }
       }
       
-      // Page speed (simulated)
-      const speedIssues = [];
-      // In a real app, we would use real metrics from Lighthouse or other APIs
-      let speedScore = Math.floor(Math.random() * 30) + 70; // Random score between 70-100
-      
-      if (speedScore < 80) {
-        speedIssues.push("Page load time could be improved");
+      // Deterministic HTML performance signals. This static analyzer cannot
+      // measure Lighthouse lab metrics without executing the page, so score only
+      // facts present in the fetched HTML instead of inventing random timings.
+      const performanceIssues = [];
+      const htmlBytes = new TextEncoder().encode(html).length;
+      const scriptCount = doc.querySelectorAll('script').length;
+      const stylesheetCount = doc.querySelectorAll('link[rel="stylesheet"]').length;
+      let performanceScore = 100;
+
+      if (htmlBytes > 500000) {
+        performanceIssues.push(`Very large HTML document (${Math.round(htmlBytes / 1024)} KB)`);
+        performanceScore -= 40;
+      } else if (htmlBytes > 200000) {
+        performanceIssues.push(`Large HTML document (${Math.round(htmlBytes / 1024)} KB)`);
+        performanceScore -= 25;
+      } else if (htmlBytes > 100000) {
+        performanceIssues.push(`HTML document is over 100 KB (${Math.round(htmlBytes / 1024)} KB)`);
+        performanceScore -= 10;
       }
-      
-      if (doc.querySelectorAll('script').length > 10) {
-        speedIssues.push("High number of script tags may impact loading speed");
-        speedScore = Math.max(50, speedScore - 20);
+
+      if (scriptCount > 20) {
+        performanceIssues.push(`Very high number of script tags (${scriptCount})`);
+        performanceScore -= 25;
+      } else if (scriptCount > 10) {
+        performanceIssues.push(`High number of script tags (${scriptCount})`);
+        performanceScore -= 15;
       }
-      
-      if (doc.querySelectorAll('link[rel="stylesheet"]').length > 5) {
-        speedIssues.push("Multiple CSS files may slow down page rendering");
-        speedScore = Math.max(50, speedScore - 10);
+
+      if (stylesheetCount > 8) {
+        performanceIssues.push(`Very high number of stylesheets (${stylesheetCount})`);
+        performanceScore -= 15;
+      } else if (stylesheetCount > 5) {
+        performanceIssues.push(`Multiple stylesheets may slow rendering (${stylesheetCount})`);
+        performanceScore -= 10;
       }
-      
+
+      performanceScore = Math.max(0, performanceScore);
+
       // Content quality (simulated)
       const bodyText = doc.body.textContent || "";
       const wordCount = bodyText.split(/\s+/).length;
@@ -293,7 +328,7 @@ const SeoAnalyzer = () => {
         (imageScore * 0.1) +
         (linkScore * 0.1) +
         (mobileScore * 0.15) +
-        (speedScore * 0.1) +
+        (performanceScore * 0.1) +
         (contentScore * 0.1)
       );
       
@@ -305,21 +340,18 @@ const SeoAnalyzer = () => {
         images: { score: imageScore, count: imgElements.length, withAlt: imagesWithAlt, withoutAlt: imagesWithoutAlt, issues: imageIssues },
         links: { score: linkScore, count: linkElements.length, internal: internalLinks, external: externalLinks, issues: linkIssues },
         mobileOptimized: { score: mobileScore, issues: mobileIssues },
-        pageSpeed: { score: speedScore, issues: speedIssues },
+        htmlPerformance: { score: performanceScore, issues: performanceIssues },
         contentQuality: { score: contentScore, wordCount, issues: contentIssues }
       };
       
-      // Add a small delay to simulate processing time
-      setTimeout(() => {
-        setAnalysisResults(results);
-        setSeoScore(overallScore);
-        setIsAnalyzing(false);
-        setAnalysisComplete(true);
-        toast({
-          title: "Analysis Complete",
-          description: `Your website scored ${overallScore} out of 100.`,
-        });
-      }, 1500);
+      setAnalysisResults(results);
+      setSeoScore(overallScore);
+      setIsAnalyzing(false);
+      setAnalysisComplete(true);
+      toast({
+        title: "Analysis Complete",
+        description: `Your website scored ${overallScore} out of 100.`,
+      });
       
     } catch (err) {
       console.error(err);
@@ -362,8 +394,8 @@ Overall Score: ${seoScore}/100
 6. Mobile Optimization (${analysisResults.mobileOptimized.score}/100)
    ${analysisResults.mobileOptimized.issues.length > 0 ? 'Issues: ' + analysisResults.mobileOptimized.issues.join(', ') : 'No issues found'}
 
-7. Page Speed (${analysisResults.pageSpeed.score}/100)
-   ${analysisResults.pageSpeed.issues.length > 0 ? 'Issues: ' + analysisResults.pageSpeed.issues.join(', ') : 'No issues found'}
+7. HTML Performance (${analysisResults.htmlPerformance.score}/100)
+   ${analysisResults.htmlPerformance.issues.length > 0 ? 'Issues: ' + analysisResults.htmlPerformance.issues.join(', ') : 'No issues found'}
 
 8. Content Quality (${analysisResults.contentQuality.score}/100)
    Word Count: ${analysisResults.contentQuality.wordCount}
@@ -436,6 +468,9 @@ Generated by OneStopDev SEO Analyzer
                     {error && (
                       <p className="text-sm text-red-500 mt-1">{error}</p>
                     )}
+                    <p className="text-xs text-muted-foreground mt-2">
+                      Public page HTML is fetched through the AllOrigins CORS proxy because browsers block most cross-origin reads. Only the URL you enter is sent; cookies and account data are not included.
+                    </p>
                   </div>
                   <Button 
                     onClick={analyzeWebsite} 
@@ -572,11 +607,11 @@ Generated by OneStopDev SEO Analyzer
                     </div>
                     
                     <div className="flex items-center gap-2">
-                      {getScoreIcon(analysisResults.pageSpeed.score)}
+                      {getScoreIcon(analysisResults.htmlPerformance.score)}
                       <div>
-                        <h3 className="font-medium">Page Speed</h3>
+                        <h3 className="font-medium">HTML Performance</h3>
                         <p className="text-sm text-muted-foreground">
-                          Score: {analysisResults.pageSpeed.score}/100
+                          Score: {analysisResults.htmlPerformance.score}/100
                         </p>
                       </div>
                     </div>
@@ -808,21 +843,21 @@ Generated by OneStopDev SEO Analyzer
                       </div>
                     </div>
                     
-                    {/* Page Speed */}
+                    {/* HTML Performance */}
                     <div>
                       <h3 className="text-lg font-medium flex items-center gap-2 mb-2">
                         <Clock className="h-4 w-4" />
-                        Page Speed {" "}
-                        <span className={`text-sm ${getScoreColor(analysisResults.pageSpeed.score)}`}>
-                          ({analysisResults.pageSpeed.score}/100)
+                        HTML Performance {" "}
+                        <span className={`text-sm ${getScoreColor(analysisResults.htmlPerformance.score)}`}>
+                          ({analysisResults.htmlPerformance.score}/100)
                         </span>
                       </h3>
                       <div className="text-sm">
-                        <Progress value={analysisResults.pageSpeed.score} className="mb-2" />
+                        <Progress value={analysisResults.htmlPerformance.score} className="mb-2" />
                         
-                        {analysisResults.pageSpeed.issues.length > 0 ? (
+                        {analysisResults.htmlPerformance.issues.length > 0 ? (
                           <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                            {analysisResults.pageSpeed.issues.map((issue, i) => (
+                            {analysisResults.htmlPerformance.issues.map((issue, i) => (
                               <li key={i}>{issue}</li>
                             ))}
                           </ul>

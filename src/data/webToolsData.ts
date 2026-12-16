@@ -1,5 +1,5 @@
 
-import { LucideIcon } from "lucide-react";
+import type { LucideIconName } from "@/lib/lucideIcons";
 
 export interface WebTool {
   id: string;
@@ -7,7 +7,7 @@ export interface WebTool {
   description: string;
   slug: string;
   tags: string[];
-  icon: keyof typeof import("lucide-react");
+  icon: LucideIconName;
   url?: string;
 }
 

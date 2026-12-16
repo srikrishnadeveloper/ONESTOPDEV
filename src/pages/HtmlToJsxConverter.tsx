@@ -49,11 +49,12 @@ function jsString(value: string): string {
 }
 
 function styleAttributeToJsx(element: Element): string {
+  const style = (element as HTMLElement).style;
   const declarations: string[] = [];
-  for (let i = 0; i < element.style.length; i++) {
-    const property = element.style.item(i);
+  for (let i = 0; i < style.length; i++) {
+    const property = style.item(i);
     const camelProperty = property.replace(/-([a-z])/g, (_match, letter: string) => letter.toUpperCase());
-    declarations.push(`${camelProperty}: ${jsString(element.style.getPropertyValue(property).trim())}`);
+    declarations.push(`${camelProperty}: ${jsString(style.getPropertyValue(property).trim())}`);
   }
   return `style={{${declarations.join(', ')}}}`;
 }

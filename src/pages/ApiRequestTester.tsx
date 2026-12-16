@@ -288,7 +288,7 @@ const ApiRequestTester = () => {
 
   // Format JSON for display
   const formatJson = (json: unknown): string => {
-    return typeof json === "object" ? JSON.stringify(json, null, 2) : json;
+    return typeof json === "object" ? JSON.stringify(json, null, 2) : String(json);
   };
 
   // Get status code label with color
@@ -671,7 +671,7 @@ const ApiRequestTester = () => {
                               </SyntaxHighlighter>
                             ) : (
                               <div className="bg-muted p-3 font-mono text-xs overflow-auto max-h-96">
-                                {response}
+                                {String(response)}
                               </div>
                             )
                           ) : (
