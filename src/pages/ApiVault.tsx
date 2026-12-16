@@ -53,6 +53,7 @@ const ApiVault = () => {
         // Never download every stored secret during the routine list view.
         // Values are fetched one at a time only when the user explicitly reveals them.
         .select("id,name,description,created_at")
+        .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -112,7 +113,8 @@ const ApiVault = () => {
       const { error } = await (await getSupabaseClient())
         .from("api_keys")
         .delete()
-        .eq("id", keyId);
+        .eq("id", keyId)
+        .eq("user_id", user!.id);
 
       if (error) {
         console.error("Error deleting API key:", error);
@@ -197,6 +199,7 @@ const ApiVault = () => {
         .from("api_keys")
         .select("key_value")
         .eq("id", keyId)
+        .eq("user_id", user.id)
         .single();
 
       if (error || typeof data?.key_value !== "string") {
