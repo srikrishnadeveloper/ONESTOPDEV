@@ -3,6 +3,7 @@ import { Home, Wrench, Bot, Code, Gift, Globe, Database } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import UserProfileSection from "./UserProfileSection";
+import SearchBar from "./SearchBar";
 
 // Navigation items
 const navItems = [
@@ -71,7 +72,9 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
         )}
       >
         <div className="flex flex-col h-full">
-          {/* Removed SearchBar that was here */}
+          <div className="px-3 py-4 border-b">
+            <SearchBar inSidebar />
+          </div>
 
           <nav className="flex-1 overflow-y-auto px-3 py-4">
             {navItems.map((item) => (

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import UserProfileSection from "./UserProfileSection";
+import SearchBar from "./SearchBar";
 
 interface HeaderProps {
   isSidebarOpen: boolean;
@@ -48,7 +49,9 @@ const Header: React.FC<HeaderProps> = ({ isSidebarOpen, toggleSidebar }) => {
           </Link>
         </div>
 
-        {/* Removed the GlobalSearch component that was here */}
+        <div className="hidden md:flex flex-1 justify-center px-4">
+          <SearchBar className="max-w-xl" />
+        </div>
 
         <div className="flex items-center gap-4">
           <ThemeToggle />

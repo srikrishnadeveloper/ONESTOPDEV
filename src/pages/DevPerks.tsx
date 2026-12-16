@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -29,8 +29,14 @@ const DevPerks = () => {
   const {
     toast
   } = useToast();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const linkedQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(linkedQuery);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  useEffect(() => {
+    setSearchQuery(linkedQuery);
+  }, [linkedQuery]);
   const [filteredPerks, setFilteredPerks] = useState<Perk[]>(perks);
   const [showFilters, setShowFilters] = useState(false);
 

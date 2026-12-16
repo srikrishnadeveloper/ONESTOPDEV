@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,7 +46,13 @@ type SortOption = "Most Popular" | "Newest" | "Alphabetical";
 const AiHub = () => {
   const { toast } = useToast();
   const { user } = useAuth();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const linkedQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(linkedQuery);
+
+  useEffect(() => {
+    setSearchQuery(linkedQuery);
+  }, [linkedQuery]);
   const [selectedCategory, setSelectedCategory] = useState<Category>("All Categories");
   const [selectedPricing, setSelectedPricing] = useState<PricingModel>("All Pricing");
   const [sortBy, setSortBy] = useState<SortOption>("Most Popular");

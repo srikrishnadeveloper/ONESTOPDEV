@@ -55,7 +55,7 @@ export function useSearch(
               category: "Web Tool",
               categoryIcon: categoryIcons["Web Tool"] || null,
               tags: Array.isArray(tool.tags) ? tool.tags : [],
-              path: `/web-tools/${tool.slug || tool.id}`
+              path: `/tools/${tool.slug || tool.id}`
             });
           }
         });
@@ -72,7 +72,7 @@ export function useSearch(
               category: "Developer Tool",
               categoryIcon: categoryIcons["Developer Tool"] || null,
               tags: Array.isArray(tool.tags) ? tool.tags : [],
-              path: `/tools/developer-tools/${tool.id}`
+              path: `/tools/developer-tools?q=${encodeURIComponent(tool.name)}`
             });
           }
         });
@@ -89,7 +89,7 @@ export function useSearch(
               category: "AI Tool",
               categoryIcon: categoryIcons["AI Tool"] || null,
               tags: [tool.category, tool.pricingModel].filter(Boolean),
-              path: `/ai-hub/${tool.id}`
+              path: `/ai-hub?q=${encodeURIComponent(tool.name)}`
             });
           }
         });
@@ -107,7 +107,7 @@ export function useSearch(
               category: "API",
               categoryIcon: categoryIcons["API"] || null,
               tags: Array.isArray(api.tags) ? api.tags : [],
-              path: `/developer-apis/${slug}`
+              path: `/developer-apis?q=${encodeURIComponent(api.name)}`
             });
           }
         });
@@ -124,7 +124,7 @@ export function useSearch(
               category: "Dev Perk",
               categoryIcon: categoryIcons["Dev Perk"] || null,
               tags: Array.isArray(perk.tags) ? perk.tags : [],
-              path: `/dev-perks/${perk.id}`
+              path: `/dev-perks?q=${encodeURIComponent(perk.name)}`
             });
           }
         });

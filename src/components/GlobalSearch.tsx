@@ -159,7 +159,7 @@ export const GlobalSearch = ({
                 Search for tools, AI solutions, developer resources, and more
               </DialogDescription>
             </DialogHeader>
-            <Command className="rounded-lg border-0" aria-describedby="search-description">
+            <Command shouldFilter={false} className="rounded-lg border-0" aria-describedby="search-description">
               <div className="flex items-center border-b px-3">
                 <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                 <CommandInput
@@ -271,7 +271,7 @@ export const GlobalSearch = ({
             className="absolute z-50 w-full mt-1 rounded-md border bg-popover shadow-md animate-in fade-in-0 zoom-in-95" 
             id="search-results"
           >
-            <Command className="rounded-lg border shadow-md">
+            <Command shouldFilter={false} className="rounded-lg border shadow-md">
               {/* Render search results */}
               <SearchResults 
                 groupedResults={groupedResults || {}}

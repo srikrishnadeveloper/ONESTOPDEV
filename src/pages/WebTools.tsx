@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +10,13 @@ import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const WebTools = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const linkedQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(linkedQuery);
+
+  useEffect(() => {
+    setSearchQuery(linkedQuery);
+  }, [linkedQuery]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [filteredTools, setFilteredTools] = useState<WebTool[]>(webTools);
 

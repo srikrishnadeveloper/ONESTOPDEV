@@ -1,5 +1,6 @@
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search, Filter, X, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,13 @@ import { cn } from "@/lib/utils";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const DeveloperApis = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const linkedQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(linkedQuery);
+
+  useEffect(() => {
+    setSearchQuery(linkedQuery);
+  }, [linkedQuery]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 

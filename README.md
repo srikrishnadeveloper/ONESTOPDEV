@@ -30,6 +30,7 @@ OneStopDev is a comprehensive web development toolkit that provides developers w
 - Educational resources and learning materials
 
 ### 👤 User Features
+- Global command search (Ctrl/⌘+K) with direct tool navigation and deep-linked catalog filtering
 - GitHub OAuth authentication
 - Personal profile management
 - Secure API key storage

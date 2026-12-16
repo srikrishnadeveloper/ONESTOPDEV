@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { developerTools, allTags } from "@/data/developerToolsData";
 import DeveloperToolCard from "@/components/DeveloperToolCard";
@@ -9,7 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Search, X } from "lucide-react";
 
 const DeveloperTools = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const linkedQuery = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(linkedQuery);
+
+  useEffect(() => {
+    setSearchQuery(linkedQuery);
+  }, [linkedQuery]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [filteredTools, setFilteredTools] = useState(developerTools);
 
