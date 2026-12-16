@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 import type { User, Session } from '@supabase/supabase-js';
 import { useToast } from './use-toast';
 
@@ -47,6 +47,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     let unsubscribe: (() => void) | undefined;
 
     const setupAuth = async () => {
+      if (!isSupabaseConfigured()) {
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const supabase = await getSupabaseClient();
         const { data: { session: initialSession }, error: sessionError } = await supabase.auth.getSession();
@@ -106,8 +111,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
   }, [navigate, toast]);
 
+  function notifyAuthUnavailable() {
+    toast({
+      title: 'Authentication unavailable',
+      description: 'This static demo deployment does not include Supabase credentials. Public tools remain usable without signing in.',
+    });
+  }
+
   // Sign in with Google
   const signInWithGoogle = async () => {
+    if (!isSupabaseConfigured()) {
+      notifyAuthUnavailable();
+      return;
+    }
+
     try {
       setIsLoading(true);
       
@@ -143,6 +160,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Sign in with GitHub
   const signInWithGithub = async () => {
+    if (!isSupabaseConfigured()) {
+      notifyAuthUnavailable();
+      return;
+    }
+
     try {
       setIsLoading(true);
       
@@ -178,6 +200,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Sign out
   const signOut = async () => {
+    if (!isSupabaseConfigured()) {
+      notifyAuthUnavailable();
+      return;
+    }
+
     try {
       setIsLoading(true);
       

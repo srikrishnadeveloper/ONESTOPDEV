@@ -5,6 +5,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 // missing auth configuration cannot crash the otherwise static application.
 let clientPromise: Promise<SupabaseClient> | null = null;
 
+export function isSupabaseConfigured() {
+  return Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+}
+
 export function getSupabaseClient(): Promise<SupabaseClient> {
   if (!clientPromise) {
     clientPromise = import('@supabase/supabase-js').then(({ createClient }) => {
