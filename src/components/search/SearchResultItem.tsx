@@ -36,13 +36,13 @@ const SearchResultItem: React.FC<SearchResultItemProps> = ({
       onSelect={onSelect}
       className={cn(
         "flex items-start gap-2 p-2",
-        isSelected && "bg-accent"
+        isSelected && "bg-accent text-accent-foreground"
       )}
     >
       <div className="flex-shrink-0 mt-0.5">{categoryIcon}</div>
       <div className="flex flex-col">
         <div className="font-medium">{highlightMatch(name, query)}</div>
-        <div className="text-xs text-muted-foreground line-clamp-1">
+        <div className={cn("text-xs line-clamp-1", isSelected ? "text-accent-foreground/85" : "text-muted-foreground")}>
           {highlightMatch(description, query)}
         </div>
         {tags.length > 0 && (
@@ -60,7 +60,7 @@ const SearchResultItem: React.FC<SearchResultItemProps> = ({
           </div>
         )}
       </div>
-      <ChevronRight className="ml-auto h-4 w-4 text-muted-foreground" />
+      <ChevronRight className={cn("ml-auto h-4 w-4", isSelected ? "text-accent-foreground/85" : "text-muted-foreground")} />
     </CommandItem>
   );
 };

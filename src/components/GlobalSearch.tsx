@@ -152,14 +152,14 @@ export const GlobalSearch = ({
 
         {/* Dialog with proper accessibility attributes */}
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="p-0 gap-0 max-w-3xl">
+          <DialogContent className="p-0 gap-0 max-w-3xl" aria-describedby="search-description">
             <DialogHeader>
               <DialogTitle className="sr-only">Search</DialogTitle>
               <DialogDescription id="search-description" className="sr-only">
                 Search for tools, AI solutions, developer resources, and more
               </DialogDescription>
             </DialogHeader>
-            <Command shouldFilter={false} className="rounded-lg border-0" aria-describedby="search-description">
+            <Command shouldFilter={false} className="rounded-lg border-0">
               <div className="flex items-center border-b px-3">
                 <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                 <CommandInput

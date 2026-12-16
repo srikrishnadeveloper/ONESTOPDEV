@@ -87,7 +87,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         unsubscribe = () => subscription.unsubscribe();
         setIsLoading(false);
       } catch (error) {
-        console.error('Error in auth setup:', error);
+        // An unconfigured Supabase deployment is a supported static mode —
+        // the tools all work without auth — not an error worth console noise
+        // on every page load.
+        if (error instanceof Error && error.message.includes('not configured')) {
+          console.info('Auth features disabled: Supabase is not configured for this deployment.');
+        } else {
+          console.error('Error in auth setup:', error);
+        }
         if (!cancelled) setIsLoading(false);
       }
     };

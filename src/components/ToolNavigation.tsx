@@ -30,19 +30,19 @@ const ToolNavigation = ({ currentToolSlug }: ToolNavigationProps) => {
         )}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         {previousTool ? (
           <Button variant="outline" size="sm" asChild className="gap-2">
             <Link to={`/tools/${previousTool.slug}`}>
               <ArrowLeft className="h-4 w-4" />
-              <span className="max-w-36 truncate">{previousTool.name}</span>
+              <span className="max-w-24 sm:max-w-36 truncate">{previousTool.name}</span>
             </Link>
           </Button>
         ) : <span className="hidden sm:inline-block w-24" />}
         {nextTool && (
           <Button variant="outline" size="sm" asChild className="gap-2">
             <Link to={`/tools/${nextTool.slug}`}>
-              <span className="max-w-36 truncate">{nextTool.name}</span>
+              <span className="max-w-24 sm:max-w-36 truncate">{nextTool.name}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
