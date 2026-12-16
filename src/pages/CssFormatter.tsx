@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -70,73 +70,46 @@ const CssFormatter = () => {
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const { toast } = useToast();
 
-  // CSS Formatting function
-  const formatCss = (css: string, minify: boolean = false): string => {
+  // CSS formatting uses real parsers. Regex-only rewriting corrupts strings,
+  // comments inside data URIs, media query spacing, and modern CSS syntax.
+  const formatCss = useCallback(async (css: string, minify: boolean = false): Promise<string> => {
     if (!css.trim()) return "";
-    
+
+    if (minify) {
+      const { minify: minifyCss } = await import('csso');
+      return minifyCss(css).css;
+    }
+
+    const [prettier, postcssPlugin] = await Promise.all([
+      import('prettier/standalone'),
+      import('prettier/plugins/postcss'),
+    ]);
+    return prettier.format(css, {
+      parser: 'css',
+      plugins: [postcssPlugin],
+    });
+  }, []);
+
+  const runFormat = useCallback(async (css: string, minify: boolean): Promise<string> => {
+    setIsProcessing(true);
     try {
-      setIsProcessing(true);
-      
-      if (minify) {
-        // Minify CSS: remove comments, newlines, and excess whitespace
-        return css
-          .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
-          .replace(/([^0-9a-zA-Z.#])\s+/g, '$1') // Remove space after some characters
-          .replace(/\s([^0-9a-zA-Z.#]+)/g, '$1') // Remove space before some characters
-          .replace(/;}/g, '}') // Remove unnecessary semicolons
-          .replace(/\n/g, '') // Remove new lines
-          .replace(/\s+/g, ' ') // Convert multiple spaces to single space
-          .trim();
-      } else {
-        // Format CSS for readability
-        // Step 1: Normalize whitespace and remove comments
-        const normalized = css
-          .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
-          .replace(/[\n\r]/g, '') // Remove all newlines
-          .replace(/\s+/g, ' ') // Normalize spaces
-          .replace(/\s*([{}:;,])\s*/g, '$1') // Remove spaces around special chars
-          .replace(/}/g, '}\n') // Add newline after each rule
-          .replace(/{/g, ' {\n') // Format opening braces
-          .replace(/;/g, ';\n') // Add newline after semicolons
-          .replace(/,/g, ',\n') // Add newline after commas
-          .trim();
-          
-        // Step 2: Handle indentation
-        let result = '';
-        let indentLevel = 0;
-        const lines = normalized.split('\n');
-        
-        for (const line of lines) {
-          if (line.includes('}')) {
-            indentLevel = Math.max(0, indentLevel - 1);
-          }
-          
-          const indent = '  '.repeat(indentLevel);
-          result += indent + line.trim() + '\n';
-          
-          if (line.includes('{')) {
-            indentLevel++;
-          }
-        }
-        
-        return result.trim();
-      }
+      return await formatCss(css, minify);
     } catch (error) {
       console.error("CSS formatting error:", error);
       toast({
         title: "Error Formatting CSS",
-        description: "There was an issue formatting your CSS. Please check your input and try again.",
+        description: error instanceof Error ? error.message : "There was an issue formatting your CSS.",
         variant: "destructive",
       });
-      return css; // Return original CSS on error
+      return css;
     } finally {
       setIsProcessing(false);
     }
-  };
+  }, [formatCss, toast]);
 
   // Handle form submission
-  const onSubmit = (values: FormValues) => {
-    const formattedCss = formatCss(values.inputCss, isMinifyMode);
+  const onSubmit = async (values: FormValues) => {
+    const formattedCss = await runFormat(values.inputCss, isMinifyMode);
     setOutputCss(formattedCss);
   };
 
@@ -159,13 +132,14 @@ const CssFormatter = () => {
   };
 
   // Toggle minify mode
-  const toggleMinifyMode = () => {
-    setIsMinifyMode(!isMinifyMode);
+  const toggleMinifyMode = async () => {
+    const nextMinifyMode = !isMinifyMode;
+    setIsMinifyMode(nextMinifyMode);
     
     // Re-apply formatting if output already exists
     if (outputCss) {
       const inputCss = form.getValues("inputCss");
-      const formattedCss = formatCss(inputCss, !isMinifyMode);
+      const formattedCss = await runFormat(inputCss, nextMinifyMode);
       setOutputCss(formattedCss);
     }
   };
@@ -181,13 +155,12 @@ const CssFormatter = () => {
     const subscription = form.watch((value) => {
       // Auto-format on input change if there's already content in the output
       if (outputCss && value.inputCss) {
-        const formattedCss = formatCss(value.inputCss, isMinifyMode);
-        setOutputCss(formattedCss);
+        void runFormat(value.inputCss, isMinifyMode).then(setOutputCss);
       }
     });
     
     return () => subscription.unsubscribe();
-  }, [form.watch, isMinifyMode, outputCss]);
+  }, [form, isMinifyMode, outputCss, runFormat]);
 
   return (
     <MainLayout>
