@@ -33,7 +33,13 @@ function corsHeaders(origin: string | null) {
 }
 
 function clientKey(req: Request) {
-  return (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const forwarded = (req.headers.get("x-forwarded-for") || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  // Proxies append the peer they directly observed. The first value is easiest
+  // for a client to spoof, so rate-limit the rightmost forwarding address.
+  return forwarded[forwarded.length - 1] || "unknown";
 }
 
 function isRateLimited(req: Request) {
