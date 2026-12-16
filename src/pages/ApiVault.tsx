@@ -58,7 +58,6 @@ const ApiVault = () => {
         throw new Error(error.message);
       }
 
-      console.log("API keys fetched successfully:", data);
       return data as ApiKey[];
     },
     enabled: !!user,
@@ -67,7 +66,6 @@ const ApiVault = () => {
   // Mutation to add a new API key
   const addApiKeyMutation = useMutation({
     mutationFn: async (newKey: typeof newApiKey) => {
-      console.log("Adding new API key:", newKey.name);
       const { data, error } = await (await getSupabaseClient())
         .from("api_keys")
         .insert([
@@ -85,7 +83,6 @@ const ApiVault = () => {
         throw new Error(error.message);
       }
 
-      console.log("API key added successfully:", data);
       return data;
     },
     onSuccess: () => {
@@ -110,7 +107,6 @@ const ApiVault = () => {
   // Mutation to delete an API key
   const deleteApiKeyMutation = useMutation({
     mutationFn: async (keyId: string) => {
-      console.log("Deleting API key:", keyId);
       const { error } = await (await getSupabaseClient())
         .from("api_keys")
         .delete()
@@ -121,7 +117,6 @@ const ApiVault = () => {
         throw new Error(error.message);
       }
 
-      console.log("API key deleted successfully");
       return keyId;
     },
     onSuccess: (keyId) => {
@@ -225,7 +220,7 @@ const ApiVault = () => {
             <div>
               <h1 className="text-4xl font-bold mb-2">API Vault</h1>
               <p className="text-muted-foreground">
-                Securely store and manage your API keys
+    Store and manage your API keys
               </p>
             </div>
             <div className="mt-4 md:mt-0">
@@ -240,7 +235,7 @@ const ApiVault = () => {
                   <DialogHeader>
                     <DialogTitle>Add New API Key</DialogTitle>
                     <DialogDescription>
-                      Store your API key securely. We encrypt your keys at rest.
+                      Store your API key in your private authenticated vault.
                     </DialogDescription>
                   </DialogHeader>
                   <form onSubmit={handleAddApiKey}>
