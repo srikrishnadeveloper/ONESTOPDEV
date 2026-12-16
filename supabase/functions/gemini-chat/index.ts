@@ -1,6 +1,7 @@
 const GEMINI_MODEL = "gemini-2.0-flash";
 const MAX_MESSAGES = 30;
 const MAX_MESSAGE_CHARS = 4_000;
+const MAX_BODY_BYTES = 160_000;
 
 const defaultAllowedOrigins = new Set([
   "https://onestopdev.vercel.app",
@@ -72,6 +73,37 @@ When a user asks for any dev tool or AI platform, respond with:
 type ChatPart = { text?: unknown };
 type ChatMessage = { role?: unknown; parts?: unknown };
 
+
+async function readLimitedJson(req: Request, maxBytes: number) {
+  const declaredLength = Number(req.headers.get("content-length") || "0");
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    throw new Error("body too large");
+  }
+
+  if (!req.body) return {};
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error("body too large");
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 function jsonResponse(body: unknown, status = 200, origin: string | null = null) {
   return new Response(JSON.stringify(body), {
     status,
@@ -119,8 +151,11 @@ Deno.serve(async (req) => {
 
   let payload: { contents?: unknown };
   try {
-    payload = await req.json();
-  } catch {
+    payload = await readLimitedJson(req, MAX_BODY_BYTES);
+  } catch (error) {
+    if (error instanceof Error && error.message === "body too large") {
+      return jsonResponse({ error: "Request body too large" }, 413, origin);
+    }
     return jsonResponse({ error: "Invalid JSON body" }, 400, origin);
   }
 
