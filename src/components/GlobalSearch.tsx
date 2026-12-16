@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X, Loader2 } from "lucide-react";
 import { Command, CommandDialog, CommandInput } from "@/components/ui/command";
@@ -35,7 +35,7 @@ export const GlobalSearch = ({
   const navigate = useNavigate();
   const commandRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const categoryIcons = getCategoryIcons();
+  const categoryIcons = useMemo(() => getCategoryIcons(), []);
 
   const {
     query,
@@ -60,7 +60,7 @@ export const GlobalSearch = ({
   }, [variant]);
 
   // Handle click on search result
-  const handleSelect = (item: SearchItem) => {
+  const handleSelect = useCallback((item: SearchItem) => {
     try {
       if (item && item.path) {
         navigate(item.path);
@@ -73,7 +73,7 @@ export const GlobalSearch = ({
       console.error("Navigation error:", error);
       // Keep the search open if navigation fails
     }
-  };
+  }, [navigate, setQuery]);
 
   // Handle keyboard navigation
   useEffect(() => {
@@ -109,7 +109,7 @@ export const GlobalSearch = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, filteredResults, selectedIndex]);
+  }, [open, filteredResults, selectedIndex, handleSelect]);
 
   // Reset selected index when results change
   useEffect(() => {
@@ -121,7 +121,7 @@ export const GlobalSearch = ({
     if (query?.trim().length > 0 && !open) {
       setOpen(true);
     }
-  }, [query]);
+  }, [query, open]);
 
   // Dialog variant (command+k popup)
   if (variant === "dialog") {
