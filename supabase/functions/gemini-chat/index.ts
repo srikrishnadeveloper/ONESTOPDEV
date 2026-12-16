@@ -2,6 +2,7 @@ const GEMINI_MODEL = "gemini-2.0-flash";
 const MAX_MESSAGES = 30;
 const MAX_MESSAGE_CHARS = 4_000;
 const MAX_BODY_BYTES = 160_000;
+const GEMINI_TIMEOUT_MS = 20_000;
 
 const defaultAllowedOrigins = new Set([
   "https://onestopdev.vercel.app",
@@ -162,10 +163,15 @@ Deno.serve(async (req) => {
   const validated = validateContents(payload.contents);
   if ("error" in validated) return jsonResponse({ error: validated.error }, 400, origin);
 
-  const upstream = await fetch(
+  const upstreamController = new AbortController();
+  const upstreamTimeout = setTimeout(() => upstreamController.abort(), GEMINI_TIMEOUT_MS);
+  let upstream: Response;
+  try {
+    upstream = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
     {
       method: "POST",
+      signal: upstreamController.signal,
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": apiKey,
@@ -187,7 +193,16 @@ Deno.serve(async (req) => {
         },
       }),
     },
-  );
+    );
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") {
+      return jsonResponse({ error: "AI service timed out" }, 504, origin);
+    }
+    console.error("Gemini upstream fetch failed", error instanceof Error ? error.message : "unknown");
+    return jsonResponse({ error: "AI service is temporarily unavailable" }, 502, origin);
+  } finally {
+    clearTimeout(upstreamTimeout);
+  }
 
   const data = await upstream.json().catch(() => null);
   if (!upstream.ok) {
