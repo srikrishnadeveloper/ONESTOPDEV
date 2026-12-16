@@ -77,120 +77,33 @@ const HtmlValidator = () => {
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const { toast } = useToast();
 
-  // HTML validation function
-  const validateHtml = (html: string): ValidationError[] => {
+  // HTML validation uses HTMLHint's real tokenizer/parser instead of line-based
+  // regex matching, which misses multiline markup and treats tags inside quoted
+  // attribute values or text as real elements.
+  const validateHtml = async (html: string): Promise<ValidationError[]> => {
     if (!html.trim()) return [];
-    
+
+    setIsProcessing(true);
     try {
-      setIsProcessing(true);
-      const errors: ValidationError[] = [];
-      
-      // Check for basic HTML structure
-      if (!html.includes('<!DOCTYPE html>') && !html.includes('<!doctype html>')) {
-        errors.push({
-          line: 1,
-          column: 1,
-          message: 'Missing DOCTYPE declaration',
-          type: 'warning'
-        });
-      }
-      
-      // Check for unopened/unclosed tags
-      const openTags: string[] = [];
-      const lines = html.split('\n');
-      
-      const tagRegex = /<\/?([a-z][a-z0-9]*)\b[^>]*>/gi;
-      const selfClosingTags = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'];
-      
-      lines.forEach((line, lineIndex) => {
-        let match;
-        let lastIndex = 0;
-        
-        while ((match = tagRegex.exec(line)) !== null) {
-          const fullTag = match[0];
-          const tagName = match[1].toLowerCase();
-          lastIndex = match.index + fullTag.length;
-          
-          // Skip comments
-          if (fullTag.startsWith('<!--') || fullTag.endsWith('-->')) continue;
-          
-          // Self-closing tag
-          if (fullTag.endsWith('/>') || selfClosingTags.includes(tagName)) {
-            continue;
-          }
-          
-          // Closing tag
-          if (fullTag.startsWith('</')) {
-            if (openTags.length === 0) {
-              errors.push({
-                line: lineIndex + 1,
-                column: match.index + 1,
-                message: `Unexpected closing tag: ${tagName}`,
-                type: 'error'
-              });
-            } else if (openTags[openTags.length - 1] !== tagName) {
-              errors.push({
-                line: lineIndex + 1,
-                column: match.index + 1,
-                message: `Mismatched closing tag: expected ${openTags[openTags.length - 1]}, found ${tagName}`,
-                type: 'error'
-              });
-            } else {
-              openTags.pop();
-            }
-          } 
-          // Opening tag
-          else {
-            openTags.push(tagName);
-          }
-        }
+      const { default: htmlhint } = await import('htmlhint');
+      const messages = htmlhint.HTMLHint.verify(html, {
+        'doctype-first': true,
+        'doctype-html5': true,
+        'tag-pair': true,
+        'tag-no-obsolete': true,
+        'alt-require': true,
+        'attr-no-duplication': true,
+        'id-unique': true,
+        'spec-char-escape': true,
+        'src-not-empty': true,
       });
-      
-      // Check for unclosed tags at the end
-      if (openTags.length > 0) {
-        openTags.forEach(tag => {
-          errors.push({
-            line: lines.length,
-            column: lines[lines.length - 1].length,
-            message: `Unclosed tag: ${tag}`,
-            type: 'error'
-          });
-        });
-      }
-      
-      // Check for deprecated tags
-      const deprecatedTags = ['applet', 'basefont', 'center', 'dir', 'font', 'isindex', 'menu', 'strike', 's', 'u', 'frame', 'frameset', 'noframes', 'acronym', 'big', 'tt'];
-      
-      lines.forEach((line, lineIndex) => {
-        deprecatedTags.forEach(tag => {
-          const tagRegex = new RegExp(`<${tag}[\\s>]`, 'i');
-          if (tagRegex.test(line)) {
-            errors.push({
-              line: lineIndex + 1,
-              column: line.indexOf(`<${tag}`) + 1,
-              message: `Deprecated tag: ${tag}`,
-              type: 'warning'
-            });
-          }
-        });
-      });
-      
-      // Check for common HTML errors like missing alt attributes on images
-      lines.forEach((line, lineIndex) => {
-        const imgRegex = /<img\s[^>]*?(?:src\s*=\s*['"](.*?)['"][^>]*?)?(?:alt\s*=\s*['"](.*?)['"][^>]*?)?[^>]*?>/i;
-        const imgMatch = imgRegex.exec(line);
-        
-        if (imgMatch && !imgMatch[0].includes('alt=')) {
-          errors.push({
-            line: lineIndex + 1,
-            column: line.indexOf('<img') + 1,
-            message: 'Missing alt attribute on img tag',
-            type: 'warning'
-          });
-        }
-      });
-      
-      return errors;
+
+      return messages.map((message) => ({
+        line: message.line,
+        column: message.col,
+        message: message.message,
+        type: message.type === 'error' ? 'error' : 'warning',
+      }));
     } catch (error) {
       console.error("HTML validation error:", error);
       toast({
@@ -210,8 +123,8 @@ const HtmlValidator = () => {
   };
 
   // Handle form submission
-  const onSubmit = (values: FormValues) => {
-    const errors = validateHtml(values.inputHtml);
+  const onSubmit = async (values: FormValues) => {
+    const errors = await validateHtml(values.inputHtml);
     setValidationResults(errors);
     setIsValid(errors.length === 0);
   };

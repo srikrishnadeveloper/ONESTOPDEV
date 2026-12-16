@@ -46,6 +46,7 @@
     "csso": "^5.0.5",
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.3.0",
+    "htmlhint": "^1.9.2",
     "input-otp": "^1.2.4",
     "jszip": "^3.10.1",
     "lucide-react": "^0.462.0",
@@ -88,6 +89,8 @@
     "vite": "^7.3.8"
   },
   "overrides": {
-    "postcss-selector-parser": "^6.1.6"
+    "postcss-selector-parser": "^6.1.6",
+    "glob": "^15.0.5",
+    "minimatch": "^11.0.13"
   }
 }
