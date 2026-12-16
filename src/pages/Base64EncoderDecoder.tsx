@@ -29,6 +29,25 @@ import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function base64ToBytes(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+
 const Base64EncoderDecoder: React.FC = () => {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
@@ -136,7 +155,7 @@ const Base64EncoderDecoder: React.FC = () => {
       } else {
         // Encode text to Base64
         try {
-          const base64Encoded = btoa(encodeURIComponent(inputText));
+          const base64Encoded = bytesToBase64(new TextEncoder().encode(inputText));
           setOutputText(base64Encoded);
         } catch (err) {
           setError("Failed to encode the text. Make sure it contains valid characters.");
@@ -185,32 +204,19 @@ const Base64EncoderDecoder: React.FC = () => {
           }
           
           try {
-            // See if it might be a file by trying to detect MIME type
-            const binaryString = atob(cleanBase64);
-            
-            // Check for common file signatures in the binary data
-            const uint8Array = new Uint8Array(binaryString.length);
-            for (let i = 0; i < binaryString.length; i++) {
-              uint8Array[i] = binaryString.charCodeAt(i);
-            }
+            const bytes = base64ToBytes(cleanBase64);
             
             // Detect common file types by their signatures
-            const mimeType = detectMimeType(uint8Array);
+            const mimeType = detectMimeType(bytes);
             
-            if (mimeType && isLikelyBinaryContent(binaryString)) {
+            if (mimeType && isLikelyBinaryContent(bytes)) {
               // Likely binary content
               setFileType(mimeType);
               setIsOutputFile(true);
               setOutputText(cleanBase64);
             } else {
               // Text content
-              try {
-                const decodedText = decodeURIComponent(atob(cleanBase64));
-                setOutputText(decodedText);
-              } catch {
-                // If decodeURIComponent fails, try without it
-                setOutputText(atob(cleanBase64));
-              }
+              setOutputText(new TextDecoder().decode(bytes));
             }
           } catch {
             // Not a valid Base64 string
@@ -246,13 +252,13 @@ const Base64EncoderDecoder: React.FC = () => {
     });
   };
 
-  const isLikelyBinaryContent = (text: string): boolean => {
-    // Check if the string contains a high percentage of non-printable characters
-    const nonPrintable = text.split('').filter(char => 
-      char.charCodeAt(0) < 32 || char.charCodeAt(0) > 126
+  const isLikelyBinaryContent = (bytes: Uint8Array): boolean => {
+    // Check if the bytes contain a high percentage of non-printable characters
+    const nonPrintable = Array.from(bytes).filter(byte =>
+      (byte < 32 && byte !== 9 && byte !== 10 && byte !== 13) || byte > 126
     ).length;
-    
-    return (nonPrintable / text.length) > 0.1; // If more than 10% are non-printable
+
+    return bytes.length > 0 && (nonPrintable / bytes.length) > 0.1;
   };
 
   const detectMimeType = (bytes: Uint8Array): string | null => {
