@@ -1,6 +1,7 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
-const FORMAT_VERSION = 'v1';
+const FORMAT_VERSION = 'osd-v1';
+const LEGACY_FORMAT_VERSION = 'v1';
 const PBKDF2_ITERATIONS = 310000;
 
 function bytesToBase64(bytes: Uint8Array): string {
@@ -45,7 +46,7 @@ async function deriveKey(passphrase: string, salt: Uint8Array): Promise<CryptoKe
 }
 
 export function isVaultEncrypted(value: string): boolean {
-  return value.startsWith(`${FORMAT_VERSION}:`);
+  return value.startsWith(`${FORMAT_VERSION}:`) || value.startsWith(`${LEGACY_FORMAT_VERSION}:`);
 }
 
 export async function encryptVaultSecret(secret: string, passphrase: string): Promise<string> {
@@ -68,7 +69,7 @@ export async function encryptVaultSecret(secret: string, passphrase: string): Pr
 
 export async function decryptVaultSecret(payload: string, passphrase: string): Promise<string> {
   const [version, saltBase64, ivBase64, ciphertextBase64] = payload.split(':');
-  if (version !== FORMAT_VERSION || !saltBase64 || !ivBase64 || !ciphertextBase64) {
+  if ((version !== FORMAT_VERSION && version !== LEGACY_FORMAT_VERSION) || !saltBase64 || !ivBase64 || !ciphertextBase64) {
     throw new Error('Unsupported encrypted vault format');
   }
 
