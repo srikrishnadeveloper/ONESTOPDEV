@@ -127,15 +127,6 @@ export const perks: Perk[] = [
     isVerified: true
   },
   {
-    id: "vercel-pro-student",
-    name: "Vercel Pro for Students",
-    description: "Get Vercel Pro for free with unlimited projects, builds, and team members.",
-    tags: ["Student-only", "Developer Tools", "Cloud Platforms"],
-    link: "https://vercel.com/docs/concepts/next.js/learn/pro-students",
-    icon: "Box",
-    isVerified: true
-  },
-  {
     id: "netlify-starter",
     name: "Netlify Starter",
     description: "Deploy sites with a generous free tier including continuous deployment and forms.",
