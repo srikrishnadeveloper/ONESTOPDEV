@@ -388,22 +388,22 @@ const ApiRequestTester = () => {
                     onOpenChange={(open) => setIsHeadersCollapsed(!open)}
                     className="border rounded-md"
                   >
-                    <CollapsibleTrigger className="flex items-center justify-between w-full p-3 hover:bg-accent/50 rounded-md">
-                      <div className="flex items-center font-medium">
-                        {isHeadersCollapsed ? <ChevronRight className="w-4 h-4 mr-2" /> : <ChevronDown className="w-4 h-4 mr-2" />}
-                        Headers
-                      </div>
+                    <div className="flex items-center rounded-md hover:bg-accent/50">
+                      <CollapsibleTrigger className="flex items-center flex-1 p-3">
+                        <div className="flex items-center font-medium">
+                          {isHeadersCollapsed ? <ChevronRight className="w-4 h-4 mr-2" /> : <ChevronDown className="w-4 h-4 mr-2" />}
+                          Headers
+                        </div>
+                      </CollapsibleTrigger>
                       <Button 
                         variant="ghost" 
                         size="sm" 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addKeyValuePair("headers");
-                        }}
+                        className="mr-2"
+                        onClick={() => addKeyValuePair("headers")}
                       >
                         <Plus className="h-4 w-4 mr-1" /> Add
                       </Button>
-                    </CollapsibleTrigger>
+                    </div>
                     <CollapsibleContent className="p-3 pt-0">
                       <div className="space-y-2">
                         {headers.map((header) => (
@@ -446,22 +446,22 @@ const ApiRequestTester = () => {
                     onOpenChange={(open) => setIsParamsCollapsed(!open)}
                     className="border rounded-md"
                   >
-                    <CollapsibleTrigger className="flex items-center justify-between w-full p-3 hover:bg-accent/50 rounded-md">
-                      <div className="flex items-center font-medium">
-                        {isParamsCollapsed ? <ChevronRight className="w-4 h-4 mr-2" /> : <ChevronDown className="w-4 h-4 mr-2" />}
-                        Query Parameters
-                      </div>
+                    <div className="flex items-center rounded-md hover:bg-accent/50">
+                      <CollapsibleTrigger className="flex items-center flex-1 p-3">
+                        <div className="flex items-center font-medium">
+                          {isParamsCollapsed ? <ChevronRight className="w-4 h-4 mr-2" /> : <ChevronDown className="w-4 h-4 mr-2" />}
+                          Query Parameters
+                        </div>
+                      </CollapsibleTrigger>
                       <Button 
                         variant="ghost" 
                         size="sm" 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addKeyValuePair("params");
-                        }}
+                        className="mr-2"
+                        onClick={() => addKeyValuePair("params")}
                       >
                         <Plus className="h-4 w-4 mr-1" /> Add
                       </Button>
-                    </CollapsibleTrigger>
+                    </div>
                     <CollapsibleContent className="p-3 pt-0">
                       <div className="space-y-2">
                         {params.map((param) => (
