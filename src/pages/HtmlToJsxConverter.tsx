@@ -9,6 +9,141 @@ import { webTools } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import { Copy, ArrowRight, Code2, FileCode, AlertTriangle } from "lucide-react";
 
+const VOID_ELEMENTS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+  'meta', 'param', 'source', 'track', 'wbr',
+]);
+
+const ATTRIBUTE_NAME_MAP: Record<string, string> = {
+  class: 'className',
+  for: 'htmlFor',
+  tabindex: 'tabIndex',
+  readonly: 'readOnly',
+  maxlength: 'maxLength',
+  colspan: 'colSpan',
+  rowspan: 'rowSpan',
+  srcset: 'srcSet',
+  usemap: 'useMap',
+  autofocus: 'autoFocus',
+  autocomplete: 'autoComplete',
+  autocapitalize: 'autoCapitalize',
+  crossorigin: 'crossOrigin',
+  datetime: 'dateTime',
+  enctype: 'encType',
+  formaction: 'formAction',
+  frameborder: 'frameBorder',
+  marginheight: 'marginHeight',
+  marginwidth: 'marginWidth',
+  novalidate: 'noValidate',
+  viewbox: 'viewBox',
+};
+
+const BOOLEAN_ATTRIBUTES = new Set([
+  'allowFullScreen', 'async', 'autoFocus', 'autoPlay', 'checked', 'controls',
+  'default', 'defer', 'disabled', 'hidden', 'loop', 'multiple', 'muted',
+  'noValidate', 'open', 'readOnly', 'required', 'reversed', 'selected',
+]);
+
+function jsString(value: string): string {
+  return JSON.stringify(value);
+}
+
+function styleAttributeToJsx(element: Element): string {
+  const declarations: string[] = [];
+  for (let i = 0; i < element.style.length; i++) {
+    const property = element.style.item(i);
+    const camelProperty = property.replace(/-([a-z])/g, (_match, letter: string) => letter.toUpperCase());
+    declarations.push(`${camelProperty}: ${jsString(element.style.getPropertyValue(property).trim())}`);
+  }
+  return `style={{${declarations.join(', ')}}}`;
+}
+
+function eventAttributeName(attributeName: string): string {
+  return `on${attributeName.slice(2).charAt(0).toUpperCase()}${attributeName.slice(3)}`;
+}
+
+function escapeJsxComment(comment: string): string {
+  return comment.replace(/\*\//g, '* /');
+}
+
+function textToJsx(text: string, preserveWhitespace: boolean): string | null {
+  if (!text) return null;
+  if (!preserveWhitespace && !text.trim()) {
+    // Inter-element whitespace is significant in inline HTML. Preserve its
+    // collapsed rendering effect without carrying source indentation into JSX.
+    return '{" "}';
+  }
+  const normalized = preserveWhitespace ? text : text.replace(/\s+/g, ' ');
+  return `{${jsString(normalized)}}`;
+}
+
+function nodeToJsx(node: Node, depth = 0, preserveWhitespace = false): string {
+  const indent = '  '.repeat(depth);
+
+  if (node.nodeType === Node.TEXT_NODE) {
+    const text = textToJsx(node.textContent || '', preserveWhitespace);
+    return text ? `${indent}${text}\n` : '';
+  }
+
+  if (node.nodeType === Node.COMMENT_NODE) {
+    return `${indent}{/*${escapeJsxComment(node.textContent || '')}*/}\n`;
+  }
+
+  if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+  const element = node as Element;
+  const tagName = element.tagName.toLowerCase();
+  const nextPreserveWhitespace = preserveWhitespace || tagName === 'pre' || tagName === 'textarea';
+  const attributes: string[] = [];
+
+  for (const attribute of Array.from(element.attributes)) {
+    const originalName = attribute.name.toLowerCase();
+    let name = ATTRIBUTE_NAME_MAP[originalName] || originalName;
+    const value = attribute.value;
+
+    if (originalName === 'style') {
+      attributes.push(styleAttributeToJsx(element));
+      continue;
+    }
+
+    if (/^on[a-z]+$/.test(originalName)) {
+      name = eventAttributeName(originalName);
+      attributes.push(`${name}={(event) => {\n${value}\n}}`);
+      continue;
+    }
+
+    if (BOOLEAN_ATTRIBUTES.has(name) && value === '') {
+      attributes.push(`${name}={true}`);
+      continue;
+    }
+
+    attributes.push(`${name}=${jsString(value)}`);
+  }
+
+  const attributeSuffix = attributes.length > 0 ? ` ${attributes.join(' ')}` : '';
+  const children = Array.from(element.childNodes)
+    .map((child) => nodeToJsx(child, depth + 1, nextPreserveWhitespace))
+    .join('');
+
+  if (VOID_ELEMENTS.has(tagName) || children.length === 0) {
+    return `${indent}<${tagName}${attributeSuffix} />\n`;
+  }
+
+  return `${indent}<${tagName}${attributeSuffix}>\n${children}${indent}</${tagName}>\n`;
+}
+
+function convertHtmlFragmentToJsx(html: string): string {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+
+  const children = Array.from(template.content.childNodes)
+    .map((child) => nodeToJsx(child, 1))
+    .join('');
+
+  return `<>\n${children}</>`;
+}
+
+
 const HtmlToJsxConverter: React.FC = () => {
   const [htmlInput, setHtmlInput] = useState<string>("");
   const [jsxOutput, setJsxOutput] = useState<string>("");
@@ -21,8 +156,10 @@ const HtmlToJsxConverter: React.FC = () => {
     (tool.tags.includes("HTML") || tool.tags.includes("JavaScript") || tool.tags.includes("React"))
   ).slice(0, 4);
 
-  // Convert HTML to JSX
-  const convertToJsx = () => {
+  // Convert HTML to JSX with the browser's real HTML parser. Regex rewriting
+  // cannot distinguish markup from text, quoted attribute values, comments, or
+  // nested tags and routinely corrupts valid HTML.
+  const convertToJsx = React.useCallback(() => {
     try {
       if (!htmlInput.trim()) {
         setJsxOutput("");
@@ -30,74 +167,22 @@ const HtmlToJsxConverter: React.FC = () => {
         return;
       }
 
-      // Clean up and convert HTML to JSX
-      let jsx = htmlInput;
+      const jsx = convertHtmlFragmentToJsx(htmlInput);
+      setJsxOutput(jsx);
 
-      // Convert class to className
-      jsx = jsx.replace(/class=/g, "className=");
-
-      // Convert for to htmlFor
-      jsx = jsx.replace(/for=/g, "htmlFor=");
-
-      // Convert inline styles to JSX style objects
-      jsx = jsx.replace(/style="([^"]*)"/g, (match, styleString) => {
-        if (!styleString) return 'style={{}}';
-        
-        // Convert CSS properties to camelCase and create style object
-        const styleObj = styleString.split(';')
-          .filter(style => style.trim() !== '')
-          .map(style => {
-            const [property, value] = style.split(':').map(s => s.trim());
-            if (!property || !value) return null;
-            
-            // Convert kebab-case to camelCase
-            const camelProperty = property.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
-            
-            // Handle numeric values
-            const processedValue = /^\d+$/.test(value) ? value : `'${value}'`;
-            
-            return `${camelProperty}: ${processedValue}`;
-          })
-          .filter(Boolean)
-          .join(', ');
-        
-        return `style={{${styleObj}}}`;
-      });
-
-      // Convert self-closing tags
-      const selfClosingTags = ['img', 'input', 'br', 'hr', 'meta', 'link', 'area', 'base', 'col', 'embed', 'param', 'source', 'track', 'wbr'];
-      
-      selfClosingTags.forEach(tag => {
-        // Replace tags like <img> or <img attr="value"> with self-closing format
-        const regex = new RegExp(`<${tag}([^>]*)(?<!/)>`, 'g');
-        jsx = jsx.replace(regex, `<${tag}$1 />`);
-      });
-
-      // Handle boolean attributes (attributes without values)
-      const booleanAttributes = ['disabled', 'checked', 'readOnly', 'required', 'autoFocus', 'multiple'];
-      
-      booleanAttributes.forEach(attr => {
-        // Convert attributes like 'disabled' to 'disabled={true}'
-        const regex = new RegExp(`(\\s${attr})(\\s|>)`, 'g');
-        jsx = jsx.replace(regex, `$1={true}$2`);
-      });
-
-      // Convert invalid nested components
-      // React doesn't allow <p> to contain <div>, so we detect likely issues
-      // This is simple detection and isn't perfect
-      if (/<p[^>]*>.*<div.*<\/p>/s.test(jsx)) {
-        setError("Warning: You might have invalid nesting (like <p> containing block elements). This may cause rendering issues in React.");
+      if (/<p[^>]*>[\s\S]*<div[\s\S]*<\/p>/i.test(htmlInput)) {
+        setError("Warning: HTML parsers move block elements out of <p> tags. Inspect the converted structure before using it in React.");
+      } else if (/on[a-z]+=/i.test(htmlInput)) {
+        setError("Inline event handlers were converted to JSX callback bodies. Review `this` usage and browser-specific behavior before production use.");
       } else {
         setError(null);
       }
-
-      setJsxOutput(jsx);
     } catch (err) {
       console.error("Conversion error:", err);
       setError("Error converting HTML to JSX. Please check your HTML syntax.");
       toast({ title: "Error converting HTML to JSX", variant: "destructive" });
     }
-  };
+  }, [htmlInput]);
 
   const copyToClipboard = () => {
     if (!jsxOutput) return;
@@ -124,7 +209,7 @@ const HtmlToJsxConverter: React.FC = () => {
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [htmlInput]);
+  }, [convertToJsx]);
 
   const exampleHtml = `<div class="user-card">
   <img src="avatar.png">
