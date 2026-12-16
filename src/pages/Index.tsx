@@ -5,6 +5,16 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import MainLayout from "@/layouts/MainLayout";
+import { aiToolsData } from "@/data/aiToolsData";
+import { apiList } from "@/data/apisData";
+
+const featuredAiTools = ["chatgpt", "github-copilot", "midjourney", "elevenlabs"]
+  .map((id) => aiToolsData.find((tool) => tool.id === id))
+  .filter((tool): tool is (typeof aiToolsData)[number] => Boolean(tool));
+
+const featuredApis = ["OpenAI", "Stripe", "GitHub API"]
+  .map((name) => apiList.find((api) => api.name === name))
+  .filter((api): api is (typeof apiList)[number] => Boolean(api));
 
 const Index = () => {
   return (
@@ -26,7 +36,7 @@ const Index = () => {
               </div>
               <h2 className="text-3xl font-bold">Harness the Power of AI for Development</h2>
               <p className="text-muted-foreground">
-                Explore over 200 AI tools designed to enhance your development workflow.
+                Explore {aiToolsData.length} catalogued AI tools designed to enhance your development workflow.
                 From code generation to debugging assistance, our AI Hub has everything
                 you need to boost productivity.
               </p>
@@ -39,17 +49,13 @@ const Index = () => {
             </div>
             <div className="md:w-1/2">
               <div className="grid grid-cols-2 gap-4 md:gap-6">
-                {[
-                  { name: "ChatGPT", tag: "Text Generation" },
-                  { name: "GitHub Copilot", tag: "Code Assistant" },
-                  { name: "Midjourney", tag: "Image Generation" },
-                  { name: "Jasper", tag: "Content Creation" }
-                ].map((tool, index) => (
-                  <div key={index} className="glass-card p-6 rounded-xl hover-scale">
+                {featuredAiTools.map((tool) => (
+                  <div key={tool.id} className="rounded-xl border bg-card p-6 shadow-sm transition-colors hover:border-primary/40">
                     <div className="mb-2 text-lg font-medium">{tool.name}</div>
                     <div className="text-xs bg-muted rounded-full px-2 py-1 w-fit">
-                      {tool.tag}
+                      {tool.category}
                     </div>
+                    <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{tool.description}</p>
                   </div>
                 ))}
               </div>
@@ -69,15 +75,11 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { name: "OpenAI API", description: "Text generation, embeddings, and more", link: "https://platform.openai.com/signup" },
-              { name: "Google Cloud", description: "Cloud services, machine learning, and infrastructure", link: "https://cloud.google.com/free" },
-              { name: "Stripe API", description: "Payment processing and subscription management", link: "https://dashboard.stripe.com/register" }
-            ].map((api, index) => (
-              <div key={index} className="glass-card p-6 rounded-xl hover-scale">
+            {featuredApis.map((api) => (
+              <div key={api.name} className="rounded-xl border bg-card p-6 shadow-sm transition-colors hover:border-primary/40">
                 <h3 className="text-lg font-medium mb-2">{api.name}</h3>
-                <p className="text-sm text-muted-foreground mb-4">{api.description}</p>
-                <Button variant="outline" size="sm" className="w-full" onClick={() => window.open(api.link, '_blank')}>
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{api.description}</p>
+                <Button variant="outline" size="sm" className="w-full" onClick={() => window.open(api.url, '_blank')}>
                   Get API Key
                 </Button>
               </div>

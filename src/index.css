@@ -143,3 +143,34 @@
     @apply transition-colors duration-300;
   }
 }
+
+@media (max-height: 520px) and (min-width: 620px) {
+  .hero-section {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  .hero-copy {
+    padding: 1.2rem !important;
+  }
+
+  .hero-title {
+    margin-top: 0.8rem !important;
+    font-size: 1.85rem !important;
+    line-height: 1.02 !important;
+  }
+
+  .hero-copy-text {
+    margin-top: 0.65rem !important;
+    font-size: 0.86rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .hero-actions {
+    margin-top: 0.8rem !important;
+  }
+
+  .hero-mini-stats {
+    display: none !important;
+  }
+}
