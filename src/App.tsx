@@ -1,6 +1,5 @@
 
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -55,7 +54,6 @@ const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 const App = () => (
     <ThemeProvider defaultTheme="system" storageKey="onestopdev-theme">
         <Toaster />
-        <Sonner />
         <BrowserRouter>
           <AuthProvider>
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">Loading…</div>}>

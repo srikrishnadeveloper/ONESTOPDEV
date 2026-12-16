@@ -1,7 +1,7 @@
 import { Moon, Sun, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/providers/ThemeProvider";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 
 const themeOrder = ["light", "dark", "system"] as const;
 
@@ -11,11 +11,11 @@ export function ThemeToggle() {
   const handleThemeCycle = () => {
     const nextTheme = themeOrder[(themeOrder.indexOf(theme) + 1) % themeOrder.length];
     setTheme(nextTheme);
-    toast(`${nextTheme.charAt(0).toUpperCase() + nextTheme.slice(1)} theme activated`, {
+    toast({
+      title: `${nextTheme.charAt(0).toUpperCase() + nextTheme.slice(1)} theme activated`,
       description: nextTheme === "system"
         ? "Following your system preference"
         : `Switched to ${nextTheme} mode`,
-      position: "bottom-right",
       duration: 2000,
     });
   };

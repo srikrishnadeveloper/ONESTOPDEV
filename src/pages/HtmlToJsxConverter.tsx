@@ -4,7 +4,7 @@ import MainLayout from "@/layouts/MainLayout";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 import { webTools } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import { Copy, ArrowRight, Code2, FileCode, AlertTriangle } from "lucide-react";
@@ -95,7 +95,7 @@ const HtmlToJsxConverter: React.FC = () => {
     } catch (err) {
       console.error("Conversion error:", err);
       setError("Error converting HTML to JSX. Please check your HTML syntax.");
-      toast.error("Error converting HTML to JSX");
+      toast({ title: "Error converting HTML to JSX", variant: "destructive" });
     }
   };
 
@@ -105,7 +105,7 @@ const HtmlToJsxConverter: React.FC = () => {
     navigator.clipboard.writeText(jsxOutput)
       .then(() => {
         setIsCopied(true);
-        toast.success("JSX copied to clipboard!");
+        toast({ title: "JSX copied to clipboard!" });
         
         setTimeout(() => {
           setIsCopied(false);
@@ -113,7 +113,7 @@ const HtmlToJsxConverter: React.FC = () => {
       })
       .catch(err => {
         console.error("Failed to copy:", err);
-        toast.error("Failed to copy to clipboard");
+        toast({ title: "Failed to copy to clipboard", variant: "destructive" });
       });
   };
 
