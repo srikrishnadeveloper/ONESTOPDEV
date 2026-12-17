@@ -139,7 +139,7 @@ src/
      supabase link --project-ref your-project-ref
      supabase db push
      ```
-     or paste `supabase/migrations/202612170000_vault_schema.sql` then `202612152359_secure_api_vault_profiles_rls.sql` into the dashboard SQL editor.
+     or paste `supabase/migrations/202612150000_vault_schema.sql` then `202612152359_secure_api_vault_profiles_rls.sql` into the dashboard SQL editor.
    - Configure the Gemini secret and deploy the proxy function:
      ```bash
      supabase secrets set GEMINI_API_KEY=your_gemini_api_key
