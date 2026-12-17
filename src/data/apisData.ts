@@ -41,7 +41,7 @@ export const apiList: ApiInfo[] = [
     tags: ["Translation", "Freemium"],
     icon: "Languages",
     url: "https://cloud.google.com/translate/docs",
-    tryLink: "https://cloud.google.com/translate/docs/basic/translate-text"
+    tryLink: "https://cloud.google.com/translate/docs/translate-text"
   },
   {
     name: "Unsplash API",
@@ -65,7 +65,7 @@ export const apiList: ApiInfo[] = [
     tags: ["Location", "Freemium"],
     icon: "MapPin",
     url: "https://ipinfo.io/developers",
-    tryLink: "https://ipinfo.io/demo"
+    tryLink: "https://ipinfo.io"
   },
   {
     name: "Notion API",
@@ -88,8 +88,8 @@ export const apiList: ApiInfo[] = [
     description: "Free API for scheduled HTTP requests and recurring jobs with reliable execution.",
     tags: ["DevOps", "Free"],
     icon: "Clock",
-    url: "https://www.cronjob.org/",
-    tryLink: "https://docs.cronjob.org/"
+    url: "https://cron-job.org/en/",
+    tryLink: "https://cron-job.org/en/faq/"
   },
   {
     name: "Stripe",
@@ -145,7 +145,7 @@ export const apiList: ApiInfo[] = [
     tags: ["Search", "Freemium"],
     icon: "Search",
     url: "https://www.algolia.com/doc/",
-    tryLink: "https://www.algolia.com/developers/search-api-demo/"
+    tryLink: "https://www.algolia.com/developers/"
   },
   {
     name: "Reddit API",
@@ -241,7 +241,7 @@ export const apiList: ApiInfo[] = [
     tags: ["Images", "Media", "Free"],
     icon: "Image",
     url: "https://www.pexels.com/api/documentation/",
-    tryLink: "https://www.pexels.com/api/v1/"
+    tryLink: "https://www.pexels.com/api/documentation/"
   },
   {
     name: "DeepL",

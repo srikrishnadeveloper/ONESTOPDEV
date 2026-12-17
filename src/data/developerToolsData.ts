@@ -12,7 +12,7 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "supabase",
     name: "Supabase",
-    logo: "https://supabase.com/favicon/favicon-196x196.png",
+    logo: "https://www.google.com/s2/favicons?domain=supabase.com&sz=128",
     description: "Open-source Firebase alternative with authentication, database, and storage solutions.",
     url: "https://supabase.com",
     tags: ["Database", "Authentication", "Storage"]
@@ -36,7 +36,7 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "netlify",
     name: "Netlify",
-    logo: "https://www.netlify.com/icon.svg",
+    logo: "https://www.netlify.com/favicon.ico",
     description: "All-in-one platform for automating web projects. Build, deploy, and manage modern web projects.",
     url: "https://netlify.com",
     tags: ["Hosting", "Deployment", "CI/CD"]
@@ -44,7 +44,7 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "firebase",
     name: "Firebase",
-    logo: "https://www.gstatic.com/devrel-devsite/prod/vfe8699a5d354c41f3f953a7a9794768d4d2f39d37577d5708b5539be069912e1/firebase/images/touchicon-180.png",
+    logo: "https://firebase.google.com/favicon.ico",
     description: "Platform developed by Google for creating mobile and web applications.",
     url: "https://firebase.google.com",
     tags: ["Database", "Authentication", "Hosting", "Storage"]
@@ -52,7 +52,7 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "aws",
     name: "AWS",
-    logo: "https://a0.awsstatic.com/libra-css/images/site/touch-icon-iphone-114-smile.png",
+    logo: "https://aws.amazon.com/favicon.ico",
     description: "Comprehensive and broadly adopted cloud platform, offering over 200 fully featured services from data centers globally.",
     url: "https://aws.amazon.com",
     tags: ["Cloud", "Hosting", "Storage", "Computing"]
@@ -84,7 +84,7 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "digitalocean",
     name: "DigitalOcean",
-    logo: "https://www.digitalocean.com/apple-touch-icon.png",
+    logo: "https://www.google.com/s2/favicons?domain=digitalocean.com&sz=128",
     description: "Cloud infrastructure provider dedicated to offering an easy and manageable experience for developers.",
     url: "https://www.digitalocean.com",
     tags: ["Cloud", "Hosting", "Infrastructure"]

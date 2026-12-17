@@ -95,7 +95,7 @@ export const perks: Perk[] = [
     name: "DigitalOcean Startup Credits",
     description: "Receive $200 in credits over 60 days to build your apps and scale your infrastructure.",
     tags: ["Free Credits", "Cloud Platforms"],
-    link: "https://www.digitalocean.com/try/startups",
+    link: "https://www.digitalocean.com/hatch",
     icon: "Server",
     isVerified: true
   },
