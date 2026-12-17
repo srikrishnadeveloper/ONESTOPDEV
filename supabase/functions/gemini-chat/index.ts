@@ -6,6 +6,9 @@ const GEMINI_TIMEOUT_MS = 20_000;
 
 const defaultAllowedOrigins = new Set([
   "https://onestopdev.vercel.app",
+  // Both production hostnames serve the app; visitors on the -hub alias were
+  // CORS-rejected from the AI chat without this.
+  "https://onestopdev-hub.vercel.app",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ]);
