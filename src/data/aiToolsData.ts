@@ -337,7 +337,7 @@ export const aiToolsData: AiTool[] = [
       "Realistic human movement"
     ],
     pricingModel: "Paid",
-    link: "https://openai.com/research/sora",
+    link: "https://openai.com/sora",
     popularity: 94,
     releaseDate: "2024-02-15"
   },
