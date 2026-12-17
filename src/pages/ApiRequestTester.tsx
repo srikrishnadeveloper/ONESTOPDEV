@@ -743,17 +743,15 @@ const ApiRequestTester = () => {
                     <p className="text-sm text-muted-foreground">
                       Try these free APIs:
                       <span className="block mt-1">
-                        <a href="#" onClick={(e) => {
-                          e.preventDefault();
+                        <button type="button" onClick={() => {
                           setUrl("https://jsonplaceholder.typicode.com/posts");
                           setMethod("GET");
-                        }} className="text-primary hover:underline">JSONPlaceholder</a>
+                        }} className="text-primary hover:underline">JSONPlaceholder</button>
                         <br />
-                        <a href="#" onClick={(e) => {
-                          e.preventDefault();
-                          setUrl("https://api.publicapis.org/entries");
+                        <button type="button" onClick={() => {
+                          setUrl("https://catfact.ninja/fact");
                           setMethod("GET");
-                        }} className="text-primary hover:underline">Public APIs Directory</a>
+                        }} className="text-primary hover:underline">Cat Facts API</button>
                       </span>
                     </p>
                   </div>

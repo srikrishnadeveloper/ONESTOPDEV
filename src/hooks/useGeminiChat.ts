@@ -61,9 +61,14 @@ export const useGeminiChat = () => {
 
     setIsLoading(true);
 
+    // First, add an empty AI message that will be updated with the streaming
+    // response. Tracked outside the try so the error path can remove it —
+    // otherwise a failed request leaves a phantom "Thinking..." bubble
+    // forever (verified in production).
+    let aiMessageId: string | null = null;
+
     try {
-      // First, add an empty AI message that will be updated with the streaming response
-      const aiMessageId = addMessage({ type: "ai", text: "", isStreaming: true });
+      aiMessageId = addMessage({ type: "ai", text: "", isStreaming: true });
       
       // Format the conversation history for the API
       const formattedHistory = geminiService.formatChatHistory(
@@ -94,6 +99,11 @@ export const useGeminiChat = () => {
         variant: "destructive",
       });
       
+      if (aiMessageId) {
+        const id = aiMessageId;
+        setMessages((prev) => prev.filter((message) => message.id !== id));
+      }
+
       addMessage({ 
         type: "system", 
         text: "Sorry, I encountered an error connecting to the Gemini API. Please try again or check your internet connection." 
