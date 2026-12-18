@@ -104,9 +104,18 @@ export const useGeminiChat = () => {
         setMessages((prev) => prev.filter((message) => message.id !== id));
       }
 
-      addMessage({ 
-        type: "system", 
-        text: "Sorry, I encountered an error connecting to the Gemini API. Please try again or check your internet connection." 
+      // Honest error attribution: only blame the network when the failure
+      // actually looks like one — fetch failures surface as TypeError with
+      // "Failed to fetch"/"NetworkError" messages. API rejections (key,
+      // quota, model) and unexpected bugs must not be misreported as the
+      // user's connection.
+      const detail = error instanceof Error ? error.message : "";
+      const isNetworkFailure = error instanceof TypeError && /fetch|network/i.test(detail);
+      addMessage({
+        type: "system",
+        text: isNetworkFailure
+          ? "Sorry, I couldn't reach the Gemini API — please check your internet connection and try again."
+          : `Sorry, the Gemini request failed${detail ? `: ${detail}` : ""}. Please try again later.`
       });
     } finally {
       setIsLoading(false);
