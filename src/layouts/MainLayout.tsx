@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AIChatButton from "@/components/AIChatButton";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -24,7 +23,6 @@ const MainLayout = ({ children }: MainLayoutProps) => {
       </main>
       
       <Footer />
-      <AIChatButton />
     </div>
   );
 };

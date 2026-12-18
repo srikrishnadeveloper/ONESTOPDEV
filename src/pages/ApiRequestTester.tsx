@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { webTools } from "@/data/webToolsData";
 import { useNavigate } from "react-router-dom";
+import ToolPageHeader from "@/components/ToolPageHeader";
 import { Light as SyntaxHighlighter } from "react-syntax-highlighter";
 import json from "react-syntax-highlighter/dist/esm/languages/hljs/json";
 import atomOneDark from "react-syntax-highlighter/dist/esm/styles/hljs/atom-one-dark";
@@ -325,19 +326,12 @@ const ApiRequestTester = () => {
 
   return (
     <MainLayout>
-      <div className="container mx-auto px-4 py-8">
+      <ToolPageHeader
+        title="API Request Tester"
+        description="Test API endpoints with custom methods, headers, query parameters, and request bodies."
+      />
+      <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 primary-gradient bg-clip-text text-transparent tracking-tight">
-              API Request Tester
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Test API endpoints with custom methods, headers, query parameters, and request bodies. 
-              View formatted responses in real-time.
-            </p>
-          </div>
-
           {/* Main Content */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Request Configuration */}

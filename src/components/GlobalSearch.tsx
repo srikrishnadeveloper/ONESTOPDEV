@@ -78,7 +78,7 @@ export const GlobalSearch = ({
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k" && variant === "dialog") {
         e.preventDefault();
         setOpen((open) => !open);
         if (!open && inputRef.current) {
@@ -109,7 +109,7 @@ export const GlobalSearch = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, filteredResults, selectedIndex, handleSelect]);
+  }, [open, filteredResults, selectedIndex, handleSelect, variant]);
 
   // Reset selected index when results change
   useEffect(() => {
@@ -132,7 +132,7 @@ export const GlobalSearch = ({
             <button
               onClick={() => setOpen(true)}
               className={cn(
-                "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                "flex h-11 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
                 className
               )}
             >
@@ -219,7 +219,7 @@ export const GlobalSearch = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <input
-                className="flex h-10 w-full rounded-md border border-input bg-background pl-10 pr-10 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 w-full rounded-md border border-input bg-background pl-10 pr-10 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 placeholder={placeholder}
                 value={query || ""}
                 onChange={(e) => setQuery(e.target.value)}

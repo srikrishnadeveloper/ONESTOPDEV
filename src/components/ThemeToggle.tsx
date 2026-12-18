@@ -24,7 +24,8 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label={`Theme: ${theme}. Activate to change theme`}
+      className="h-11 w-11"
+      aria-label="Toggle theme"
       title={`Theme: ${theme} (click to change)`}
       onClick={handleThemeCycle}
     >

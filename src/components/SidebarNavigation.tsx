@@ -13,8 +13,8 @@ const navItems = [
     icon: <Home size={20} />
   },
   {
-    title: "Web Tools",
-    path: "/web-tools",
+    title: "Utilities",
+    path: "/tools",
     icon: <Globe size={20} />
   },
   {
@@ -65,10 +65,11 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
       )}
       
       <div
+        aria-hidden={!isSidebarOpen}
         className={cn(
           "fixed top-16 bottom-0 left-0 z-50 w-64 bg-background border-r",
           "transition-transform duration-300 ease-in-out transform",
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          isSidebarOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         )}
       >
         <div className="flex flex-col h-full">

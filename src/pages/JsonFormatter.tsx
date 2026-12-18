@@ -27,6 +27,7 @@ import {
   Code,
 } from "lucide-react";
 import WebToolCard from "@/components/WebToolCard";
+import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
 
@@ -208,24 +209,13 @@ const JsonFormatter = () => {
 
   return (
     <MainLayout>
-      <section className="relative py-12 md:py-16 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-primary/5 to-transparent"></div>
-        
-        <div className="container mx-auto px-4 mb-12 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-none">
-              Web Tool
-            </Badge>
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">
-              JSON Formatter & Validator
-            </h1>
-            <p className="text-muted-foreground text-lg mb-6">
-              Format, validate, and beautify your JSON with syntax highlighting
-            </p>
-          </div>
-        </div>
+      <section className="pb-12 md:pb-16">
+        <ToolPageHeader
+          title="JSON Formatter & Validator"
+          description="Format, validate, and beautify JSON with syntax highlighting."
+        />
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 pt-6 md:pt-8">
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="border-border bg-card">
@@ -234,7 +224,7 @@ const JsonFormatter = () => {
                   <FileCode className="text-primary" size={22} />
                   <span>Raw JSON</span>
                 </CardTitle>
-                <CardDescription>Paste or type your JSON here</CardDescription>
+                <CardDescription>Input JSON to format or validate.</CardDescription>
               </CardHeader>
               
               <CardContent>

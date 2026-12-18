@@ -56,7 +56,7 @@ const SearchResults: React.FC<SearchResultsProps> = ({
       <CommandList>
         <CommandEmpty className="py-6 text-center">
           <p className="text-muted-foreground">No results found for "{query}"</p>
-          <p className="text-xs mt-2 text-muted-foreground">Try searching with different keywords or check spelling</p>
+          <p className="text-xs mt-2 text-muted-foreground">Try a broader term such as “json”, “css”, or “github”.</p>
         </CommandEmpty>
       </CommandList>
     );

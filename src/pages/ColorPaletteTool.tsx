@@ -8,7 +8,20 @@ import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/layouts/MainLayout";
 import { Link } from "react-router-dom";
 import WebToolCard from "@/components/WebToolCard";
+import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+
+
+const normalizeHexColor = (value: string): string | null => {
+  const hex = value.trim().replace(/^#/, "");
+  if (/^[0-9a-fA-F]{3}$/.test(hex)) {
+    return `#${hex.split("").map((char) => char + char).join("").toLowerCase()}`;
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(hex)) {
+    return `#${hex.toLowerCase()}`;
+  }
+  return null;
+};
 
 const ColorPaletteTool = () => {
   // State for color input and generated palette
@@ -17,6 +30,7 @@ const ColorPaletteTool = () => {
   const [complementary, setComplementary] = useState<string[]>([]);
   const [copiedColor, setCopiedColor] = useState<string | null>(null);
   const { toast } = useToast();
+  const normalizedBaseColor = normalizeHexColor(baseColor);
 
   // Recommended tools for the bottom section
   const recommendedTools = [
@@ -48,17 +62,20 @@ const ColorPaletteTool = () => {
 
   // Generate palette on mount and when base color changes
   useEffect(() => {
-    generatePalette();
+    const normalizedColor = normalizeHexColor(baseColor);
+    if (normalizedColor) {
+      generatePalette(normalizedColor);
+    }
   }, [baseColor]);
 
   // Generate palette from base color
-  const generatePalette = () => {
+  const generatePalette = (color: string) => {
     // Generate color shades
-    const shades = generateShades(baseColor, 9);
+    const shades = generateShades(color, 9);
     setPalette(shades);
 
     // Generate complementary colors
-    const hsl = hexToHSL(baseColor);
+    const hsl = hexToHSL(color);
     const complementaryHues = [
       (hsl.h + 30) % 360,  // Analogous 1
       (hsl.h + 60) % 360,  // Analogous 2
@@ -156,18 +173,12 @@ const ColorPaletteTool = () => {
 
   return (
     <MainLayout>
-      <div className="container mx-auto px-4 py-10">
+      <ToolPageHeader
+        title="Color Palette Generator"
+        description="Generate color shades and complementary colors for web projects."
+      />
+      <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-5xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10">
-            <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-              Color Palette Generator
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Generate beautiful color palettes with shades and complementary colors for your web projects
-            </p>
-          </div>
-
           {/* Main tool section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {/* Base color selection */}
@@ -191,12 +202,13 @@ const ColorPaletteTool = () => {
                         onChange={(e) => setBaseColor(e.target.value)}
                         placeholder="Enter a hex color (e.g. #4f46e5)"
                         pattern="^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                        aria-invalid={!normalizedBaseColor}
                         className="w-full"
                       />
                     </div>
                     <Input
                       type="color"
-                      value={baseColor}
+                      value={normalizedBaseColor ?? "#000000"}
                       onChange={(e) => setBaseColor(e.target.value)}
                       className="w-14 h-10 p-1"
                     />
@@ -210,19 +222,24 @@ const ColorPaletteTool = () => {
                     </Button>
                   </div>
 
+                  {!normalizedBaseColor && (
+                    <p className="mb-4 text-sm text-destructive">Enter a valid 3- or 6-digit hex color.</p>
+                  )}
+
                   <div 
                     className="aspect-video rounded-lg flex items-center justify-center shadow-md" 
-                    style={{ backgroundColor: baseColor }}
+                    style={{ backgroundColor: normalizedBaseColor ?? "transparent" }}
                   >
                     <Button 
                       variant="secondary" 
-                      onClick={() => copyToClipboard(baseColor)}
+                      onClick={() => normalizedBaseColor && copyToClipboard(normalizedBaseColor)}
+                      disabled={!normalizedBaseColor}
                       className="bg-white/20 backdrop-blur-lg hover:bg-white/30 border border-white/10"
                     >
-                      {copiedColor === baseColor ? (
+                      {copiedColor === normalizedBaseColor ? (
                         <><CheckCheck size={16} className="mr-2" /> Copied!</>
                       ) : (
-                        <><Copy size={16} className="mr-2" /> Copy {baseColor}</>
+                        <><Copy size={16} className="mr-2" /> Copy {normalizedBaseColor ?? baseColor}</>
                       )}
                     </Button>
                   </div>
@@ -369,7 +386,7 @@ const ColorPaletteTool = () => {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold">Recommended Tools</h2>
               <Button variant="outline" asChild>
-                <Link to="/web-tools">
+                <Link to="/tools">
                   View All Tools
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>

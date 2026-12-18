@@ -2,13 +2,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { Copy, Check, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import AIChatButton from "@/components/AIChatButton";
+import MainLayout from "@/layouts/MainLayout";
+import ToolPageHeader from "@/components/ToolPageHeader";
 import { useToast } from "@/hooks/use-toast";
 
 const RegexTester = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("g");
   const [testString, setTestString] = useState("Test this regex pattern to see if it works!");
@@ -44,10 +42,6 @@ const RegexTester = () => {
     ]
   );
   const { toast } = useToast();
-
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
-  };
 
   const testRegex = useCallback(() => {
     setError("");
@@ -137,19 +131,16 @@ const RegexTester = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
-      
-      <main className="flex-1 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6">Regex Tester</h1>
-        <p className="text-muted-foreground mb-8">
-          Test and debug regular expressions with live feedback and explanations.
-        </p>
-
+    <MainLayout>
+      <ToolPageHeader
+        title="Regex Tester"
+        description="Test and debug regular expressions with live feedback and examples."
+      />
+      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:py-8 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {/* Regex Input */}
-            <div className="glass-card p-6 rounded-xl">
+            <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
               <div className="flex flex-col sm:flex-row gap-4 items-start mb-4">
                 <div className="flex-1 w-full">
                   <label htmlFor="pattern" className="block text-sm font-medium mb-1">
@@ -168,6 +159,7 @@ const RegexTester = () => {
                     <span className="absolute right-12 top-2 text-muted-foreground">/</span>
                     <input
                       type="text"
+                      aria-label="Regex flags"
                       value={flags}
                       onChange={(e) => setFlags(e.target.value)}
                       className="absolute right-0 top-0 w-10 h-full rounded-r-md border-l border-y focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-center"
@@ -181,6 +173,7 @@ const RegexTester = () => {
                     variant="outline"
                     onClick={copyRegexToClipboard}
                     className="flex items-center gap-1"
+                    aria-label="Copy regular expression"
                   >
                     {copied ? <Check size={16} /> : <Copy size={16} />}
                   </Button>
@@ -191,7 +184,7 @@ const RegexTester = () => {
             </div>
 
             {/* Test String */}
-            <div className="glass-card p-6 rounded-xl">
+            <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
               <label htmlFor="testString" className="block text-sm font-medium mb-1">
                 Test String
               </label>
@@ -205,7 +198,7 @@ const RegexTester = () => {
             </div>
 
             {/* Results */}
-            <div className="glass-card p-6 rounded-xl">
+            <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
               <h3 className="font-medium mb-4">Matches</h3>
               <div className="p-4 bg-muted/50 border rounded-md overflow-auto">
                 <div className="whitespace-pre-wrap mb-4">
@@ -239,22 +232,19 @@ const RegexTester = () => {
           {/* Sidebar with Examples and Explanation */}
           <div className="space-y-6">
             {/* Examples */}
-            <div className="glass-card p-6 rounded-xl">
+            <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
               <h3 className="font-medium mb-4">Examples</h3>
               <div className="space-y-3">
                 {examples.map((example) => (
                   <div 
                     key={example.name}
-                    className="p-3 border rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
-                    onClick={() => loadExample(example)}
+                    className="p-3 border rounded-md transition-colors hover:bg-muted/50"
                   >
-                    <div className="flex justify-between items-center mb-1">
+                    <div className="flex justify-between items-center gap-2 mb-1">
                       <h4 className="font-medium">{example.name}</h4>
-                      <Button variant="ghost" size="sm" onClick={(e) => {
-                        e.stopPropagation();
-                        loadExample(example);
-                      }}>
-                        <RefreshCw size={14} />
+                      <Button variant="ghost" size="sm" onClick={() => loadExample(example)}>
+                        <RefreshCw size={14} className="mr-1" />
+                        Load
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground">{example.description}</p>
@@ -265,7 +255,7 @@ const RegexTester = () => {
             </div>
 
             {/* Common Regex Patterns */}
-            <div className="glass-card p-6 rounded-xl">
+            <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
               <h3 className="font-medium mb-4">Common Patterns</h3>
               <ul className="space-y-3 text-sm">
                 <li>
@@ -308,11 +298,8 @@ const RegexTester = () => {
             </div>
           </div>
         </div>
-      </main>
-
-      <Footer />
-      <AIChatButton />
-    </div>
+      </div>
+    </MainLayout>
   );
 };
 

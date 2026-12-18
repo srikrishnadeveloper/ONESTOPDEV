@@ -19,6 +19,7 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
+import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 
 // Sample recommended tools data
@@ -92,11 +93,9 @@ function greet() {
 > This is a blockquote
 > It can span multiple lines
 
-## Links and Images
+## Links
 
-[Visit OneStopDev](https://onestopdev.io)
-
-![Image Alt Text](https://via.placeholder.com/150)
+[Markdown syntax guide](https://www.markdownguide.org/basic-syntax/)
 
 ## Tables
 
@@ -112,7 +111,6 @@ function greet() {
 ## Task Lists
 
 - [x] Completed task
-- [ ] Incomplete task
 - [ ] Incomplete task
 `;
 
@@ -161,33 +159,17 @@ const MarkdownPreview = () => {
 
   return (
     <MainLayout>
-      {/* Hero Section */}
-      <div className="bg-background text-foreground py-14 md:py-20 relative overflow-hidden">
-        {/* Grid background overlay */}
-        <div className="absolute inset-0 grid-bg opacity-20"></div>
-        
-        {/* Gradient orbs for visual interest */}
-        <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-primary/10 blur-3xl"></div>
-        <div className="absolute bottom-1/3 -right-20 w-80 h-80 rounded-full bg-accent/10 blur-3xl"></div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 primary-gradient bg-clip-text text-transparent tracking-tight">
-              Markdown Preview
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
-              Write markdown on the left and see the rendered preview on the right in real-time.
-            </p>
-          </div>
-        </div>
-      </div>
+      <ToolPageHeader
+        title="Markdown Preview"
+        description="Write Markdown and review the rendered preview in real time."
+      />
 
       {/* Main Tool Section */}
-      <div className="container mx-auto px-4 py-8 md:py-12">
+      <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Markdown Input */}
           <Card className="flex-1 border border-border bg-card">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+            <CardHeader className="flex flex-col gap-3 space-y-0 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-xl font-medium">
                 <div className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-primary" />
@@ -199,7 +181,7 @@ const MarkdownPreview = () => {
                   size="sm"
                   variant="outline"
                   onClick={downloadMarkdown}
-                  className="h-8"
+                  className="h-10 sm:h-8"
                 >
                   <Download className="h-4 w-4 mr-2" />
                   Download
@@ -208,7 +190,7 @@ const MarkdownPreview = () => {
                   size="sm"
                   variant="outline"
                   onClick={copyToClipboard}
-                  className="h-8"
+                  className="h-10 sm:h-8"
                 >
                   {isCopied ? (
                     <>
@@ -237,7 +219,7 @@ const MarkdownPreview = () => {
 
           {/* Markdown Preview */}
           <Card className="flex-1 border border-border bg-card">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+            <CardHeader className="flex flex-col gap-3 space-y-0 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-xl font-medium">
                 <div className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-primary" />

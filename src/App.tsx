@@ -1,6 +1,6 @@
 
 import { Toaster } from "@/components/ui/toaster";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -19,7 +19,6 @@ const Profile = lazy(() => import("./pages/Profile"));
 const ApiVault = lazy(() => import("./pages/ApiVault"));
 const DeveloperTools = lazy(() => import("./pages/DeveloperTools"));
 const ToolsIndex = lazy(() => import("./pages/ToolsIndex"));
-const WebTools = lazy(() => import("./pages/WebTools"));
 const DevPerks = lazy(() => import("./pages/DevPerks"));
 const DeveloperApis = lazy(() => import("./pages/DeveloperApis"));
 const FlexboxPlayground = lazy(() => import("./pages/FlexboxPlayground"));
@@ -59,7 +58,7 @@ const RoutedSeo = () => {
 };
 
 const App = () => (
-    <ThemeProvider defaultTheme="system" storageKey="onestopdev-theme">
+    <ThemeProvider defaultTheme="light" storageKey="onestopdev-theme">
         <Toaster />
         <BrowserRouter>
           <AuthProvider>
@@ -98,7 +97,7 @@ const App = () => (
               <Route path="/tools/api-request-tester" element={<ApiRequestTester />} />
               <Route path="/tools/image-compressor" element={<ImageCompressor />} />
               <Route path="/tools/developer-tools" element={<DeveloperTools />} />
-              <Route path="/web-tools" element={<WebTools />} />
+              <Route path="/web-tools" element={<Navigate to="/tools" replace />} />
               <Route path="/api-hub" element={<ApiHub />} />
               <Route path="/ai-hub" element={<AiHub />} />
               <Route path="/dev-perks" element={<DevPerks />} />

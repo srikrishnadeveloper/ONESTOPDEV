@@ -232,7 +232,7 @@ const Documentation = () => {
                     
                     <div className="mt-6">
                       <Button asChild variant="outline" className="w-full">
-                        <Link to="/web-tools">
+                        <Link to="/tools">
                           Explore All Web Tools
                           <ExternalLink className="ml-2 h-4 w-4" />
                         </Link>

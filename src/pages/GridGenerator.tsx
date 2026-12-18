@@ -654,7 +654,7 @@ const GridGenerator = () => {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold">Recommended Tools</h2>
             <Button variant="outline" asChild>
-              <Link to="/web-tools">
+              <Link to="/tools">
                 View All Tools
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>

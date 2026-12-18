@@ -13,7 +13,8 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
     title: `${SITE} — Developer Tools and AI Resources`,
     description: "Fast, free developer tools, AI resources, API utilities, and productivity helpers for students and engineers.",
   },
-  "/web-tools": { title: `Web Tools — ${SITE}`, description: "Free browser-based web development tools: formatters, generators, validators, and converters." },
+  "/tools": { title: `Developer Utilities — ${SITE}`, description: "Free browser-based developer utilities: formatters, generators, validators, testers, and converters." },
+  "/web-tools": { title: `Developer Utilities — ${SITE}`, description: "Free browser-based developer utilities: formatters, generators, validators, testers, and converters." },
   "/api-hub": { title: `API Hub — ${SITE}`, description: "Discover useful APIs for developers: free public APIs, documentation, and integration resources." },
   "/ai-hub": { title: `AI Tools Hub — ${SITE}`, description: "Curated AI tools for developers and creators: coding assistants, writing tools, and image generators." },
   "/dev-perks": { title: `Developer Perks — ${SITE}`, description: "Free developer perks, credits, and student discounts for software engineers." },
@@ -61,7 +62,7 @@ function setCanonical(pathname: string) {
     link.rel = "canonical";
     document.head.appendChild(link);
   }
-  link.href = `https://onestopdev.vercel.app${pathname}`;
+  link.href = `${window.location.origin}${pathname}`;
 }
 
 /** Keeps document title, meta description, and canonical URL in sync with the route. */

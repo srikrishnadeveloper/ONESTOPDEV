@@ -1,5 +1,5 @@
 
-import { Github, Heart } from "lucide-react";
+import { Github } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -10,15 +10,15 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="md:col-span-1">
-            <h3 className="text-xl font-bold primary-gradient bg-clip-text text-transparent mb-4">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-foreground">
+              <span className="h-2.5 w-2.5 rounded-sm bg-primary" aria-hidden="true" />
               OneStopDev
             </h3>
-            <p className="text-sm text-muted-foreground max-w-xs mb-4">
-              The ultimate resource hub for developers, 
-              providing tools, AI assistance, and resources to boost productivity.
+            <p className="mb-4 max-w-xs text-sm leading-6 text-muted-foreground">
+              Developer utilities, AI references, API links and perks in one fast workspace.
             </p>
             <div className="flex space-x-4">
-              <a href="https://github.com/ONESTOPDEV" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://github.com/srikrishnadeveloper/ONESTOPDEV" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="OneStopDev on GitHub">
                 <Github size={20} />
               </a>
             </div>
@@ -44,8 +44,8 @@ const Footer = () => {
             <h4 className="font-medium mb-4">Categories</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/tools/developer-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Developer Tools
+                <Link to="/tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Local utilities
                 </Link>
               </li>
               <li>
@@ -64,8 +64,8 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/web-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Web Tools
+                <Link to="/tools/developer-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Developer services
                 </Link>
               </li>
             </ul>
@@ -77,10 +77,8 @@ const Footer = () => {
             <p className="text-sm text-muted-foreground">
               © {currentYear} OneStopDev. All rights reserved.
             </p>
-            <div className="flex items-center text-sm text-muted-foreground">
-              <span>Made with</span>
-              <Heart size={14} className="mx-1 text-destructive" />
-              <span>for developers</span>
+            <div className="text-sm text-muted-foreground">
+              Built for developers
             </div>
             <div className="flex space-x-6">
               <Link 

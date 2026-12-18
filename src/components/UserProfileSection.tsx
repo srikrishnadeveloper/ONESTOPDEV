@@ -68,7 +68,7 @@ const UserProfileSection: React.FC<UserProfileSectionProps> = ({ isSidebarOpen }
           <UserMenu user={user} profile={profile} signOut={signOut} />
         </Suspense>
       ) : (
-        <Button size="sm" asChild>
+        <Button variant="outline" size="sm" className="h-11 px-4" asChild>
           <Link to="/login">Sign In</Link>
         </Button>
       )
