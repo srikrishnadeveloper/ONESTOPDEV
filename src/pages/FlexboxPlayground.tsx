@@ -267,7 +267,7 @@ const FlexboxPlayground = () => {
                   See how your flex container behaves with the current settings
                 </CardDescription>
               </CardHeader>
-              <CardContent className="h-[500px]">
+              <CardContent className="h-[500px] overflow-x-auto">
                 <div style={containerStyle} className="transition-all">
                   {boxColors.map((color, index) => (
                     <div 
