@@ -63,6 +63,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask something..."
+            aria-label="Ask the assistant"
             className={cn(
               "flex-1 py-2 px-3 rounded-md bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-sm",
               isLoading && "opacity-70 cursor-not-allowed"
@@ -107,6 +108,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
               onClick={handleSend} 
               disabled={!input.trim() || isLoading}
               className="h-9 w-9 shrink-0"
+              aria-label="Send assistant message"
             >
               <Send size={16} />
             </Button>

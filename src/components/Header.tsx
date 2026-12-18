@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import UserProfileSection from "./UserProfileSection";
 import SearchBar from "./SearchBar";
+import AIChatButton from "./AIChatButton";
 
 interface HeaderProps {
   isSidebarOpen: boolean;
@@ -65,9 +66,12 @@ const Header: React.FC<HeaderProps> = ({ isSidebarOpen, toggleSidebar }) => {
           </div>
         )}
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
+          <AIChatButton inline />
           <ThemeToggle />
-          <UserProfileSection isSidebarOpen={false} />
+          <div className="hidden sm:block">
+            <UserProfileSection isSidebarOpen={false} />
+          </div>
         </div>
       </div>
       {showContextualSearch && (

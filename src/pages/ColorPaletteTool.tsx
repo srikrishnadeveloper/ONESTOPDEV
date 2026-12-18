@@ -211,12 +211,14 @@ const ColorPaletteTool = () => {
                       value={normalizedBaseColor ?? "#000000"}
                       onChange={(e) => setBaseColor(e.target.value)}
                       className="w-14 h-10 p-1"
+                      aria-label="Choose base color"
                     />
                     <Button 
                       variant="outline" 
                       size="icon" 
                       onClick={generateRandomColor}
                       title="Generate random color"
+                      aria-label="Generate random color"
                     >
                       <RefreshCw size={18} />
                     </Button>
@@ -227,7 +229,7 @@ const ColorPaletteTool = () => {
                   )}
 
                   <div 
-                    className="aspect-video rounded-lg flex items-center justify-center shadow-md" 
+                    className="h-40 rounded-lg flex items-center justify-center shadow-md" 
                     style={{ backgroundColor: normalizedBaseColor ?? "transparent" }}
                   >
                     <Button 
@@ -248,7 +250,7 @@ const ColorPaletteTool = () => {
             </div>
 
             {/* Complementary colors */}
-            <Card>
+            <Card className="md:self-start">
               <CardHeader>
                 <CardTitle>Complementary Colors</CardTitle>
                 <CardDescription>
@@ -259,25 +261,23 @@ const ColorPaletteTool = () => {
                 <div className="grid grid-cols-5 gap-3">
                   {complementary.map((color, index) => (
                     <div key={index} className="space-y-2">
-                      <div 
-                        className="aspect-square rounded-md cursor-pointer relative group shadow-sm"
+                      <button
+                        type="button"
+                        className="group relative aspect-square w-full cursor-pointer rounded-md shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         style={{ backgroundColor: color }}
                         onClick={() => copyToClipboard(color)}
+                        aria-label={`Copy ${color}`}
                       >
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Button
-                            variant="secondary"
-                            size="icon"
-                            className="h-8 w-8 bg-white/20 backdrop-blur-sm"
-                          >
+                        <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white/20 backdrop-blur-sm">
                             {copiedColor === color ? (
                               <CheckCheck size={14} />
                             ) : (
                               <Copy size={14} />
                             )}
-                          </Button>
-                        </div>
-                      </div>
+                          </span>
+                        </span>
+                      </button>
                       <p className="text-xs text-center font-mono">{color}</p>
                     </div>
                   ))}
@@ -298,29 +298,27 @@ const ColorPaletteTool = () => {
               <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3">
                 {palette.map((color, index) => (
                   <div key={index} className="space-y-2">
-                    <div 
-                      className="aspect-square rounded-md cursor-pointer relative group shadow-sm"
+                    <button
+                      type="button"
+                      className="group relative aspect-square w-full cursor-pointer rounded-md shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       style={{ backgroundColor: color }}
                       onClick={() => copyToClipboard(color)}
+                      aria-label={`Copy shade ${index * 100 + 100}, ${color}`}
                     >
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button
-                          variant="secondary"
-                          size="icon"
-                          className="h-8 w-8 bg-white/20 backdrop-blur-sm"
-                        >
+                      <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white/20 backdrop-blur-sm">
                           {copiedColor === color ? (
                             <CheckCheck size={14} />
                           ) : (
                             <Copy size={14} />
                           )}
-                        </Button>
-                      </div>
+                        </span>
+                      </span>
 
-                      <div className="absolute bottom-2 right-2 text-xs bg-black/40 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">
+                      <span className="absolute bottom-2 right-2 rounded-full bg-black/40 px-2 py-0.5 text-xs text-white backdrop-blur-sm">
                         {index * 100 + 100}
-                      </div>
-                    </div>
+                      </span>
+                    </button>
                     <p className="text-xs text-center font-mono">{color}</p>
                   </div>
                 ))}

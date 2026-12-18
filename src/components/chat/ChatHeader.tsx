@@ -18,10 +18,10 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ clearHistory, onClose }) => {
         <h3 className="font-semibold">One Stop Dev Assistant</h3>
       </div>
       <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" onClick={clearHistory} className="h-8 w-8" title="Clear history">
+        <Button variant="ghost" size="icon" onClick={clearHistory} className="h-8 w-8" title="Clear history" aria-label="Clear assistant history">
           <Trash2 size={16} />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8">
+        <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8" aria-label="Close assistant">
           <X size={16} />
         </Button>
       </div>
