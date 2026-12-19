@@ -29,7 +29,7 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
-import { formatJson } from "@/lib/jsonCore";
+import { formatJson, locateJsonErrorOffset } from "@/lib/jsonCore";
 import { WebTool } from "@/data/webToolsData";
 
 SyntaxHighlighter.registerLanguage("json", jsonLanguage);
@@ -102,16 +102,11 @@ const JsonFormatter = () => {
       setIsJsonValid(true);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "Unknown error";
-      const lineMatch = errorMessage.match(/at position (\d+)/);
-      
-      let errorWithLine = "Invalid JSON: " + errorMessage;
-      
-      if (lineMatch && lineMatch[1]) {
-        const position = parseInt(lineMatch[1]);
-        const lines = rawJson.substring(0, position).split('\n');
-        errorWithLine = `Invalid JSON: ${errorMessage} (around line ${lines.length})`;
-      }
-      
+      const offset = locateJsonErrorOffset(rawJson);
+      const errorWithLine = offset >= 0
+        ? `Invalid JSON: ${errorMessage} (around line ${rawJson.substring(0, offset).split('\n').length})`
+        : "Invalid JSON: " + errorMessage;
+
       setError(errorWithLine);
       setIsJsonValid(false);
     }
