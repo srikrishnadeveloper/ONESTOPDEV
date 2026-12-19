@@ -30,5 +30,9 @@ export function decodeBase64ToText(base64: string): string {
 }
 
 export function isValidBase64(text: string): boolean {
-  return /^[A-Za-z0-9+/=]+$/.test(text);
+  // The charset test alone lies: misplaced padding ("ab==cd") and lengths
+  // that are not a multiple of 4 pass it while atob throws. Padding may only
+  // appear at the very end, at most two characters.
+  if (text.length % 4 !== 0) return false;
+  return /^[A-Za-z0-9+/]*={0,2}$/.test(text);
 }

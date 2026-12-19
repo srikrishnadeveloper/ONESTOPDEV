@@ -51,3 +51,26 @@ describe('base64Core exactness', () => {
     expect(isValidBase64('has space')).toBe(false);
   });
 });
+
+describe('isValidBase64 exactness (agrees with atob)', () => {
+  // The validator must agree with the decoder it gates — a validity oracle
+  // that disagrees with atob is how "valid" input crashes decoding.
+  const cases: Array<[string, boolean]> = [
+    ['ab==cd', false],   // padding in the middle
+    ['a', false],        // length 1 — impossible quantum
+    ['abcde', false],    // not a multiple of 4
+    ['=abc', false],     // leading padding
+    ['ab=c', false],     // interior padding + bad length
+    ['a===', false],     // three padding chars
+    ['QQ==', true],
+    ['QQQ=', true],
+    ['QQQQ', true],
+    ['aGVsbG8=', true],
+  ];
+  it.each(cases)('isValidBase64(%j) === %s', (input, expected) => {
+    expect(isValidBase64(input)).toBe(expected);
+    let atobOk = true;
+    try { atob(input); } catch { atobOk = false; }
+    expect(atobOk).toBe(expected);
+  });
+});
