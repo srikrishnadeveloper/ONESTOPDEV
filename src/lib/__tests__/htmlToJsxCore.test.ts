@@ -62,3 +62,31 @@ describe('htmlToJsxCore exactness', () => {
     expect(() => convertHtmlFragmentToJsx('')).not.toThrow();
   });
 });
+
+describe('SVG case restoration', () => {
+  // The HTML parser lowercases everything, but SVG element and attribute
+  // names are case-sensitive in JSX — <lineargradient> is not an element and
+  // React silently never renders the graphic.
+  it('restores camelCase SVG element names', () => {
+    const out = convertHtmlFragmentToJsx('<svg><linearGradient><stop offset="0"/></linearGradient><clipPath><rect/></clipPath><radialGradient/></svg>');
+    expect(out).toContain('<linearGradient>');
+    expect(out).toContain('</linearGradient>');
+    expect(out).toContain('<clipPath>');
+    expect(out).toContain('<radialGradient />');
+    expect(out).not.toContain('lineargradient');
+  });
+
+  it('restores camelCase SVG attribute names', () => {
+    const out = convertHtmlFragmentToJsx('<svg viewBox="0 0 10 10" preserveAspectRatio="xMidYMid"><linearGradient gradientUnits="userSpaceOnUse" gradientTransform="rotate(45)"/></svg>');
+    expect(out).toContain('viewBox="0 0 10 10"');
+    expect(out).toContain('preserveAspectRatio="xMidYMid"');
+    expect(out).toContain('gradientUnits="userSpaceOnUse"');
+    expect(out).toContain('gradientTransform="rotate(45)"');
+  });
+
+  it('keeps ordinary HTML attributes lowercase', () => {
+    const out = convertHtmlFragmentToJsx('<div id="x" title="t"><span data-foo="1">y</span></div>');
+    expect(out).toContain('id="x"');
+    expect(out).toContain('data-foo="1"');
+  });
+});
