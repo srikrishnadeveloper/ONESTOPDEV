@@ -24,8 +24,10 @@ export const toSentenceCase = (text: string): string =>
     .replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
 
 export const toAlternatingCase = (text: string): string =>
-  text
-    .split('')
+  // Array.from, not split('') — the naive version counts UTF-16 code units,
+  // so every astral character (emoji, many scripts) counts double and the
+  // alternation flips phase for the rest of the string.
+  Array.from(text)
     .map((char, index) => index % 2 === 0 ? char.toLowerCase() : char.toUpperCase())
     .join('');
 

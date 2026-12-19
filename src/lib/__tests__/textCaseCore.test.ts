@@ -54,3 +54,13 @@ describe('textCaseCore exactness', () => {
     }
   });
 });
+
+describe('toAlternatingCase astral exactness', () => {
+  it('alternates by visible character, not UTF-16 code unit', () => {
+    // split('') counts the emoji as two units, flipping the phase for the
+    // rest of the string — 'b' must stay lowercase at visible index 2.
+    expect(toAlternatingCase('a😀b')).toBe('a😀b');
+    expect(toAlternatingCase('ab')).toBe('aB');
+    expect(toAlternatingCase('😀ab')).toBe('😀Ab');
+  });
+});
