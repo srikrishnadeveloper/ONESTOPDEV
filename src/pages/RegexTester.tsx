@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import MainLayout from "@/layouts/MainLayout";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { useToast } from "@/hooks/use-toast";
+import { highlightSegments as highlightSegmentsCore, testRegex as testRegexCore } from "@/lib/regexCore";
 
 const RegexTester = () => {
   const [pattern, setPattern] = useState("");
@@ -44,29 +45,9 @@ const RegexTester = () => {
   const { toast } = useToast();
 
   const testRegex = useCallback(() => {
-    setError("");
-    setMatches([]);
-
-    if (!pattern) {
-      return;
-    }
-
-    try {
-      const regex = new RegExp(pattern, flags);
-      const results = testString.match(regex);
-      
-      if (results) {
-        setMatches(results);
-      } else {
-        setMatches([]);
-      }
-    } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Invalid regular expression");
-      }
-    }
+    const result = testRegexCore(pattern, flags, testString);
+    setError(result.error ?? "");
+    setMatches(result.error ? [] : result.matches);
   }, [pattern, flags, testString]);
 
   const copyRegexToClipboard = () => {
@@ -91,43 +72,13 @@ const RegexTester = () => {
     testRegex();
   }, [testRegex]);
 
+  // highlighting logic lives in regexCore — extraction fixed the surrogate
+  // corruption (zero-width matches split emoji across segment boundaries)
   const highlightSegments = (): Array<{ text: string; matched: boolean }> => {
     if (!pattern || error) {
       return [{ text: testString, matched: false }];
     }
-
-    try {
-      const effectiveFlags = flags.includes("g") ? flags : `${flags}g`;
-      const regex = new RegExp(pattern, effectiveFlags);
-      const segments: Array<{ text: string; matched: boolean }> = [];
-      let lastIndex = 0;
-      let match: RegExpExecArray | null;
-
-      while ((match = regex.exec(testString)) !== null) {
-        if (match.index > lastIndex) {
-          segments.push({ text: testString.slice(lastIndex, match.index), matched: false });
-        }
-        segments.push({ text: match[0], matched: true });
-        lastIndex = match.index + match[0].length;
-
-        if (match[0] === "") {
-          if (lastIndex < testString.length) {
-            segments.push({ text: testString.charAt(lastIndex), matched: false });
-          }
-          lastIndex += 1;
-          regex.lastIndex = lastIndex;
-        }
-
-        if (!flags.includes("g")) break;
-      }
-
-      if (lastIndex < testString.length) {
-        segments.push({ text: testString.slice(lastIndex), matched: false });
-      }
-      return segments.length > 0 ? segments : [{ text: testString, matched: false }];
-    } catch {
-      return [{ text: testString, matched: false }];
-    }
+    return highlightSegmentsCore(pattern, flags, testString);
   };
 
   return (
