@@ -237,6 +237,13 @@ const MarkdownPreview = () => {
               <div className="markdown-preview border border-border rounded-md bg-background/50 p-6 min-h-[500px] overflow-auto">
                 <ReactMarkdown 
                   remarkPlugins={[remarkGfm]}
+                  components={{
+                    // GFM task-list checkboxes render as bare disabled inputs
+                    // with no accessible name — screen readers announce them
+                    // as unnamed checkboxes. They are read-only status markers,
+                    // so give them an honest static name.
+                    input: (props) => <input aria-label="Task list item status" {...props} />,
+                  }}
                   className="prose prose-sm max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground/90 prose-strong:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:p-1 prose-code:rounded prose-code:before:content-none prose-code:after:content-none"
                 >
                   {markdown}

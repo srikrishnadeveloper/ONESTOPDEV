@@ -422,7 +422,7 @@ const ApiRequestTester = () => {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                onClick={() => removeKeyValuePair("headers", header.id)}
+                                aria-label="Remove header" onClick={() => removeKeyValuePair("headers", header.id)}
                                 className="h-9 w-9"
                               >
                                 <X className="h-4 w-4" />
@@ -480,7 +480,7 @@ const ApiRequestTester = () => {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                onClick={() => removeKeyValuePair("params", param.id)}
+                                aria-label="Remove parameter" onClick={() => removeKeyValuePair("params", param.id)}
                                 className="h-9 w-9"
                               >
                                 <X className="h-4 w-4" />

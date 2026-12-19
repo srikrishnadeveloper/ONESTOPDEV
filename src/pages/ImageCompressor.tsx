@@ -302,7 +302,7 @@ const ImageCompressor = () => {
               )}
               
               {/* Compression settings */}
-              <div className={cn("space-y-4", !originalImage && "opacity-50 pointer-events-none")}>
+              <div className="space-y-4">
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <Label htmlFor="quality">Quality: {quality}%</Label>
@@ -310,7 +310,7 @@ const ImageCompressor = () => {
                       Lower = smaller file
                     </span>
                   </div>
-                  <Slider
+                  <Slider aria-label="Compression quality"
                     id="quality"
                     min={1}
                     max={100}
@@ -330,7 +330,7 @@ const ImageCompressor = () => {
                 <div>
                   <Label htmlFor="format" className="mb-2 block">Output Format</Label>
                   <Select value={format} onValueChange={setFormat}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Output format">
                       <SelectValue placeholder="Select format" />
                     </SelectTrigger>
                     <SelectContent>

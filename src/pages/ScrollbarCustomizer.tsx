@@ -177,6 +177,7 @@ html {
                     <Label htmlFor="scrollbar-width">Scrollbar Width</Label>
                     <Input
                       id="scrollbar-width-input"
+                      aria-label="Scrollbar width in pixels"
                       type="number"
                       value={scrollbarStyle.width}
                       onChange={(e) => handleStyleChange('width', Number(e.target.value))}
@@ -185,7 +186,7 @@ html {
                       max={30}
                     />
                   </div>
-                  <Slider
+                  <Slider aria-label="Scrollbar width"
                     id="scrollbar-width"
                     defaultValue={[scrollbarStyle.width]}
                     min={5}
@@ -210,7 +211,7 @@ html {
                       onChange={(e) => handleStyleChange('trackColor', e.target.value)}
                       className="flex-1"
                     />
-                    <Input
+                    <Input aria-label="Track color picker"
                       type="color"
                       value={scrollbarStyle.trackColor}
                       onChange={(e) => handleStyleChange('trackColor', e.target.value)}
@@ -234,7 +235,7 @@ html {
                       onChange={(e) => handleStyleChange('thumbColor', e.target.value)}
                       className="flex-1"
                     />
-                    <Input
+                    <Input aria-label="Thumb color picker"
                       type="color"
                       value={scrollbarStyle.thumbColor}
                       onChange={(e) => handleStyleChange('thumbColor', e.target.value)}
@@ -258,7 +259,7 @@ html {
                       onChange={(e) => handleStyleChange('thumbHoverColor', e.target.value)}
                       className="flex-1"
                     />
-                    <Input
+                    <Input aria-label="Thumb hover color picker"
                       type="color"
                       value={scrollbarStyle.thumbHoverColor}
                       onChange={(e) => handleStyleChange('thumbHoverColor', e.target.value)}
@@ -273,6 +274,7 @@ html {
                     <Label htmlFor="thumb-radius">Thumb Border Radius</Label>
                     <Input
                       id="thumb-radius-input"
+                      aria-label="Thumb border radius in pixels"
                       type="number"
                       value={scrollbarStyle.thumbBorderRadius}
                       onChange={(e) => handleStyleChange('thumbBorderRadius', Number(e.target.value))}
@@ -281,7 +283,7 @@ html {
                       max={20}
                     />
                   </div>
-                  <Slider
+                  <Slider aria-label="Thumb border radius"
                     id="thumb-radius"
                     defaultValue={[scrollbarStyle.thumbBorderRadius]}
                     value={[scrollbarStyle.thumbBorderRadius]}
@@ -298,6 +300,7 @@ html {
                     <Label htmlFor="track-radius">Track Border Radius</Label>
                     <Input
                       id="track-radius-input"
+                      aria-label="Track border radius in pixels"
                       type="number"
                       value={scrollbarStyle.trackBorderRadius}
                       onChange={(e) => handleStyleChange('trackBorderRadius', Number(e.target.value))}
@@ -306,7 +309,7 @@ html {
                       max={20}
                     />
                   </div>
-                  <Slider
+                  <Slider aria-label="Track border radius"
                     id="track-radius"
                     defaultValue={[scrollbarStyle.trackBorderRadius]}
                     value={[scrollbarStyle.trackBorderRadius]}
@@ -391,7 +394,7 @@ html {
                 `}
                 </style>
                 <div 
-                  className="custom-scrollbar border border-border rounded-md h-[500px] overflow-y-auto p-4 bg-accent/5"
+                  tabIndex={0} className="custom-scrollbar border border-border rounded-md h-[500px] overflow-y-auto p-4 bg-accent/5"
                   style={customScrollbarStyle}
                 >
                   <div className="space-y-4">

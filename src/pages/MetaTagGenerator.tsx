@@ -19,6 +19,19 @@ import { copyTextToClipboard } from "@/lib/clipboard";
 
 SyntaxHighlighter.registerLanguage("html", markupLanguage);
 
+// oneDark's comment gray (#5c6370, 2.32:1) and red tag (#e06c75, 4.38:1)
+// fail the 4.5:1 floor on its own dark background — comments are nearly
+// unreadable for everyone, not just low-vision users. Override just those
+// two token colors with perceptually adjacent shades that pass.
+const oneDarkAccessible = {
+  ...oneDark,
+  comment: { ...oneDark.comment, color: "#9aa3b2" },
+  prolog: { ...oneDark.prolog, color: "#9aa3b2" },
+  doctype: { ...oneDark.doctype, color: "#9aa3b2" },
+  cdata: { ...oneDark.cdata, color: "#9aa3b2" },
+  tag: { ...oneDark.tag, color: "#e8838a" },
+};
+
 // Sample recommended tools data
 const recommendedTools: WebTool[] = [
   {
@@ -322,7 +335,7 @@ const MetaTagGenerator = () => {
                           onChange={(e) => setThemeColor(e.target.value)}
                           className="w-16 h-10 p-1"
                         />
-                        <Input
+                        <Input aria-label="Theme color hex value"
                           value={themeColor}
                           onChange={(e) => setThemeColor(e.target.value)}
                           className="flex-1"
@@ -513,7 +526,7 @@ const MetaTagGenerator = () => {
                 <div className="relative rounded-md bg-black overflow-hidden">
                   <SyntaxHighlighter 
                     language="html" 
-                    style={oneDark}
+                    style={oneDarkAccessible}
                     customStyle={{ 
                       margin: 0,
                       padding: "1.5rem",

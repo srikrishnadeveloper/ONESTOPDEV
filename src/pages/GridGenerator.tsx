@@ -250,7 +250,7 @@ const GridGenerator = () => {
                       <div className="flex items-center justify-between">
                         <Label htmlFor="columns">Columns: {columns}</Label>
                         <div className="flex items-center gap-1">
-                          <Button 
+                          <Button aria-label="Decrease columns"  
                             variant="outline" 
                             size="icon" 
                             className="h-6 w-6" 
@@ -259,7 +259,7 @@ const GridGenerator = () => {
                           >
                             <Minus className="h-3 w-3" />
                           </Button>
-                          <Button 
+                          <Button aria-label="Increase columns" 
                             variant="outline" 
                             size="icon" 
                             className="h-6 w-6" 
@@ -270,7 +270,7 @@ const GridGenerator = () => {
                         </div>
                       </div>
                       <Slider 
-                        id="columns"
+                        aria-label="Columns" id="columns"
                         value={[columns]} 
                         min={1} 
                         max={12} 
@@ -283,7 +283,7 @@ const GridGenerator = () => {
                       <div className="flex items-center justify-between">
                         <Label htmlFor="rows">Rows: {rows}</Label>
                         <div className="flex items-center gap-1">
-                          <Button 
+                          <Button aria-label="Decrease rows"  
                             variant="outline" 
                             size="icon" 
                             className="h-6 w-6" 
@@ -292,7 +292,7 @@ const GridGenerator = () => {
                           >
                             <Minus className="h-3 w-3" />
                           </Button>
-                          <Button 
+                          <Button aria-label="Increase rows" 
                             variant="outline" 
                             size="icon" 
                             className="h-6 w-6" 
@@ -303,7 +303,7 @@ const GridGenerator = () => {
                         </div>
                       </div>
                       <Slider 
-                        id="rows"
+                        aria-label="Rows" id="rows"
                         value={[rows]} 
                         min={1} 
                         max={12} 
@@ -315,7 +315,7 @@ const GridGenerator = () => {
                     <div className="space-y-2">
                       <Label htmlFor="column-gap">Column Gap: {columnGap}px</Label>
                       <Slider 
-                        id="column-gap"
+                        aria-label="Column gap" id="column-gap"
                         value={[columnGap]} 
                         min={0} 
                         max={50} 
@@ -327,7 +327,7 @@ const GridGenerator = () => {
                     <div className="space-y-2">
                       <Label htmlFor="row-gap">Row Gap: {rowGap}px</Label>
                       <Slider 
-                        id="row-gap"
+                        aria-label="Row gap" id="row-gap"
                         value={[rowGap]} 
                         min={0} 
                         max={50} 
@@ -476,7 +476,7 @@ const GridGenerator = () => {
                     {customGridItems.map((item, index) => (
                       <div key={item.id} className="p-3 border rounded-md relative">
                         <div className="absolute top-3 right-3">
-                          <Button
+                          <Button aria-label="Remove grid item" 
                             variant="ghost"
                             size="icon"
                             className="h-6 w-6 text-destructive"
