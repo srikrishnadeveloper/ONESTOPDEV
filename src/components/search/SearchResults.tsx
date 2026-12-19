@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
+import { CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 import SearchResultItem from './SearchResultItem';
 import type { SearchItem } from '@/hooks/useSearch';
 import { Loader2 } from 'lucide-react';
@@ -27,23 +27,19 @@ const SearchResults: React.FC<SearchResultsProps> = ({
   // If there's no query, show a prompt
   if (!query?.trim()) {
     return (
-      <CommandList>
-        <div className="p-4 text-center text-sm text-muted-foreground">
-          Start typing to search for tools, APIs, perks, and more...
-        </div>
-      </CommandList>
+      <div className="p-4 text-center text-sm text-muted-foreground">
+        Start typing to search for tools, APIs, perks, and more...
+      </div>
     );
   }
   
   // If loading, show a loading state
   if (loading) {
     return (
-      <CommandList>
-        <div className="p-6 flex items-center justify-center text-muted-foreground">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          <span>Searching...</span>
-        </div>
-      </CommandList>
+      <div className="p-6 flex items-center justify-center text-muted-foreground">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        <span>Searching...</span>
+      </div>
     );
   }
 
@@ -53,12 +49,10 @@ const SearchResults: React.FC<SearchResultsProps> = ({
   // If there are no results but there is a query
   if (!hasResults && query?.trim()) {
     return (
-      <CommandList>
-        <CommandEmpty className="py-6 text-center">
-          <p className="text-muted-foreground">No results found for "{query}"</p>
-          <p className="text-xs mt-2 text-muted-foreground">Try a broader term such as “json”, “css”, or “github”.</p>
-        </CommandEmpty>
-      </CommandList>
+      <div className="py-6 text-center">
+        <p className="text-muted-foreground">No results found for "{query}"</p>
+        <p className="text-xs mt-2 text-muted-foreground">Try a broader term such as “json”, “css”, or “github”.</p>
+      </div>
     );
   }
 
@@ -69,11 +63,9 @@ const SearchResults: React.FC<SearchResultsProps> = ({
 
   if (!hasGroupedResults) {
     return (
-      <CommandList>
-        <div className="p-4 text-center text-sm text-muted-foreground">
-          No results available
-        </div>
-      </CommandList>
+      <div className="p-4 text-center text-sm text-muted-foreground">
+        No results available
+      </div>
     );
   }
 

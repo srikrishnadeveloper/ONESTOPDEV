@@ -1,7 +1,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import MainLayout from "@/layouts/MainLayout";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -362,21 +363,25 @@ const Base64EncoderDecoder: React.FC = () => {
         </div>
 
         <div className="bg-card border border-border rounded-lg p-4 md:p-6 shadow-sm">
-          <Tabs
-            defaultValue="encode"
-            value={activeTab}
-            onValueChange={(value) => setActiveTab(value as "encode" | "decode")}
-            className="w-full"
-          >
+          <div className="w-full">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-              <TabsList className="grid w-full max-w-xs grid-cols-2">
-                <TabsTrigger value="encode" className="flex items-center gap-2">
-                  <Lock className="h-4 w-4" /> Encode
-                </TabsTrigger>
-                <TabsTrigger value="decode" className="flex items-center gap-2">
-                  <Unlock className="h-4 w-4" /> Decode
-                </TabsTrigger>
-              </TabsList>
+              <div className="inline-flex h-10 w-full max-w-xs items-center justify-center rounded-md bg-muted p-1 text-muted-foreground" role="group" aria-label="Conversion mode">
+                {(["encode", "decode"] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={activeTab === mode}
+                    onClick={() => setActiveTab(mode)}
+                    className={cn(
+                      "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                      activeTab === mode ? "bg-background text-foreground shadow-sm" : "hover:text-foreground"
+                    )}
+                  >
+                    {mode === "encode" ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
+                    {mode === "encode" ? "Encode" : "Decode"}
+                  </button>
+                ))}
+              </div>
               
               <div className="flex items-center">
                 <Label htmlFor="file-upload" className="flex items-center gap-2 cursor-pointer">
@@ -510,7 +515,7 @@ const Base64EncoderDecoder: React.FC = () => {
                 )}
               </div>
             </div>
-          </Tabs>
+          </div>
         </div>
 
         {/* How to Use Section */}

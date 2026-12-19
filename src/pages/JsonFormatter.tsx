@@ -319,7 +319,7 @@ const JsonFormatter = () => {
                         <div className="text-center">
                           <FileCode className="mx-auto mb-3 text-muted-foreground/60" size={32} />
                           <p>Formatted JSON will appear here</p>
-                          <p className="text-sm mt-2 text-muted-foreground/70">
+                          <p className="text-sm mt-2 text-muted-foreground">
                             Use the Format button to process your JSON
                           </p>
                         </div>
