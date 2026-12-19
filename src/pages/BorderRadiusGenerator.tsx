@@ -290,7 +290,7 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                   </Button>
                   <Button 
                     onClick={handleCopyCSS} 
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                    className="w-full bg-primary hover:bg-primary text-primary-foreground"
                   >
                     {copied ? <Check className="mr-1 h-4 w-4" /> : <Copy className="mr-1 h-4 w-4" />}
                     {copied ? "Copied!" : "Copy CSS"}

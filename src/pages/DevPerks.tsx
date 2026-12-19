@@ -113,7 +113,7 @@ const DevPerks = () => {
               
               <Popover open={showFilters} onOpenChange={setShowFilters}>
                 <PopoverTrigger asChild>
-                  <Button variant={selectedTags.length > 0 ? "default" : "outline"} className={selectedTags.length > 0 ? "bg-primary/90 hover:bg-primary" : ""}>
+                  <Button variant={selectedTags.length > 0 ? "default" : "outline"} className={selectedTags.length > 0 ? "bg-primary hover:bg-primary/90" : ""}>
                     <Filter className="h-4 w-4 mr-2" />
                     <span>Filters</span>
                     {selectedTags.length > 0 && <Badge variant="secondary" className="ml-2">{selectedTags.length}</Badge>}

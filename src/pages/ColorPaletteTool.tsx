@@ -24,6 +24,16 @@ const normalizeHexColor = (value: string): string | null => {
   return null;
 };
 
+function isLightColor(hex: string): boolean {
+  const c = hex.replace("#", "");
+  if (c.length < 6) return false;
+  const r = parseInt(c.slice(0, 2), 16) / 255;
+  const g = parseInt(c.slice(2, 4), 16) / 255;
+  const b = parseInt(c.slice(4, 6), 16) / 255;
+  const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.35;
+}
+
 const ColorPaletteTool = () => {
   // State for color input and generated palette
   const [baseColor, setBaseColor] = useState("#4f46e5");
@@ -241,7 +251,9 @@ const ColorPaletteTool = () => {
                       variant="secondary" 
                       onClick={() => normalizedBaseColor && copyColorToClipboard(normalizedBaseColor)}
                       disabled={!normalizedBaseColor}
-                      className="bg-white/20 backdrop-blur-lg hover:bg-white/30 border border-white/10"
+                      className={normalizedBaseColor && isLightColor(normalizedBaseColor)
+                        ? "bg-white/60 backdrop-blur-lg hover:bg-white/75 border border-black/10 text-slate-900"
+                        : "bg-black/35 backdrop-blur-lg hover:bg-black/45 border border-white/10 text-white"}
                     >
                       {copiedColor === normalizedBaseColor ? (
                         <><CheckCheck size={16} className="mr-2" /> Copied!</>
@@ -320,7 +332,7 @@ const ColorPaletteTool = () => {
                         </span>
                       </span>
 
-                      <span className="absolute bottom-2 right-2 rounded-full bg-black/40 px-2 py-0.5 text-xs text-white backdrop-blur-sm">
+                      <span className={`absolute bottom-2 right-2 rounded-full px-2 py-0.5 text-xs backdrop-blur-sm ${isLightColor(color) ? "bg-white/75 text-slate-900" : "bg-black/60 text-white"}`}>
                         {index * 100 + 100}
                       </span>
                     </button>

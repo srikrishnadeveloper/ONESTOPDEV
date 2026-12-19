@@ -210,7 +210,7 @@ const AiHub = () => {
               <div className="flex gap-2">
                 <Button 
                   variant="default" 
-                  className="w-full md:w-auto bg-primary/90 hover:bg-primary"
+                  className="w-full md:w-auto bg-primary hover:bg-primary/90"
                   onClick={() => setShowFilters(true)}
                 >
                   <Filter className="h-4 w-4 mr-2" />
