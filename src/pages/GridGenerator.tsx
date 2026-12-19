@@ -245,7 +245,7 @@ const GridGenerator = () => {
                     <TabsTrigger value="advanced">Advanced</TabsTrigger>
                   </TabsList>
                   
-                  <TabsContent value="basic" className="space-y-4 pt-4">
+                  <TabsContent forceMount value="basic" className="space-y-4 pt-4">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <Label htmlFor="columns">Columns: {columns}</Label>
@@ -346,7 +346,7 @@ const GridGenerator = () => {
                     </Button>
                   </TabsContent>
                   
-                  <TabsContent value="advanced" className="space-y-4 pt-4">
+                  <TabsContent forceMount value="advanced" className="space-y-4 pt-4">
                     <div className="space-y-4 p-4 border rounded-md">
                       <h3 className="text-sm font-medium">Responsive Grid</h3>
                       

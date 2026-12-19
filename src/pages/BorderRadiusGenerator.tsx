@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import MainLayout from "@/layouts/MainLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -6,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Copy, Check, CornerDownRight, SquareCode } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import WebToolCard from "@/components/WebToolCard";
@@ -322,14 +322,22 @@ border-bottom-left-radius: ${bottomLeft}px;`;
             <CardContent className="pt-6">
               <h2 className="text-xl font-semibold mb-4">CSS Code</h2>
               
-              <Tabs defaultValue="standard" value={activeTab} onValueChange={setActiveTab} className="mb-4">
-                <TabsList className="grid grid-cols-4 w-full">
-                  <TabsTrigger value="standard">px</TabsTrigger>
-                  <TabsTrigger value="rem">rem</TabsTrigger>
-                  <TabsTrigger value="percent">%</TabsTrigger>
-                  <TabsTrigger value="individual">Individual</TabsTrigger>
-                </TabsList>
-              </Tabs>
+              <div className="mb-4 inline-flex h-10 w-full items-center justify-center rounded-md bg-muted p-1 text-muted-foreground" role="group" aria-label="Unit mode">
+                {([["standard", "px"], ["rem", "rem"], ["percent", "%"], ["individual", "Individual"]] as const).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={activeTab === mode}
+                    onClick={() => setActiveTab(mode)}
+                    className={cn(
+                      "inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                      activeTab === mode ? "bg-background text-foreground shadow-sm" : "hover:text-foreground"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               
               <div className="relative mt-2">
                 <div className="bg-muted p-4 rounded-md font-mono text-sm whitespace-pre-wrap overflow-x-auto">

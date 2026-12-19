@@ -111,7 +111,7 @@ const Documentation = () => {
                         <TabsTrigger value="capabilities">Capabilities</TabsTrigger>
                         <TabsTrigger value="tips">Pro Tips</TabsTrigger>
                       </TabsList>
-                      <TabsContent value="access" className="p-4 border rounded-md mt-2">
+                      <TabsContent forceMount value="access" className="p-4 border rounded-md mt-2">
                         <div className="space-y-4">
                           <p>To access the AI Assistant:</p>
                           <ol className="list-decimal pl-5 space-y-2">
@@ -124,7 +124,7 @@ const Documentation = () => {
                           </p>
                         </div>
                       </TabsContent>
-                      <TabsContent value="capabilities" className="p-4 border rounded-md mt-2">
+                      <TabsContent forceMount value="capabilities" className="p-4 border rounded-md mt-2">
                         <div className="space-y-4">
                           <p>The AI Assistant can help with:</p>
                           <ul className="list-disc pl-5 space-y-2">
@@ -137,7 +137,7 @@ const Documentation = () => {
                           </ul>
                         </div>
                       </TabsContent>
-                      <TabsContent value="tips" className="p-4 border rounded-md mt-2">
+                      <TabsContent forceMount value="tips" className="p-4 border rounded-md mt-2">
                         <div className="space-y-4">
                           <p>Pro tips for better AI responses:</p>
                           <ul className="list-disc pl-5 space-y-2">
