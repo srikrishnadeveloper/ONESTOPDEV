@@ -100,17 +100,24 @@ const ImageCompressor = () => {
         
         // Set up canvas with original dimensions
         const canvas = canvasRef.current;
-        if (!canvas) return;
+        if (!canvas) throw new Error('Canvas unavailable');
         
         const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        if (!ctx) throw new Error('Canvas 2D context unavailable');
         
         // Set canvas dimensions
         canvas.width = img.width;
         canvas.height = img.height;
         
-        // Draw image to canvas
+        // JPEG has no alpha channel: compositing a transparent image without
+        // a backing color turns every transparent pixel black — a transparent
+        // PNG logo "compressed" to JPEG came out as a black box. White is the
+        // honest default backing, matching what most viewers use.
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (format === 'jpg' || format === 'jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         
         // Convert canvas to blob with compression
@@ -302,7 +309,13 @@ const ImageCompressor = () => {
                     value={[quality]}
                     onValueChange={(value) => setQuality(value[0])}
                     className="py-2"
+                    disabled={format === 'png'}
                   />
+                  {format === 'png' && (
+                    <p className="text-xs text-muted-foreground">
+                      PNG is lossless — the quality setting has no effect on it. Use JPEG or WebP to trade quality for size.
+                    </p>
+                  )}
                 </div>
                 
                 <div>
