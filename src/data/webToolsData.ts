@@ -250,6 +250,14 @@ export const webTools: WebTool[] = [
     slug: "image-compressor",
     tags: ["Images", "Performance", "Utilities"],
     icon: "Image"
+  },
+  {
+    id: "tool-34",
+    name: "Scrollbar Customizer",
+    description: "Design custom CSS scrollbars with live preview and generated styles.",
+    slug: "scrollbar-customizer",
+    tags: ["CSS", "Design"],
+    icon: "Move"
   }
 ];
 
