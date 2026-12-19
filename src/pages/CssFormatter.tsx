@@ -199,10 +199,10 @@ const CssFormatter = () => {
                 {/* Input CSS */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium flex items-center gap-2">
+                    <h2 className="text-lg font-medium flex items-center gap-2">
                       <Code size={18} className="text-primary" />
                       Input CSS
-                    </h3>
+                    </h2>
                     <Button 
                       type="button" 
                       variant="ghost" 
@@ -220,6 +220,7 @@ const CssFormatter = () => {
                       <FormItem>
                         <FormControl>
                           <Textarea
+                            aria-label="Input CSS"
                             placeholder="Paste your unformatted CSS here..."
                             className="min-h-[300px] md:min-h-[400px] font-mono text-sm resize-none"
                             {...field}
@@ -232,11 +233,12 @@ const CssFormatter = () => {
 
                 {/* Output CSS */}
                 <div className="space-y-2">
-                  <h3 className="text-lg font-medium flex items-center gap-2">
+                  <h2 className="text-lg font-medium flex items-center gap-2">
                     <Code size={18} className="text-primary" />
                     Formatted CSS
-                  </h3>
+                  </h2>
                   <Textarea
+                    aria-label="Formatted CSS output"
                     value={outputCss}
                     readOnly
                     placeholder="Formatted CSS will appear here..."

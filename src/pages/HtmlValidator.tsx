@@ -192,10 +192,10 @@ const HtmlValidator = () => {
                 {/* Input HTML */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium flex items-center gap-2">
+                    <h2 className="text-lg font-medium flex items-center gap-2">
                       <FileCode size={18} className="text-primary" />
                       HTML Code
-                    </h3>
+                    </h2>
                     <Button 
                       type="button" 
                       variant="ghost" 
@@ -213,6 +213,7 @@ const HtmlValidator = () => {
                       <FormItem>
                         <FormControl>
                           <Textarea
+                            aria-label="HTML code to validate"
                             placeholder="Paste your HTML code here..."
                             className="min-h-[300px] md:min-h-[400px] font-mono text-sm resize-none"
                             {...field}
@@ -225,10 +226,10 @@ const HtmlValidator = () => {
 
                 {/* Validation Results */}
                 <div className="space-y-2">
-                  <h3 className="text-lg font-medium flex items-center gap-2">
+                  <h2 className="text-lg font-medium flex items-center gap-2">
                     <FileCode size={18} className="text-primary" />
                     Validation Results
-                  </h3>
+                  </h2>
                   <div className="border rounded-md border-border min-h-[300px] md:min-h-[400px] overflow-y-auto p-4 bg-background">
                     {isValid === null && (
                       <div className="flex flex-col items-center justify-center h-full text-muted-foreground">

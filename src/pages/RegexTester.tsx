@@ -156,7 +156,7 @@ const RegexTester = () => {
 
             {/* Results */}
             <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
-              <h3 className="font-medium mb-4">Matches</h3>
+              <h2 className="font-medium mb-4">Matches</h2>
               <div className="p-4 bg-muted/50 border rounded-md overflow-auto">
                 <div className="whitespace-pre-wrap mb-4">
                   {highlightSegments().map((segment, index) => segment.matched ? (
@@ -168,7 +168,7 @@ const RegexTester = () => {
 
                 {pattern && !error && (
                   <>
-                    <h4 className="font-medium mt-6 mb-2">Match Results:</h4>
+                    <h3 className="font-medium mt-6 mb-2">Match Results:</h3>
                     {matches.length > 0 ? (
                       <ul className="space-y-1 list-disc list-inside">
                         {matches.map((match, idx) => (
@@ -190,7 +190,7 @@ const RegexTester = () => {
           <div className="space-y-6">
             {/* Examples */}
             <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
-              <h3 className="font-medium mb-4">Examples</h3>
+              <h2 className="font-medium mb-4">Examples</h2>
               <div className="space-y-3">
                 {examples.map((example) => (
                   <div 
@@ -198,7 +198,7 @@ const RegexTester = () => {
                     className="p-3 border rounded-md transition-colors hover:bg-muted/50"
                   >
                     <div className="flex justify-between items-center gap-2 mb-1">
-                      <h4 className="font-medium">{example.name}</h4>
+                      <h3 className="font-medium">{example.name}</h3>
                       <Button variant="ghost" size="sm" onClick={() => loadExample(example)}>
                         <RefreshCw size={14} className="mr-1" />
                         Load
@@ -213,7 +213,7 @@ const RegexTester = () => {
 
             {/* Common Regex Patterns */}
             <div className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
-              <h3 className="font-medium mb-4">Common Patterns</h3>
+              <h2 className="font-medium mb-4">Common Patterns</h2>
               <ul className="space-y-3 text-sm">
                 <li>
                   <code className="text-xs font-mono bg-muted px-1 py-0.5 rounded">\d</code>
