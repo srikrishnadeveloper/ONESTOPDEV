@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Copy, Check, Code, Square, Palette, Layout, Grid } from "lucide-react";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const ButtonGenerator = () => {
   // Button customization states
@@ -134,9 +135,13 @@ const ButtonGenerator = () => {
   };
 
   // Copy the generated code to clipboard
-  const copyCodeToClipboard = () => {
+  const copyCodeToClipboard = async () => {
     const codeToCopy = `<!-- HTML -->\n${generatedHTML}\n\n/* CSS */\n${generatedCSS}`;
-    navigator.clipboard.writeText(codeToCopy);
+    const ok = await copyTextToClipboard(codeToCopy);
+    if (!ok) {
+      toast({ title: "Copy failed", description: "The browser refused clipboard access — select the code and copy it manually.", variant: "destructive" });
+      return;
+    }
     setIsCopied(true);
     
     toast({

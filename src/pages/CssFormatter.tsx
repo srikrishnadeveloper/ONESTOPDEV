@@ -13,6 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 // Sample recommended tools data
 const recommendedTools: WebTool[] = [
@@ -114,9 +115,13 @@ const CssFormatter = () => {
   };
 
   // Copy to clipboard functionality
-  const copyToClipboard = () => {
+  const copyToClipboard = async () => {
     if (outputCss) {
-      navigator.clipboard.writeText(outputCss);
+      const ok = await copyTextToClipboard(outputCss);
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the output and copy it manually.", variant: "destructive" });
+        return;
+      }
       setIsCopied(true);
       
       toast({

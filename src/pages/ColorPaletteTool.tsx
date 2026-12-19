@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import WebToolCard from "@/components/WebToolCard";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 
 const normalizeHexColor = (value: string): string | null => {
@@ -98,8 +99,12 @@ const ColorPaletteTool = () => {
   };
 
   // Copy color to clipboard with feedback
-  const copyToClipboard = (color: string) => {
-    navigator.clipboard.writeText(color);
+  const copyColorToClipboard = async (color: string) => {
+    const ok = await copyTextToClipboard(color);
+    if (!ok) {
+      toast({ title: "Copy failed", description: "The browser refused clipboard access — copy the hex value manually.", variant: "destructive" });
+      return;
+    }
     setCopiedColor(color);
     
     toast({
@@ -234,7 +239,7 @@ const ColorPaletteTool = () => {
                   >
                     <Button 
                       variant="secondary" 
-                      onClick={() => normalizedBaseColor && copyToClipboard(normalizedBaseColor)}
+                      onClick={() => normalizedBaseColor && copyColorToClipboard(normalizedBaseColor)}
                       disabled={!normalizedBaseColor}
                       className="bg-white/20 backdrop-blur-lg hover:bg-white/30 border border-white/10"
                     >
@@ -265,7 +270,7 @@ const ColorPaletteTool = () => {
                         type="button"
                         className="group relative aspect-square w-full cursor-pointer rounded-md shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         style={{ backgroundColor: color }}
-                        onClick={() => copyToClipboard(color)}
+                        onClick={() => copyColorToClipboard(color)}
                         aria-label={`Copy ${color}`}
                       >
                         <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -302,7 +307,7 @@ const ColorPaletteTool = () => {
                       type="button"
                       className="group relative aspect-square w-full cursor-pointer rounded-md shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       style={{ backgroundColor: color }}
-                      onClick={() => copyToClipboard(color)}
+                      onClick={() => copyColorToClipboard(color)}
                       aria-label={`Copy shade ${index * 100 + 100}, ${color}`}
                     >
                       <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

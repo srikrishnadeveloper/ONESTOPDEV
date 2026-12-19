@@ -34,6 +34,7 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 SyntaxHighlighter.registerLanguage("css", cssLanguage);
 
@@ -320,8 +321,9 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
   };
 
   // Handle copy to clipboard
-  const handleCopy = () => {
-    navigator.clipboard.writeText(generateCssCode());
+  const handleCopy = async () => {
+    const ok = await copyTextToClipboard(generateCssCode());
+    if (!ok) return; // button simply does not flip — no false confirmation
     setIsCopied(true);
     setTimeout(() => {
       setIsCopied(false);

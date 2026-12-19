@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Copy, Check, CornerDownRight, SquareCode } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import WebToolCard from "@/components/WebToolCard";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const BorderRadiusGenerator = () => {
   // State for border radius values
@@ -77,8 +78,12 @@ const BorderRadiusGenerator = () => {
   };
 
   // Copy CSS code to clipboard
-  const handleCopyCSS = () => {
-    navigator.clipboard.writeText(cssCode);
+  const handleCopyCSS = async () => {
+    const ok = await copyTextToClipboard(cssCode);
+    if (!ok) {
+      toast({ title: "Copy failed", description: "The browser refused clipboard access — select the code and copy it manually.", variant: "destructive", duration: 3000 });
+      return;
+    }
     setCopied(true);
     toast({
       title: "Copied!",
