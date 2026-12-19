@@ -27,7 +27,25 @@ const UuidGenerator = () => {
   // Handle generating UUIDs
   const generateUUIDs = () => {
     try {
-      const count = parseInt(numToGenerate);
+      const count = parseInt(numToGenerate, 10);
+      if (!Number.isInteger(count) || count < 1) {
+        toast({
+          title: "Enter a valid count",
+          description: "The number of UUIDs must be a positive whole number.",
+          variant: "destructive",
+        });
+        return;
+      }
+      if (count > 1000) {
+        // Unbounded generation is a self-inflicted tab freeze: 100M UUIDs of
+        // allocation in a single click. 1000 is far past any real use.
+        toast({
+          title: "Count too large",
+          description: "Generate at most 1,000 UUIDs at a time.",
+          variant: "destructive",
+        });
+        return;
+      }
       const newUuids = Array.from({ length: count }, () => {
         // Using crypto.randomUUID() which is available in modern browsers
         return crypto.randomUUID();
