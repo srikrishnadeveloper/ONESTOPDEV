@@ -69,8 +69,12 @@ const JavascriptMinifier = () => {
             },
           });
 
-      const processed = result.code || '';
-      if (!processed) throw new Error('No output was generated');
+      // Empty output is a legitimate result: minifying a comments-only or
+      // whitespace-only file correctly produces zero bytes of code. Treating
+      // it as a failure lied to the user — only a missing code field means
+      // the minifier itself failed.
+      if (result.code === undefined) throw new Error('No output was generated');
+      const processed = result.code;
 
       setOutputJS(processed);
       setOriginalSize(new Blob([inputJS]).size);
@@ -79,7 +83,9 @@ const JavascriptMinifier = () => {
 
       toast({
         title: beautifyMode ? "JavaScript Beautified" : "JavaScript Minified",
-        description: "Your code has been processed successfully.",
+        description: processed
+          ? "Your code has been processed successfully."
+          : "Processing succeeded — the input contained no executable code, so the output is empty.",
         duration: 3000,
       });
     } catch (err) {
