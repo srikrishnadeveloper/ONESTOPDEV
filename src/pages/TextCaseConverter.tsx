@@ -19,6 +19,11 @@ import { Separator } from "@/components/ui/separator";
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
 import ToolNavigation from "@/components/ToolNavigation";
+import {
+  toUpperCaseText, toLowerCaseText, toTitleCase, toSentenceCase,
+  toAlternatingCase, toCamelCase, toPascalCase, toSnakeCase,
+  toKebabCase, toReverseText,
+} from "@/lib/textCaseCore";
 
 interface ConvertedText {
   name: string;
@@ -44,62 +49,6 @@ const TextCaseConverter = () => {
     }
   }, [inputText]);
 
-  // Text conversion functions
-  const toUpperCase = (text: string) => text.toUpperCase();
-  const toLowerCase = (text: string) => text.toLowerCase();
-  
-  const toTitleCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .split(' ')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-  };
-  
-  const toSentenceCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
-  };
-  
-  const toAlternatingCase = (text: string) => {
-    return text
-      .split('')
-      .map((char, index) => index % 2 === 0 ? char.toLowerCase() : char.toUpperCase())
-      .join('');
-  };
-  
-  const toCamelCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase())
-      .replace(/^[A-Z]/, c => c.toLowerCase());
-  };
-  
-  const toPascalCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase())
-      .replace(/^[a-z]/, c => c.toUpperCase());
-  };
-  
-  const toSnakeCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .replace(/\s+/g, '_')
-      .replace(/[^a-zA-Z0-9_]/g, '');
-  };
-  
-  const toKebabCase = (text: string) => {
-    return text
-      .toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[^a-zA-Z0-9-]/g, '');
-  };
-  
-  const toReverseText = (text: string) => {
-    return text.split('').reverse().join('');
-  };
 
   // Main conversion function
   const convertText = () => {
@@ -115,12 +64,12 @@ const TextCaseConverter = () => {
     const conversions: ConvertedText[] = [
       { 
         name: "UPPERCASE", 
-        value: toUpperCase(inputText),
+        value: toUpperCaseText(inputText),
         description: "All characters converted to uppercase"
       },
       { 
         name: "lowercase", 
-        value: toLowerCase(inputText),
+        value: toLowerCaseText(inputText),
         description: "All characters converted to lowercase"
       },
       { 
