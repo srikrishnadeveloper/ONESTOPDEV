@@ -29,6 +29,7 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { formatJson } from "@/lib/jsonCore";
 import { WebTool } from "@/data/webToolsData";
 
 SyntaxHighlighter.registerLanguage("json", jsonLanguage);
@@ -80,31 +81,6 @@ const JsonFormatter = () => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const formatJson = (json: string): { formatted: string; error: string | null } => {
-    try {
-      if (!json.trim()) {
-        return { formatted: "", error: null };
-      }
-      
-      const parsedJson = JSON.parse(json);
-      const beautified = JSON.stringify(parsedJson, null, 2);
-      
-      return { formatted: beautified, error: null };
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Unknown error";
-      const lineMatch = errorMessage.match(/at position (\d+)/);
-      
-      let errorWithLine = "Invalid JSON: " + errorMessage;
-      
-      if (lineMatch && lineMatch[1]) {
-        const position = parseInt(lineMatch[1]);
-        const lines = json.substring(0, position).split('\n');
-        errorWithLine = `Invalid JSON: ${errorMessage} (around line ${lines.length})`;
-      }
-      
-      return { formatted: "", error: errorWithLine };
-    }
-  };
 
   const handleFormatClick = () => {
     const result = formatJson(rawJson);
