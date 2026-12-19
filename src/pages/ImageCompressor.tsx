@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { webTools } from "@/data/webToolsData";
 import { lucideIconMap } from "@/lib/lucideIcons";
 import { Link } from "react-router-dom";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 // Helper function to format file size
 const formatFileSize = (bytes: number): string => {
@@ -187,11 +188,19 @@ const ImageCompressor = () => {
       ? `${originalImage.name.split('.')[0]}-compressed.${extension}`
       : `compressed-image.${extension}`;
     
-    navigator.clipboard.writeText(fileName);
-    
-    toast({
-      title: "Filename copied",
-      description: "The compressed image filename has been copied to clipboard",
+    copyTextToClipboard(fileName).then((ok) => {
+      if (!ok) {
+        toast({
+          title: "Copy failed",
+          description: "The browser refused clipboard access — copy the filename manually",
+          variant: "destructive",
+        });
+        return;
+      }
+      toast({
+        title: "Filename copied",
+        description: "The compressed image filename has been copied to clipboard",
+      });
     });
   };
 

@@ -6,6 +6,7 @@ import MainLayout from "@/layouts/MainLayout";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { useToast } from "@/hooks/use-toast";
 import { highlightSegments as highlightSegmentsCore, testRegex as testRegexCore } from "@/lib/regexCore";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const RegexTester = () => {
   const [pattern, setPattern] = useState("");
@@ -51,12 +52,17 @@ const RegexTester = () => {
   }, [pattern, flags, testString]);
 
   const copyRegexToClipboard = () => {
-    navigator.clipboard.writeText(`/${pattern}/${flags}`);
+    copyTextToClipboard(`/${pattern}/${flags}`).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setCopied(true);
     
     toast({
       title: "Copied!",
       description: "Regular expression copied to clipboard",
+    });
     });
     
     setTimeout(() => setCopied(false), 2000);

@@ -31,6 +31,7 @@ import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { formatJson, locateJsonErrorOffset } from "@/lib/jsonCore";
 import { WebTool } from "@/data/webToolsData";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 SyntaxHighlighter.registerLanguage("json", jsonLanguage);
 
@@ -126,12 +127,22 @@ const JsonFormatter = () => {
 
   const handleCopyClick = () => {
     if (formattedJson) {
-      navigator.clipboard.writeText(formattedJson);
-      setCopyButtonText("Copied!");
-      
-      setTimeout(() => {
-        setCopyButtonText("Copy JSON");
-      }, 2000);
+      copyTextToClipboard(formattedJson).then((ok) => {
+        if (!ok) {
+          // Honest failure in the same channel success uses — this page's copy
+          // feedback is the button label, not a toast.
+          setCopyButtonText("Copy failed — select manually");
+          setTimeout(() => {
+            setCopyButtonText("Copy JSON");
+          }, 2500);
+          return;
+        }
+        setCopyButtonText("Copied!");
+        
+        setTimeout(() => {
+          setCopyButtonText("Copy JSON");
+        }, 2000);
+      });
     }
   };
 
