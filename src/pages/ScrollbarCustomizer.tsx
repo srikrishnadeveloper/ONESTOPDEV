@@ -17,6 +17,7 @@ import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { useNavigate } from "react-router-dom";
 import { webTools } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 SyntaxHighlighter.registerLanguage("css", cssLanguage);
 
@@ -90,7 +91,11 @@ html {
 
   // Copy CSS code to clipboard
   const handleCopyCode = () => {
-    navigator.clipboard.writeText(generateCssCode());
+    copyTextToClipboard(generateCssCode()).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setCopied(true);
     
     toast({
@@ -101,6 +106,7 @@ html {
     setTimeout(() => {
       setCopied(false);
     }, 2000);
+    });
   };
 
   // Get recommended CSS tools

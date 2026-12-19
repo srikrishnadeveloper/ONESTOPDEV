@@ -16,6 +16,7 @@ import { Separator } from "@/components/ui/separator";
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
 import ToolNavigation from "@/components/ToolNavigation";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const UuidGenerator = () => {
   // State management
@@ -80,14 +81,22 @@ const UuidGenerator = () => {
 
     try {
       const textToCopy = uuids.join('\n');
-      navigator.clipboard.writeText(textToCopy);
-      
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-      
-      toast({
-        title: "Copied to Clipboard",
-        description: `${uuids.length} UUID${uuids.length > 1 ? 's' : ''} copied to clipboard!`,
+      copyTextToClipboard(textToCopy).then((ok) => {
+        if (!ok) {
+          toast({
+            title: "Copy Failed",
+            description: "The browser refused clipboard access — select the UUIDs and copy them manually.",
+            variant: "destructive",
+          });
+          return;
+        }
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000);
+        
+        toast({
+          title: "Copied to Clipboard",
+          description: `${uuids.length} UUID${uuids.length > 1 ? 's' : ''} copied to clipboard!`,
+        });
       });
     } catch (error) {
       console.error("Error copying to clipboard:", error);

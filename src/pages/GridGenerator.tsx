@@ -26,6 +26,7 @@ import {
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 interface GridItem {
   id: string;
@@ -131,7 +132,11 @@ const GridGenerator = () => {
   
   const copyToClipboard = () => {
     const code = generateCssCode();
-    navigator.clipboard.writeText(code);
+    copyTextToClipboard(code).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setCopied(true);
     
     toast({
@@ -143,6 +148,7 @@ const GridGenerator = () => {
     setTimeout(() => {
       setCopied(false);
     }, 2000);
+    });
   };
   
   const resetGrid = () => {

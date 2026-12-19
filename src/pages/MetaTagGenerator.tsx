@@ -15,6 +15,7 @@ import oneDark from "react-syntax-highlighter/dist/esm/styles/prism/one-dark";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 SyntaxHighlighter.registerLanguage("html", markupLanguage);
 
@@ -174,7 +175,11 @@ const MetaTagGenerator = () => {
 
   // Copy meta tags to clipboard
   const handleCopy = () => {
-    navigator.clipboard.writeText(metaTags);
+    copyTextToClipboard(metaTags).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setIsCopied(true);
     
     toast({
@@ -185,6 +190,7 @@ const MetaTagGenerator = () => {
     setTimeout(() => {
       setIsCopied(false);
     }, 2000);
+    });
   };
 
   // Reset all fields

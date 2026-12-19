@@ -21,6 +21,7 @@ import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
 import ToolPageHeader from "@/components/ToolPageHeader";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 // Sample recommended tools data
 const recommendedTools: WebTool[] = [
@@ -127,7 +128,11 @@ const MarkdownPreview = () => {
 
   // Copy markdown to clipboard
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(markdown);
+    copyTextToClipboard(markdown).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setIsCopied(true);
     
     toast({
@@ -139,6 +144,7 @@ const MarkdownPreview = () => {
     setTimeout(() => {
       setIsCopied(false);
     }, 2000);
+    });
   };
 
   // Download markdown as .md file

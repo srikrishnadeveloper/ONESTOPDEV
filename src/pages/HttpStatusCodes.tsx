@@ -8,6 +8,7 @@ import { Copy, Check, Search, Info, CheckCircle, ArrowRight, AlertTriangle, Aler
 import WebToolCard from "@/components/WebToolCard";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
 import { WebTool } from "@/data/webToolsData";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 // Define the interface for HTTP status codes
 interface HttpStatusCode {
@@ -431,11 +432,16 @@ const HttpStatusCodes = () => {
   const handleCopy = (code: number) => {
     const statusCode = httpStatusCodes.find(c => c.code === code);
     if (statusCode) {
-      navigator.clipboard.writeText(`${statusCode.code} ${statusCode.title}`);
+      copyTextToClipboard(`${statusCode.code} ${statusCode.title}`).then((ok) => {
+        if (!ok) {
+          // no celebration — the copied state simply never sets
+          return;
+        }
       setCopiedCode(code);
       setTimeout(() => {
         setCopiedCode(null);
       }, 2000);
+      });
     }
   };
 

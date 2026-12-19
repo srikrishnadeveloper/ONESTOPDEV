@@ -9,6 +9,7 @@ import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
 import { webTools } from "@/data/webToolsData";
 import { lucideIconMap, type LucideIconName } from "@/lib/lucideIcons";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const FlexboxPlayground = () => {
   const navigate = useNavigate();
@@ -59,7 +60,11 @@ const FlexboxPlayground = () => {
   
   // Copy CSS to clipboard
   const handleCopyCSS = () => {
-    navigator.clipboard.writeText(cssCode);
+    copyTextToClipboard(cssCode).then((ok) => {
+      if (!ok) {
+        toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+        return;
+      }
     setCopied(true);
     
     toast({
@@ -70,6 +75,7 @@ const FlexboxPlayground = () => {
     setTimeout(() => {
       setCopied(false);
     }, 2000);
+    });
   };
   
   // Get recommended tools that are related to CSS

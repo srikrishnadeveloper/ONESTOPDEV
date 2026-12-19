@@ -19,6 +19,7 @@ import { Separator } from "@/components/ui/separator";
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
 import ToolNavigation from "@/components/ToolNavigation";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import {
   toUpperCaseText, toLowerCaseText, toTitleCase, toSentenceCase,
   toAlternatingCase, toCamelCase, toPascalCase, toSnakeCase,
@@ -142,13 +143,18 @@ const TextCaseConverter = () => {
     }
 
     try {
-      navigator.clipboard.writeText(convertedTexts[selectedConversion].value);
+      copyTextToClipboard(convertedTexts[selectedConversion].value).then((ok) => {
+        if (!ok) {
+          toast({ title: "Copy failed", description: "The browser refused clipboard access — select the text and copy it manually.", variant: "destructive" });
+          return;
+        }
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);
       
       toast({
         title: "Copied to Clipboard",
         description: `${convertedTexts[selectedConversion].name} text copied!`
+      });
       });
     } catch (error) {
       console.error("Error copying to clipboard:", error);
