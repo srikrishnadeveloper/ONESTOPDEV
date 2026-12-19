@@ -203,8 +203,8 @@ const httpStatusCodes: HttpStatusCode[] = [
   category: "4xx"
 }, {
   code: 413,
-  title: "Payload Too Large",
-  description: "The request is larger than the server is willing or able to process.",
+  title: "Content Too Large",
+  description: "The request is larger than the server is willing or able to process. RFC 9110 renamed this from the legacy \"Payload Too Large\" — both names remain in wide use.",
   category: "4xx"
 }, {
   code: 414,
@@ -238,8 +238,8 @@ const httpStatusCodes: HttpStatusCode[] = [
   category: "4xx"
 }, {
   code: 422,
-  title: "Unprocessable Entity",
-  description: "The request was well-formed but was unable to be followed due to semantic errors.",
+  title: "Unprocessable Content",
+  description: "The request was well-formed but was unable to be followed due to semantic errors. RFC 9110 renamed this from the legacy \"Unprocessable Entity\" — both names remain in wide use.",
   category: "4xx"
 }, {
   code: 423,
