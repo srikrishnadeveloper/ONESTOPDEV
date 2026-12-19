@@ -51,6 +51,11 @@ export function locateJsonErrorOffset(src: string): number {
         i++;
         return true;
       }
+      // Unescaped control characters (U+0000–U+001F) are invalid inside JSON
+      // strings — JSON.parse rejects them, so the scanner must too, or the
+      // line enrichment silently dies for exactly this input class. The error
+      // position is the control character itself.
+      if (c < '\x20') return false;
       i++;
     }
     return false; // unterminated string — error at end

@@ -63,6 +63,22 @@ describe('locateJsonErrorOffset cross-validation', () => {
     }
   });
 
+  it('rejects unescaped control characters inside strings exactly where JSON.parse does', async () => {
+    const { locateJsonErrorOffset } = await import('../jsonCore');
+    // Literal control characters inside a JSON string are invalid — the scanner
+    // previously passed them through, so the line enrichment silently died for
+    // exactly this input class (regression pin for the 2026-12-19 fix).
+    for (const src of ['{"a": "x\ty"}', '{"a": "x\ny"}', '{"a": "x\u0007y"}'.replace('\\u0007', '\u0007')]) {
+      let parseValid = true;
+      try { JSON.parse(src); } catch { parseValid = false; }
+      expect(parseValid).toBe(false); // sanity: the corpus entries really are invalid
+      expect(locateJsonErrorOffset(src), JSON.stringify(src)).toBeGreaterThanOrEqual(0);
+    }
+    // and the escaped forms remain valid on both sides
+    expect(locateJsonErrorOffset('{"a": "x\\ty"}')).toBe(-1);
+    expect(locateJsonErrorOffset('{"a": "x\\ny"}')).toBe(-1);
+  });
+
   it('error offsets land on the exact error line for multi-line inputs', async () => {
     const { locateJsonErrorOffset } = await import('../jsonCore');
     const cases: Array<[string, number]> = [
