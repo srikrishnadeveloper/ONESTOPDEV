@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { escapeHtmlAttribute, escapeHtmlText } from "@/lib/metaTagCore";
 import MainLayout from "@/layouts/MainLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -107,32 +108,32 @@ const MetaTagGenerator = () => {
     
     // Basic meta tags
     if (title) {
-      generatedTags += `<title>${title}</title>\n`;
-      generatedTags += `<meta name="title" content="${title}">\n`;
+      generatedTags += `<title>${escapeHtmlText(title)}</title>\n`;
+      generatedTags += `<meta name="title" content="${escapeHtmlAttribute(title)}">\n`;
     }
     
     if (description) {
-      generatedTags += `<meta name="description" content="${description}">\n`;
+      generatedTags += `<meta name="description" content="${escapeHtmlAttribute(description)}">\n`;
     }
     
     if (author) {
-      generatedTags += `<meta name="author" content="${author}">\n`;
+      generatedTags += `<meta name="author" content="${escapeHtmlAttribute(author)}">\n`;
     }
     
     if (keywords) {
-      generatedTags += `<meta name="keywords" content="${keywords}">\n`;
+      generatedTags += `<meta name="keywords" content="${escapeHtmlAttribute(keywords)}">\n`;
     }
     
     if (viewport) {
-      generatedTags += `<meta name="viewport" content="${viewport}">\n`;
+      generatedTags += `<meta name="viewport" content="${escapeHtmlAttribute(viewport)}">\n`;
     }
     
     if (favicon) {
-      generatedTags += `<link rel="icon" href="${favicon}">\n`;
+      generatedTags += `<link rel="icon" href="${escapeHtmlAttribute(favicon)}">\n`;
     }
     
     if (themeColor) {
-      generatedTags += `<meta name="theme-color" content="${themeColor}">\n`;
+      generatedTags += `<meta name="theme-color" content="${escapeHtmlAttribute(themeColor)}">\n`;
     }
     
     // Open Graph tags
@@ -141,41 +142,41 @@ const MetaTagGenerator = () => {
       generatedTags += `<meta property="og:type" content="website">\n`;
       
       if (ogTitle || title) {
-        generatedTags += `<meta property="og:title" content="${ogTitle || title}">\n`;
+        generatedTags += `<meta property="og:title" content="${escapeHtmlAttribute(ogTitle || title)}">\n`;
       }
       
       if (ogDescription || description) {
-        generatedTags += `<meta property="og:description" content="${ogDescription || description}">\n`;
+        generatedTags += `<meta property="og:description" content="${escapeHtmlAttribute(ogDescription || description)}">\n`;
       }
       
       if (ogUrl) {
-        generatedTags += `<meta property="og:url" content="${ogUrl}">\n`;
+        generatedTags += `<meta property="og:url" content="${escapeHtmlAttribute(ogUrl)}">\n`;
       }
       
       if (ogImage) {
-        generatedTags += `<meta property="og:image" content="${ogImage}">\n`;
+        generatedTags += `<meta property="og:image" content="${escapeHtmlAttribute(ogImage)}">\n`;
       }
     }
     
     // Twitter Card tags
     if (includeTwitter) {
       generatedTags += `\n<!-- Twitter -->\n`;
-      generatedTags += `<meta property="twitter:card" content="${twitterCard}">\n`;
+      generatedTags += `<meta property="twitter:card" content="${escapeHtmlAttribute(twitterCard)}">\n`;
       
       if (ogUrl) {
-        generatedTags += `<meta property="twitter:url" content="${ogUrl}">\n`;
+        generatedTags += `<meta property="twitter:url" content="${escapeHtmlAttribute(ogUrl)}">\n`;
       }
       
       if (twitterTitle || ogTitle || title) {
-        generatedTags += `<meta property="twitter:title" content="${twitterTitle || ogTitle || title}">\n`;
+        generatedTags += `<meta property="twitter:title" content="${escapeHtmlAttribute(twitterTitle || ogTitle || title)}">\n`;
       }
       
       if (twitterDescription || ogDescription || description) {
-        generatedTags += `<meta property="twitter:description" content="${twitterDescription || ogDescription || description}">\n`;
+        generatedTags += `<meta property="twitter:description" content="${escapeHtmlAttribute(twitterDescription || ogDescription || description)}">\n`;
       }
       
       if (twitterImage || ogImage) {
-        generatedTags += `<meta property="twitter:image" content="${twitterImage || ogImage}">\n`;
+        generatedTags += `<meta property="twitter:image" content="${escapeHtmlAttribute(twitterImage || ogImage)}">\n`;
       }
     }
     
