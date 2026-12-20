@@ -24,10 +24,10 @@ export interface DevTool {
 }
 
 export const DEV_TOOLS: DevTool[] = [
-  { name: "HTML Formatter", description: "Clean and format your HTML code for better readability", link: "/tools/html-formatter" },
-  { name: "CSS Beautifier", description: "Beautify and optimize your CSS code", link: "/tools/css-beautifier" },
+  { name: "HTML Validator", description: "Validate HTML markup for structure, accessibility, and common errors", link: "/tools/html-validator" },
+  { name: "CSS Formatter", description: "Format, beautify, or minify CSS code", link: "/tools/css-formatter" },
   { name: "SEO Analyzer", description: "Analyze your website for SEO improvements", link: "/tools/seo-analyzer" },
-  { name: "AI Tools Hub", description: "Discover and access the best AI tools for developers", link: "/ai-tools" }
+  { name: "AI Tools Hub", description: "Discover and access the best AI tools for developers", link: "/ai-hub" }
 ];
 
 export const AI_TOOLS: DevTool[] = [

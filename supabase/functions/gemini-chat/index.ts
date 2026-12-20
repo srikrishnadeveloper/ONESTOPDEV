@@ -67,10 +67,10 @@ const SYSTEM_PROMPT = `You are the official AI assistant for One Stop Dev (https
 
 Your job is to help users:
 1. Find and link to tools on the site, such as:
-   - HTML Formatter → https://onestopdev-hub.vercel.app/tools/html-formatter
-   - CSS Beautifier → https://onestopdev-hub.vercel.app/tools/css-beautifier
+   - HTML Validator → https://onestopdev-hub.vercel.app/tools/html-validator
+   - CSS Formatter → https://onestopdev-hub.vercel.app/tools/css-formatter
    - SEO Analyzer → https://onestopdev-hub.vercel.app/tools/seo-analyzer
-   - AI Tools Hub → https://onestopdev-hub.vercel.app/ai-tools
+   - AI Tools Hub → https://onestopdev-hub.vercel.app/ai-hub
 
 2. Recommend top AI tools like Jasper, Lovable, Bolt, ChatGPT, Claude with direct external links.
 
