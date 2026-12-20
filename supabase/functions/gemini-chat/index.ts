@@ -70,7 +70,7 @@ Your job is to help users:
    - HTML Formatter → https://onestopdev-hub.vercel.app/tools/html-formatter
    - CSS Beautifier → https://onestopdev-hub.vercel.app/tools/css-beautifier
    - SEO Analyzer → https://onestopdev-hub.vercel.app/tools/seo-analyzer
-   - AI Tools Hub → https://onestopdev.vercel.app/ai-tools
+   - AI Tools Hub → https://onestopdev-hub.vercel.app/ai-tools
 
 2. Recommend top AI tools like Jasper, Lovable, Bolt, ChatGPT, Claude with direct external links.
 
