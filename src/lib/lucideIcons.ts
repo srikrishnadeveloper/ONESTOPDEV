@@ -1,5 +1,5 @@
 import {
-  AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
+  AlignLeft, Bitcoin, Bot, Box, Binary, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Link, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
@@ -10,7 +10,7 @@ import {
 // Static icon registry for data-driven cards. This avoids namespace imports of
 // the full lucide-react module while preserving the existing string-key API.
 export const lucideIconMap = {
-  AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
+  AlignLeft, Bitcoin, Bot, Box, Binary, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Link, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,

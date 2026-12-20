@@ -310,6 +310,15 @@ export const webTools: WebTool[] = [
     url: "/tools/url-encoder-decoder",
   },
   {
+    id: "tool-42",
+    name: "Number Base Converter",
+    description: "Convert between binary, octal, decimal and hexadecimal — exact for 64-bit values where parseInt rounds",
+    tags: ["math", "binary", "converter"],
+    slug: "number-base-converter",
+    icon: "Binary",
+    url: "/tools/number-base-converter",
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",
