@@ -62,7 +62,7 @@ const Hero = () => {
             <div className="mt-5 border-t pt-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <h3 className="text-sm font-medium text-card-foreground">Frequently opened</h3>
-                <Link to="/tools" className="inline-flex items-center text-sm font-medium text-muted-foreground hover:underline">
+                <Link to="/tools" className="inline-flex items-center min-h-6 text-sm font-medium text-muted-foreground hover:underline">
                   All tools
                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                 </Link>

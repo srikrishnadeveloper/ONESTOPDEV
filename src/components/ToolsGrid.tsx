@@ -42,7 +42,7 @@ const ToolsGrid: React.FC<ToolsGridProps> = ({ title, subtitle, category, limit,
             {subtitle && <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{subtitle}</p>}
           </div>
           {showViewAll && (
-            <Link to="/tools" className="inline-flex items-center text-sm font-medium text-primary hover:underline">
+            <Link to="/tools" className="inline-flex items-center min-h-6 text-sm font-medium text-primary hover:underline">
               View all {filteredTools.length} tools
               <ArrowRight className="ml-1.5 h-4 w-4" />
             </Link>
