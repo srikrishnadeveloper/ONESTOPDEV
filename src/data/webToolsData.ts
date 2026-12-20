@@ -266,6 +266,14 @@ export const webTools: WebTool[] = [
     slug: "jwt-decoder",
     tags: ["JavaScript", "Utilities", "DevOps"],
     icon: "KeyRound"
+  },
+  {
+    id: "tool-36",
+    name: "Cron Expression Explainer",
+    description: "Understand what a cron schedule means and preview its next fire times.",
+    slug: "cron-explainer",
+    tags: ["DevOps", "Utilities"],
+    icon: "Clock"
   }
 ];
 
