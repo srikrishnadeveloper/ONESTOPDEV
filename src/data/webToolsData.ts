@@ -276,6 +276,14 @@ export const webTools: WebTool[] = [
     icon: "Clock"
   },
   {
+    id: "tool-38",
+    name: "Unix Timestamp Converter",
+    description: "Convert between unix timestamps and human dates, with timezone-honest output.",
+    slug: "unix-timestamp-converter",
+    tags: ["Utilities"],
+    icon: "TimerReset"
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",

@@ -12,6 +12,7 @@ import Index from "./pages/Index";
 const RegexTester = lazy(() => import("./pages/RegexTester"));
 const JwtDecoder = lazy(() => import("./pages/JwtDecoder"));
 const CronExplainer = lazy(() => import("./pages/CronExplainer"));
+const UnixTimestampConverter = lazy(() => import("./pages/UnixTimestampConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ColorPaletteTool = lazy(() => import("./pages/ColorPaletteTool"));
@@ -102,6 +103,7 @@ const App = () => (
               <Route path="/tools/developer-tools" element={<DeveloperTools />} />
               <Route path="/tools/jwt-decoder" element={<JwtDecoder />} />
               <Route path="/tools/cron-explainer" element={<CronExplainer />} />
+              <Route path="/tools/unix-timestamp-converter" element={<UnixTimestampConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
               <Route path="/web-tools" element={<Navigate to="/tools" replace />} />
               <Route path="/api-hub" element={<ApiHub />} />

@@ -3,7 +3,7 @@ import {
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
-  Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, Type,
+  Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } from "lucide-react";
 
@@ -14,7 +14,7 @@ export const lucideIconMap = {
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
-  Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, Type,
+  Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } as const;
 
