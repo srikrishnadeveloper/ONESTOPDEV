@@ -12,7 +12,7 @@ const urls = publicPaths
   .map((p) => {
     const priority = p === '/' ? '1.0' : p.startsWith('/tools') ? '0.8' : '0.6';
     const changefreq = p === '/' ? 'weekly' : 'monthly';
-    return `  <url><loc>https://onestopdev.vercel.app${p}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+    return `  <url><loc>https://onestopdev-hub.vercel.app${p}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
   })
   .join('\n');
 
