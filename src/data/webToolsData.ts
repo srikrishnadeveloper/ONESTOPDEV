@@ -284,6 +284,14 @@ export const webTools: WebTool[] = [
     icon: "TimerReset"
   },
   {
+    id: "tool-39",
+    name: "Hash Generator",
+    description: "SHA-1/256/384/512 digests computed entirely in your browser with honest byte accounting.",
+    slug: "hash-generator",
+    tags: ["Security", "Utilities"],
+    icon: "Shield"
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",
