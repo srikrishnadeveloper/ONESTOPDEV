@@ -36,7 +36,7 @@ export function toSymbolic(bits: PermissionBits, special = 0): string {
   const classes: PermissionClass[] = ['owner', 'group', 'other'];
   const triplet = (c: PermissionClass) =>
     `${bits[c].r ? 'r' : '-'}${bits[c].w ? 'w' : '-'}${bits[c].x ? 'x' : '-'}`;
-  let out = classes.map(triplet).join('');
+  const out = classes.map(triplet).join('');
   // ls-style rendering of special bits over the execute positions.
   const chars = out.split('');
   if (special & SPECIAL_BITS.setuid) chars[2] = bits.owner.x ? 's' : 'S';
