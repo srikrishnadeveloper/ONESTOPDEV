@@ -319,6 +319,15 @@ export const webTools: WebTool[] = [
     url: "/tools/number-base-converter",
   },
   {
+    id: "tool-43",
+    name: "Color Converter",
+    description: "Convert colors between hex, RGB and HSL with CSS Color 4 math verified against the specification",
+    tags: ["color", "css", "converter"],
+    slug: "color-converter",
+    icon: "Palette",
+    url: "/tools/color-converter",
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",

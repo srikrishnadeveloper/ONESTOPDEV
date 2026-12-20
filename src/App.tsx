@@ -17,6 +17,7 @@ const HashGenerator = lazy(() => import("./pages/HashGenerator"));
 const PasswordGenerator = lazy(() => import("./pages/PasswordGenerator"));
 const UrlEncoderDecoder = lazy(() => import("./pages/UrlEncoderDecoder"));
 const NumberBaseConverter = lazy(() => import("./pages/NumberBaseConverter"));
+const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ColorPaletteTool = lazy(() => import("./pages/ColorPaletteTool"));
@@ -112,6 +113,7 @@ const App = () => (
               <Route path="/tools/password-generator" element={<PasswordGenerator />} />
               <Route path="/tools/url-encoder-decoder" element={<UrlEncoderDecoder />} />
               <Route path="/tools/number-base-converter" element={<NumberBaseConverter />} />
+              <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
               <Route path="/web-tools" element={<Navigate to="/tools" replace />} />
               <Route path="/api-hub" element={<ApiHub />} />
