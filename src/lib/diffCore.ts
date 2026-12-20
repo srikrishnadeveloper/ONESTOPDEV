@@ -90,14 +90,20 @@ export function collapseUnchanged(lines: DiffLine[], context = 3): (DiffLine | {
   let runStart = -1;
   let runLength = 0;
 
-  const flush = (endIndex: number) => {
+  const flush = () => {
     if (runLength === 0) return;
+    // Runs shorter than twice the context render in full — slicing head+tail
+    // independently would overlap and DUPLICATE the middle lines.
+    if (runLength <= context * 2) {
+      out.push(...lines.slice(runStart, runStart + runLength));
+      return;
+    }
     const head = lines.slice(runStart, runStart + context);
     const tail = lines.slice(runStart + runLength - context, runStart + runLength);
     const hidden = runLength - head.length - tail.length;
     out.push(...head);
     if (hidden > 0) out.push({ type: 'collapsed', count: hidden });
-    if (hidden > -context) out.push(...tail);
+    out.push(...tail);
   };
 
   lines.forEach((line, idx) => {
@@ -105,11 +111,11 @@ export function collapseUnchanged(lines: DiffLine[], context = 3): (DiffLine | {
       if (runLength === 0) runStart = idx;
       runLength++;
     } else {
-      flush(idx);
+      flush();
       runLength = 0;
       out.push(line);
     }
   });
-  flush(lines.length);
+  flush();
   return out;
 }

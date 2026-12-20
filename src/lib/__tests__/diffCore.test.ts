@@ -83,6 +83,28 @@ describe('collapseUnchanged', () => {
     expect(collapsed.filter((l) => l.type !== 'collapsed' && (l as { type: string }).type === 'same')).toHaveLength(6);
   });
 
+  it('mid-length runs (context+1 .. 2*context) never duplicate lines', () => {
+    // regression: independent head/tail slices overlapped for runs between
+    // context and 2*context, emitting the middle lines twice.
+    for (const runLen of [4, 5, 6]) {
+      const same = Array(runLen).fill('s');
+      const d = ok(same.concat(['L']).join('\n'), same.concat(['R']).join('\n'));
+      const collapsed = collapseUnchanged(d.lines, 3);
+      const sameCount = collapsed.filter((l) => l.type === 'same').length;
+      expect(sameCount).toBe(runLen);
+      expect(collapsed.some((l) => l.type === 'collapsed')).toBe(false);
+    }
+  });
+
+  it('runs longer than 2*context collapse without duplication or loss', () => {
+    const same = Array(20).fill('s');
+    const d = ok(same.concat(['L']).join('\n'), same.concat(['R']).join('\n'));
+    const collapsed = collapseUnchanged(d.lines, 3);
+    const sameCount = collapsed.filter((l) => l.type === 'same').length;
+    const hidden = collapsed.filter((l) => l.type === 'collapsed').reduce((acc, l) => acc + (l as { count: number }).count, 0);
+    expect(sameCount + hidden).toBe(20);
+  });
+
   it('short diffs pass through uncollapsed', () => {
     const d = ok('a\nb', 'a\nc');
     const collapsed = collapseUnchanged(d.lines, 3);
