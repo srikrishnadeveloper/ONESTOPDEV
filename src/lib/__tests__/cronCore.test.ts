@@ -53,6 +53,24 @@ describe('describeCron', () => {
     const result = describeCron('0 8,12,18 * * *');
     expect(result.fields[1].explanation).toContain('8');
   });
+
+  it('uses OR language when both day fields are restricted — matching standard fire semantics', () => {
+    const result = describeCron('0 12 13 * fri');
+    expect(result.summary).toContain(' or ');
+    expect(result.summary).not.toContain(' and ');
+  });
+
+  it('does not render comma-separated hours as one invalid clock time', () => {
+    const result = describeCron('0 8,12,18 * * *');
+    expect(result.summary).not.toContain('8,12,18:00');
+    expect(result.summary).toContain('hours 8, 12, 18');
+  });
+
+  it('does not render stepped hours as one invalid clock time', () => {
+    const result = describeCron('30 */2 * * *');
+    expect(result.summary).not.toContain('*/2:30');
+    expect(result.summary).toContain('minute 30');
+  });
 });
 
 describe('nextRuns', () => {

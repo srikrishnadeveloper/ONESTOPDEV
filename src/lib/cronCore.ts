@@ -120,23 +120,41 @@ export function describeCron(expression: string): CronDescription {
   });
 
   const [minute, hour, dom, month, dow] = fields;
+  const minuteValues = expandField(parts[0], 'minute');
+  const hourValues = expandField(parts[1], 'hour');
   const minuteAny = minute.raw === '*';
   const hourAny = hour.raw === '*';
+  const listText = (values: number[]): string => values.join(', ');
+  const minuteText = minuteValues !== 'any'
+    ? minuteValues.length === 1
+      ? `minute ${minuteValues[0]}`
+      : `minutes ${listText(minuteValues)}`
+    : '';
+  const hourText = hourValues !== 'any'
+    ? hourValues.length === 1
+      ? `hour ${hourValues[0]}`
+      : `hours ${listText(hourValues)}`
+    : '';
+
   let summary: string;
   if (minuteAny && hourAny) {
     summary = 'Every minute';
-  } else if (!minuteAny && hourAny) {
-    summary = `At minute ${minute.raw} of every hour`;
-  } else if (!minuteAny && !hourAny) {
-    summary = `At ${hour.raw.padStart(2, '0')}:${minute.raw.padStart(2, '0')}`;
+  } else if (hourAny) {
+    summary = `At ${minuteText} of every hour`;
+  } else if (minuteAny) {
+    summary = `Every minute of ${hourText}`;
+  } else if (minuteValues !== 'any' && hourValues !== 'any' && minuteValues.length === 1 && hourValues.length === 1) {
+    summary = `At ${String(hourValues[0]).padStart(2, '0')}:${String(minuteValues[0]).padStart(2, '0')}`;
   } else {
-    summary = `Every minute of hour ${hour.raw}`;
+    summary = `At ${minuteText} during ${hourText}`;
   }
+
   if (dom.raw !== '*' || dow.raw !== '*') {
     const clauses: string[] = [];
-    if (dom.raw !== '*') clauses.push(dom.explanation);
-    if (dow.raw !== '*') clauses.push(dow.explanation);
-    summary += ' ' + clauses.join(' and ');
+    if (dom.raw !== '*') clauses.push(`on ${dom.explanation}`);
+    if (dow.raw !== '*') clauses.push(dow.explanation.startsWith('on ') ? dow.explanation : `on ${dow.explanation}`);
+    summary += ' ' + clauses.join(dom.raw !== '*' && dow.raw !== '*' ? ' or ' : ' ');
+    if (dom.raw !== '*' && dow.raw !== '*') summary += ' (either day match fires)';
   }
   if (month.raw !== '*') summary += ' ' + month.explanation;
 
