@@ -137,7 +137,7 @@ const RegexTester = () => {
                 </div>
               </div>
 
-              {error && <div className="p-3 bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-md text-sm text-red-700 dark:text-red-400 mb-4">{error}</div>}
+              {error && <div aria-live="polite" className="p-3 bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-md text-sm text-red-700 dark:text-red-400 mb-4">{error}</div>}
             </div>
 
             {/* Test String */}
