@@ -5,9 +5,10 @@ const MAX_BODY_BYTES = 160_000;
 const GEMINI_TIMEOUT_MS = 20_000;
 
 const defaultAllowedOrigins = new Set([
-  "https://onestopdev.vercel.app",
-  // Both production hostnames serve the app; visitors on the -hub alias were
-  // CORS-rejected from the AI chat without this.
+  // onestopdev.vercel.app once served this app but the domain now points at an
+  // unrelated project (verified 2026-12-20: it serves a grocery storefront) —
+  // leaving it in the allowlist would let that project call this API in its
+  // visitors' browsers. The real deployment is the -hub hostname.
   "https://onestopdev-hub.vercel.app",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
@@ -62,13 +63,13 @@ function isRateLimited(req: Request) {
   return bucket.count > RATE_LIMIT;
 }
 
-const SYSTEM_PROMPT = `You are the official AI assistant for One Stop Dev (https://onestopdev.vercel.app).
+const SYSTEM_PROMPT = `You are the official AI assistant for One Stop Dev (https://onestopdev-hub.vercel.app).
 
 Your job is to help users:
 1. Find and link to tools on the site, such as:
-   - HTML Formatter → https://onestopdev.vercel.app/tools/html-formatter
-   - CSS Beautifier → https://onestopdev.vercel.app/tools/css-beautifier
-   - SEO Analyzer → https://onestopdev.vercel.app/tools/seo-analyzer
+   - HTML Formatter → https://onestopdev-hub.vercel.app/tools/html-formatter
+   - CSS Beautifier → https://onestopdev-hub.vercel.app/tools/css-beautifier
+   - SEO Analyzer → https://onestopdev-hub.vercel.app/tools/seo-analyzer
    - AI Tools Hub → https://onestopdev.vercel.app/ai-tools
 
 2. Recommend top AI tools like Jasper, Lovable, Bolt, ChatGPT, Claude with direct external links.
