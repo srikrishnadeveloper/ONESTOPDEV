@@ -28,12 +28,12 @@ const Footer = () => {
             <h4 className="font-medium mb-4">Resources</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/documentation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/documentation" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Documentation
                 </Link>
               </li>
               <li>
-                <Link to="/developer-apis" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/developer-apis" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Developer APIs
                 </Link>
               </li>
@@ -44,27 +44,27 @@ const Footer = () => {
             <h4 className="font-medium mb-4">Categories</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/tools" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Local utilities
                 </Link>
               </li>
               <li>
-                <Link to="/ai-hub" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/ai-hub" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   AI Hub
                 </Link>
               </li>
               <li>
-                <Link to="/api-vault" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/api-vault" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   API Vault
                 </Link>
               </li>
               <li>
-                <Link to="/dev-perks" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/dev-perks" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Dev Perks
                 </Link>
               </li>
               <li>
-                <Link to="/tools/developer-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/tools/developer-tools" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Developer services
                 </Link>
               </li>
@@ -83,13 +83,13 @@ const Footer = () => {
             <div className="flex space-x-6">
               <Link 
                 to="/privacy-policy" 
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link 
                 to="/terms-of-service" 
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 Terms of Service
               </Link>
