@@ -18,7 +18,7 @@ const Footer = () => {
               Developer utilities, AI references, API links and perks in one fast workspace.
             </p>
             <div className="flex space-x-4">
-              <a href="https://github.com/srikrishnadeveloper/ONESTOPDEV" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="OneStopDev on GitHub">
+              <a href="https://github.com/srikrishnadeveloper/ONESTOPDEV" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center justify-center p-1 -m-1 min-h-6 min-w-6" aria-label="OneStopDev on GitHub">
                 <Github size={20} />
               </a>
             </div>
