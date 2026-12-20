@@ -526,7 +526,7 @@ const ApiVault = () => {
                           />
                         )}
                         <p className="text-xs text-muted-foreground">
-                          Keys are encrypted in your browser before storage. This passphrase is never saved and the unlocked state expires after 5 minutes; losing the passphrase makes stored keys unrecoverable.
+                          Keys are encrypted in your browser before storage. This passphrase is never saved. The unlocked state expires after 5 minutes, hiding revealed keys and clearing sensitive drafts; losing the passphrase makes stored keys unrecoverable.
                         </p>
                       </div>
                     </div>
@@ -709,7 +709,7 @@ const ApiVault = () => {
               <DialogTitle>Unlock API Vault</DialogTitle>
               <DialogDescription>
                 {hasVaultVerifier
-                  ? "Enter your vault passphrase to decrypt this key. The passphrase is verified locally, never stored, and auto-locks after 5 minutes."
+                  ? "Enter your vault passphrase to decrypt this key. The passphrase is verified locally, never stored, and auto-locks after 5 minutes by hiding revealed keys and clearing sensitive drafts."
                   : "Create a vault passphrase for encrypted storage. It is never saved and cannot be recovered if forgotten."}
               </DialogDescription>
             </DialogHeader>
