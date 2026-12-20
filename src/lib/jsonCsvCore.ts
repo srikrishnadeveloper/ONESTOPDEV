@@ -12,14 +12,34 @@ export function csvEscape(value: string): string {
   return value;
 }
 
-// RFC 4180 parser: handles quoted fields, escaped quotes, embedded newlines.
-export function parseCsv(input: string): string[][] {
+interface CsvParseResult {
+  rows: string[][];
+  error: string | null;
+}
+
+// RFC 4180 parser: handles quoted fields, escaped quotes and embedded newlines,
+// while rejecting malformed quoting instead of silently deleting quote characters.
+function parseCsvDetailed(input: string): CsvParseResult {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
   let inQuotes = false;
-  let i = 0;
+  let quoteClosed = false;
   const text = input;
+
+  const rowNumber = () => rows.length + 1;
+  const endField = () => {
+    row.push(field);
+    field = "";
+    quoteClosed = false;
+  };
+  const endRow = () => {
+    endField();
+    rows.push(row);
+    row = [];
+  };
+
+  let i = 0;
   while (i < text.length) {
     const ch = text[i];
     if (inQuotes) {
@@ -30,6 +50,7 @@ export function parseCsv(input: string): string[][] {
           continue;
         }
         inQuotes = false;
+        quoteClosed = true;
         i += 1;
         continue;
       }
@@ -38,39 +59,46 @@ export function parseCsv(input: string): string[][] {
       continue;
     }
     if (ch === '"') {
-      inQuotes = true;
-      i += 1;
-      continue;
+      if (field.length === 0 && !quoteClosed) {
+        inQuotes = true;
+        i += 1;
+        continue;
+      }
+      return { rows, error: `Malformed CSV on row ${rowNumber()}: a quote must start a quoted field or be doubled inside one.` };
+    }
+    if (quoteClosed && ch !== "," && ch !== "\n" && ch !== "\r") {
+      return { rows, error: `Malformed CSV on row ${rowNumber()}: characters after a closing quote make the field ambiguous.` };
     }
     if (ch === ",") {
-      row.push(field);
-      field = "";
+      endField();
       i += 1;
       continue;
     }
     if (ch === "\n" || ch === "\r") {
-      // handle \r\n as one terminator
       if (ch === "\r" && text[i + 1] === "\n") i += 1;
-      row.push(field);
-      field = "";
-      rows.push(row);
-      row = [];
+      endRow();
       i += 1;
       continue;
     }
     field += ch;
     i += 1;
   }
-  // trailing field/row (input not ending in newline)
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
+
+  if (inQuotes) {
+    return { rows, error: `Malformed CSV: the quoted field on row ${rowNumber()} never closes.` };
   }
-  // drop a fully-empty trailing row from a final newline
-  if (rows.length > 0 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === "") {
-    rows.pop();
+  if (field.length > 0 || row.length > 0 || quoteClosed) {
+    endRow();
   }
-  return rows;
+  return { rows, error: null };
+}
+
+// Strict convenience API for valid CSV. Use csvToJson when an honest error
+// result is needed rather than an exception.
+export function parseCsv(input: string): string[][] {
+  const parsed = parseCsvDetailed(input);
+  if (parsed.error) throw new Error(parsed.error);
+  return parsed.rows;
 }
 
 // ---------- JSON → CSV ----------
@@ -133,11 +161,20 @@ export interface CsvToJsonResult {
 
 export function csvToJson(csvText: string): CsvToJsonResult {
   if (csvText.trim().length === 0) return { json: null, error: null };
-  const rows = parseCsv(csvText);
+  let rows: string[][];
+  try {
+    rows = parseCsv(csvText);
+  } catch (error) {
+    return { json: null, error: (error as Error).message };
+  }
   if (rows.length === 0) return { json: null, error: "No rows found." };
   const header = rows[0];
   if (header.length === 0 || header.every((h) => h.trim() === "")) {
     return { json: null, error: "The first row must be a header with at least one non-empty column name." };
+  }
+  const duplicate = header.find((name, index) => header.indexOf(name) !== index);
+  if (duplicate !== undefined) {
+    return { json: null, error: `Duplicate header "${duplicate}" would overwrite a column in JSON output — rename one header first.` };
   }
   const dataRows = rows.slice(1);
   if (dataRows.length === 0) return { json: "[]", error: null };

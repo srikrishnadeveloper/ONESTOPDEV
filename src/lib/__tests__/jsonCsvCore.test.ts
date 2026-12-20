@@ -28,6 +28,22 @@ describe("csvEscape / parseCsv round-trip", () => {
     const rows = parseCsv("a,b\r\nc,d\r\n");
     expect(rows).toEqual([["a", "b"], ["c", "d"]]);
   });
+
+  it("parses a quoted empty field at end of input", () => {
+    expect(parseCsv('a,""')).toEqual([["a", ""]]);
+  });
+
+  it("rejects an unterminated quoted field", () => {
+    expect(() => parseCsv('"unterminated')).toThrow(/never closes/);
+  });
+
+  it("rejects quotes embedded in unquoted fields", () => {
+    expect(() => parseCsv('ab"cd,ef')).toThrow(/quote/);
+  });
+
+  it("rejects characters after a closing quote", () => {
+    expect(() => parseCsv('"abc"def,ghi')).toThrow(/closing quote/);
+  });
 });
 
 describe("jsonToCsv", () => {
@@ -74,6 +90,16 @@ describe("csvToJson", () => {
 
   it("rejects ragged rows rather than misaligning columns", () => {
     expect(csvToJson("a,b\n1,2,3").error).toMatch(/ragged|fields/);
+  });
+
+  it("rejects duplicate headers rather than overwriting a column", () => {
+    expect(csvToJson("a,a\n1,2").error).toMatch(/Duplicate header/);
+    expect(csvToJson("a,a\n1,2").json).toBeNull();
+  });
+
+  it("returns malformed quoting as an honest conversion error", () => {
+    expect(csvToJson('a,b\n"unterminated,2').error).toMatch(/never closes/);
+    expect(csvToJson('a,b\n"unterminated,2').json).toBeNull();
   });
 
   it("empty data section yields an empty array", () => {

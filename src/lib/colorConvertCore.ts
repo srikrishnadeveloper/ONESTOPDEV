@@ -38,10 +38,14 @@ export function parseHex(input: string): ParseResult {
 }
 
 export function parseRgb(input: string): ParseResult {
-  const m = input.trim().match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i)
-    ?? input.trim().match(/^(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})$/);
+  const text = input.trim();
+  if (/^rgba\(/i.test(text)) {
+    return { rgb: null, error: "RGBA includes an alpha channel, which hex and opaque HSL output cannot represent honestly — convert the opaque RGB channels first." };
+  }
+  const m = text.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i)
+    ?? text.match(/^(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})$/);
   if (!m) {
-    if (input.trim().length === 0) return { rgb: null, error: null };
+    if (text.length === 0) return { rgb: null, error: null };
     return { rgb: null, error: "RGB input looks like 'rgb(255, 136, 0)' or '255, 136, 0'." };
   }
   const [r, g, b] = [Number(m[1]), Number(m[2]), Number(m[3])];

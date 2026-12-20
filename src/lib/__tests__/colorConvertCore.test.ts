@@ -23,7 +23,16 @@ describe("parseRgb", () => {
   it("parses functional and bare forms", () => {
     expect(parseRgb("rgb(255, 136, 0)").rgb).toEqual({ r: 255, g: 136, b: 0 });
     expect(parseRgb("255, 136, 0").rgb).toEqual({ r: 255, g: 136, b: 0 });
-    expect(parseRgb("rgba(10, 20, 30, 0.5)").rgb).toEqual({ r: 10, g: 20, b: 30 });
+  });
+
+  it("rejects trailing garbage instead of accepting a partial parse", () => {
+    expect(parseRgb("rgb(1, 2, 3)garbage").error).toMatch(/RGB input/);
+    expect(parseRgb("rgb(1, 2, 3)garbage").rgb).toBeNull();
+  });
+
+  it("rejects alpha channels rather than silently discarding them", () => {
+    expect(parseRgb("rgba(10, 20, 30, 0.5)").error).toMatch(/alpha/);
+    expect(parseRgb("rgba(10, 20, 30, 0.5)").rgb).toBeNull();
   });
 
   it("rejects out-of-range channels honestly", () => {
