@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Eye, EyeOff, Plus, Search, Trash2, Key, Shield } from "lucide-react";
+import { Eye, EyeOff, Lock, Plus, Search, Trash2, Key, Shield } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Define the API key type
@@ -25,6 +25,11 @@ interface ApiKey {
 
 const VAULT_VERIFIER_PLAINTEXT = "onestopdev-api-vault-key-v1";
 const VAULT_UNLOCK_TIMEOUT_MS = 5 * 60 * 1000;
+const EMPTY_NEW_API_KEY = {
+  name: "",
+  description: "",
+  key_value: "",
+};
 
 const ApiVault = () => {
   const { user, isLoading: isAuthLoading } = useAuth();
@@ -32,11 +37,7 @@ const ApiVault = () => {
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState("");
   const [showAddDialog, setShowAddDialog] = useState(false);
-  const [newApiKey, setNewApiKey] = useState({
-    name: "",
-    description: "",
-    key_value: "",
-  });
+  const [newApiKey, setNewApiKey] = useState(EMPTY_NEW_API_KEY);
   const [revealedKeyIds, setRevealedKeyIds] = useState<Set<string>>(new Set());
   const [revealedKeyValues, setRevealedKeyValues] = useState<Record<string, string>>({});
   const revealTimeoutsRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -50,6 +51,59 @@ const ApiVault = () => {
   const [unlocking, setUnlocking] = useState(false);
   const [pendingReveal, setPendingReveal] = useState<{ keyId: string; payload: string } | null>(null);
   const hasVaultVerifier = typeof user?.user_metadata?.vault_key_verifier === "string" && user.user_metadata.vault_key_verifier.length > 0;
+
+  const clearRevealedKeys = () => {
+    Object.values(revealTimeoutsRef.current).forEach(clearTimeout);
+    revealTimeoutsRef.current = {};
+    setRevealedKeyIds(new Set());
+    setRevealedKeyValues({});
+  };
+
+  const lockVault = (notify = false) => {
+    if (vaultLockTimeoutRef.current) {
+      clearTimeout(vaultLockTimeoutRef.current);
+      vaultLockTimeoutRef.current = null;
+    }
+    setVerifiedPassphrase(null);
+    clearRevealedKeys();
+    setPendingReveal(null);
+    setUnlockPassphrase("");
+    setUnlockPassphraseConfirm("");
+    setUnlockDialogOpen(false);
+    setAddPassphrase("");
+    setAddPassphraseConfirm("");
+    setNewApiKey(EMPTY_NEW_API_KEY);
+    setShowAddDialog(false);
+    if (notify) {
+      toast({
+        title: "Vault locked",
+        description: "Revealed keys and sensitive drafts were cleared.",
+      });
+    }
+  };
+
+  const resetAddDialog = () => {
+    setNewApiKey(EMPTY_NEW_API_KEY);
+    setAddPassphrase("");
+    setAddPassphraseConfirm("");
+  };
+
+  const closeAddDialog = () => {
+    resetAddDialog();
+    setShowAddDialog(false);
+  };
+
+  const closeUnlockDialog = () => {
+    setUnlockDialogOpen(false);
+    setPendingReveal(null);
+    setUnlockPassphrase("");
+    setUnlockPassphraseConfirm("");
+  };
+
+  const handleAddDialogOpenChange = (open: boolean) => {
+    if (!open) resetAddDialog();
+    setShowAddDialog(open);
+  };
 
   useEffect(() => () => {
     Object.values(revealTimeoutsRef.current).forEach(clearTimeout);
@@ -83,10 +137,7 @@ const ApiVault = () => {
     // Keep the passphrase only in memory and only for a bounded period. The
     // verifier in Supabase is ciphertext, so a later lock never discards the
     // ability to unlock again with the same passphrase.
-    vaultLockTimeoutRef.current = setTimeout(() => {
-      setVerifiedPassphrase(null);
-      vaultLockTimeoutRef.current = null;
-    }, VAULT_UNLOCK_TIMEOUT_MS);
+    vaultLockTimeoutRef.current = setTimeout(() => lockVault(), VAULT_UNLOCK_TIMEOUT_MS);
     return passphrase;
   };
 
@@ -174,7 +225,11 @@ const ApiVault = () => {
 
   // Mutation to add a new API key
   const addApiKeyMutation = useMutation({
-    mutationFn: async (newKey: typeof newApiKey) => {
+    mutationFn: async () => {
+      // Keep plaintext out of mutation variables: TanStack retains variables in
+      // the mutation cache after completion, while this snapshot is only the
+      // form state already needed for the active save operation.
+      const newKey = { ...newApiKey };
       const passphrase = verifiedPassphrase || addPassphrase;
       if (!verifiedPassphrase && !hasVaultVerifier && passphrase !== addPassphraseConfirm) {
         throw new Error("Vault passphrase confirmation does not match");
@@ -280,7 +335,7 @@ const ApiVault = () => {
       });
       return;
     }
-    addApiKeyMutation.mutate(newApiKey);
+    addApiKeyMutation.mutate();
   };
 
   const hideKey = (keyId: string) => {
@@ -387,8 +442,14 @@ const ApiVault = () => {
     Store and manage your API keys
               </p>
             </div>
-            <div className="mt-4 md:mt-0">
-              <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row md:mt-0">
+              {(verifiedPassphrase || revealedKeyIds.size > 0) && (
+                <Button variant="outline" onClick={() => lockVault(true)}>
+                  <Lock className="mr-2 h-4 w-4" />
+                  Lock vault
+                </Button>
+              )}
+              <Dialog open={showAddDialog} onOpenChange={handleAddDialogOpenChange}>
                 <DialogTrigger asChild>
                   <Button>
                     <Plus className="mr-2 h-4 w-4" />
@@ -470,7 +531,7 @@ const ApiVault = () => {
                       </div>
                     </div>
                     <DialogFooter>
-                      <Button variant="outline" type="button" onClick={() => setShowAddDialog(false)}>
+                      <Button variant="outline" type="button" onClick={closeAddDialog}>
                         Cancel
                       </Button>
                       <Button type="submit" disabled={addApiKeyMutation.isPending}>
@@ -637,11 +698,10 @@ const ApiVault = () => {
         </div>
 
         <Dialog open={unlockDialogOpen} onOpenChange={(open) => {
-          setUnlockDialogOpen(open);
-          if (!open) {
-            setPendingReveal(null);
-            setUnlockPassphrase("");
-            setUnlockPassphraseConfirm("");
+          if (open) {
+            setUnlockDialogOpen(true);
+          } else {
+            closeUnlockDialog();
           }
         }}>
           <DialogContent>
@@ -676,7 +736,7 @@ const ApiVault = () => {
                 </div>
               </div>
               <DialogFooter>
-                <Button variant="outline" type="button" onClick={() => setUnlockDialogOpen(false)}>
+                <Button variant="outline" type="button" onClick={closeUnlockDialog}>
                   Cancel
                 </Button>
                 <Button type="submit" disabled={unlocking}>
