@@ -328,6 +328,15 @@ export const webTools: WebTool[] = [
     url: "/tools/color-converter",
   },
   {
+    id: "tool-44",
+    name: "JSON ↔ CSV Converter",
+    description: "Convert between JSON arrays and CSV with RFC 4180 quoting — ragged rows and nested values rejected honestly",
+    tags: ["json", "csv", "converter"],
+    slug: "json-csv-converter",
+    icon: "FileCode",
+    url: "/tools/json-csv-converter",
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",
