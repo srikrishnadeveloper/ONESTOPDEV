@@ -75,7 +75,7 @@ const JwtDecoder: React.FC = () => {
             <button
               type="button"
               onClick={() => setInput(EXAMPLE_TOKEN)}
-              className="mt-2 text-sm text-primary hover:underline"
+              className="-my-1 mt-2 py-1 text-sm text-primary hover:underline"
             >
               Try an example token
             </button>
