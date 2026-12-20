@@ -2,7 +2,7 @@ import {
   AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
-  Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
+  Layers, Layout, Link, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
   Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } from "lucide-react";
@@ -13,7 +13,7 @@ export const lucideIconMap = {
   AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
   GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
-  Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
+  Layers, Layout, Link, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
   Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } as const;

@@ -301,6 +301,15 @@ export const webTools: WebTool[] = [
     url: "/tools/password-generator",
   },
   {
+    id: "tool-41",
+    name: "URL Encoder / Decoder",
+    description: "Percent-encode or decode URLs with the component-vs-full-URL distinction made explicit, malformed input honestly rejected",
+    tags: ["url", "encoding", "utility"],
+    slug: "url-encoder-decoder",
+    icon: "Link",
+    url: "/tools/url-encoder-decoder",
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",

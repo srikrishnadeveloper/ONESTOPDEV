@@ -15,6 +15,7 @@ const CronExplainer = lazy(() => import("./pages/CronExplainer"));
 const UnixTimestampConverter = lazy(() => import("./pages/UnixTimestampConverter"));
 const HashGenerator = lazy(() => import("./pages/HashGenerator"));
 const PasswordGenerator = lazy(() => import("./pages/PasswordGenerator"));
+const UrlEncoderDecoder = lazy(() => import("./pages/UrlEncoderDecoder"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ColorPaletteTool = lazy(() => import("./pages/ColorPaletteTool"));
@@ -108,6 +109,7 @@ const App = () => (
               <Route path="/tools/unix-timestamp-converter" element={<UnixTimestampConverter />} />
               <Route path="/tools/hash-generator" element={<HashGenerator />} />
               <Route path="/tools/password-generator" element={<PasswordGenerator />} />
+              <Route path="/tools/url-encoder-decoder" element={<UrlEncoderDecoder />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
               <Route path="/web-tools" element={<Navigate to="/tools" replace />} />
               <Route path="/api-hub" element={<ApiHub />} />
