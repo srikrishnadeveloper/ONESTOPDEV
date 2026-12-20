@@ -258,6 +258,14 @@ export const webTools: WebTool[] = [
     slug: "scrollbar-customizer",
     tags: ["CSS", "Design"],
     icon: "Move"
+  },
+  {
+    id: "tool-35",
+    name: "JWT Decoder",
+    description: "Inspect the header, payload, and claims of a JSON Web Token locally in your browser.",
+    slug: "jwt-decoder",
+    tags: ["JavaScript", "Utilities", "DevOps"],
+    icon: "KeyRound"
   }
 ];
 

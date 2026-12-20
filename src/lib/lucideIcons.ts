@@ -1,7 +1,7 @@
 import {
   AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
-  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, Languages,
+  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
   Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, Type,
   Waves, Zap,
@@ -12,7 +12,7 @@ import {
 export const lucideIconMap = {
   AlignLeft, Bitcoin, Bot, Box, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileText, Film, FilterX,
-  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, Languages,
+  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
   Layers, Layout, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
   Newspaper, Palette, Search, Server, Shield, Square, SquareCode, Terminal, Type,
   Waves, Zap,
