@@ -51,7 +51,11 @@ const Hero = () => {
                 variant="inline"
                 maxResults={6}
                 placeholder="Try “json” or “github student”"
-                autoFocus={typeof window !== "undefined" && "matchMedia" in window && window.matchMedia("(min-width: 768px)").matches}
+                autoFocus={false}
+                // Never autofocus on load: it strands keyboard users deep in the
+                // page, defeating skip-navigation and robbing screen-reader users
+                // of all page context. Ctrl+K — advertised immediately above —
+                // remains the power-user path.
               />
             </div>
 
