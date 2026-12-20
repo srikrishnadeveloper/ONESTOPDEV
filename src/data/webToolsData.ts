@@ -274,6 +274,14 @@ export const webTools: WebTool[] = [
     slug: "cron-explainer",
     tags: ["DevOps", "Utilities"],
     icon: "Clock"
+  },
+  {
+    id: "tool-37",
+    name: "Color Contrast Checker",
+    description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",
+    slug: "contrast-checker",
+    tags: ["Design", "CSS", "Utilities"],
+    icon: "Palette"
   }
 ];
 
