@@ -16,9 +16,11 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* WCAG 2.4.1: keyboard users must not tab through the whole navbar per page */}
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
       
-      <main className="flex-1 transition-all duration-300">
+      <main id="main-content" tabIndex={-1} className="flex-1 transition-all duration-300">
         {children}
       </main>
       
