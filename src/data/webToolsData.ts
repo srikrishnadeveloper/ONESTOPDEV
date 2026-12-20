@@ -292,6 +292,15 @@ export const webTools: WebTool[] = [
     icon: "Shield"
   },
   {
+    id: "tool-40",
+    name: "Password Generator",
+    description: "Cryptographically secure passwords with honest entropy math — generated locally, never stored or transmitted",
+    tags: ["security", "password", "generator"],
+    slug: "password-generator",
+    icon: "KeyRound",
+    url: "/tools/password-generator",
+  },
+  {
     id: "tool-37",
     name: "Color Contrast Checker",
     description: "WCAG contrast ratios for text and interface colors with pass/fail verdicts.",
