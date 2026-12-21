@@ -62,3 +62,34 @@ describe('accessibility structural pins', () => {
     expect(main).toMatch(/ErrorBoundary/);
   });
 });
+
+describe('heading-order structural pins', () => {
+  it('login page renders an h1 — the only page-level heading anchor', () => {
+    const login = read('src/pages/Login.tsx');
+    expect(login).toMatch(/<h1[^>]*>Welcome to OneStopDev<\/h1>/);
+  });
+
+  it('footer brand is not a heading — branding is not document structure', () => {
+    const footer = read('src/components/Footer.tsx');
+    expect(footer).not.toMatch(/<h[1-6][^>]*>[\s\S]*?OneStopDev[\s\S]*?<\/h[1-6]>/);
+  });
+
+  it('footer section headings are h2 — peer sections independent of page content depth', () => {
+    const footer = read('src/components/Footer.tsx');
+    expect(footer).toMatch(/<h2[^>]*>Resources<\/h2>/);
+    expect(footer).toMatch(/<h2[^>]*>Categories<\/h2>/);
+    expect(footer).not.toMatch(/<h[3-6]/);
+  });
+
+  it('ai tool cards keep an unbroken h2 -> h3 chain', () => {
+    const card = read('src/components/ai/AiToolCard.tsx');
+    expect(card).toMatch(/<h2[^>]*>\{tool\.name\}<\/h2>/);
+    expect(card).not.toMatch(/<h[4-6]/);
+  });
+
+  it('ai hub filter panel keeps h2/h3 order under the page h1', () => {
+    const hub = read('src/pages/AiHub.tsx');
+    expect(hub).toMatch(/<h2[^>]*>Filter Tools<\/h2>/);
+    expect(hub).not.toMatch(/<h4/);
+  });
+});

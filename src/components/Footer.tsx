@@ -10,10 +10,10 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="md:col-span-1">
-            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-foreground">
+            <p className="mb-4 flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-foreground">
               <span className="h-2.5 w-2.5 rounded-sm bg-primary" aria-hidden="true" />
               OneStopDev
-            </h3>
+            </p>
             <p className="mb-4 max-w-xs text-sm leading-6 text-muted-foreground">
               Developer utilities, AI references, API links and perks in one fast workspace.
             </p>
@@ -25,7 +25,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Resources</h4>
+            <h2 className="font-medium mb-4">Resources</h2>
             <ul className="space-y-2">
               <li>
                 <Link to="/documentation" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -41,7 +41,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Categories</h4>
+            <h2 className="font-medium mb-4">Categories</h2>
             <ul className="space-y-2">
               <li>
                 <Link to="/tools" className="inline-flex min-h-6 items-center text-sm text-muted-foreground hover:text-foreground transition-colors">

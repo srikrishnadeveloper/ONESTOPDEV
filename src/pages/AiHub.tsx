@@ -242,7 +242,7 @@ const AiHub = () => {
                   <ChevronLeft className="h-4 w-4" />
                   <span>Back</span>
                 </Button>
-                <h3 className="font-medium text-center flex-1">Filter Tools</h3>
+                <h2 className="font-medium text-center flex-1">Filter Tools</h2>
                 <Button 
                   variant="ghost" 
                   size="sm" 
@@ -258,7 +258,7 @@ const AiHub = () => {
               </div>
               
               <div>
-                <h4 className="font-medium mb-2">Categories</h4>
+                <h3 className="font-medium mb-2">Categories</h3>
                 <div className="flex flex-wrap gap-2">
                   {categoryButtons.map((category) => (
                     <Button
@@ -276,7 +276,7 @@ const AiHub = () => {
               </div>
               
               <div>
-                <h4 className="font-medium mb-2">Pricing</h4>
+                <h3 className="font-medium mb-2">Pricing</h3>
                 <Select 
                   value={selectedPricing}
                   onValueChange={(value) => setSelectedPricing(value as PricingModel)}
@@ -295,7 +295,7 @@ const AiHub = () => {
               </div>
               
               <div>
-                <h4 className="font-medium mb-2">Sort By</h4>
+                <h3 className="font-medium mb-2">Sort By</h3>
                 <Select
                   value={sortBy}
                   onValueChange={(value) => setSortBy(value as SortOption)}

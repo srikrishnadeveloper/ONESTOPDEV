@@ -47,7 +47,7 @@ const AiToolCard: React.FC<AiToolCardProps> = ({
             <div className="p-2 bg-primary/10 text-primary rounded-md flex-shrink-0">
               {getCategoryIcon(tool.category)}
             </div>
-            <h3 className="font-medium text-lg">{tool.name}</h3>
+            <h2 className="font-medium text-lg">{tool.name}</h2>
           </div>
           
           <TooltipProvider>
@@ -79,7 +79,7 @@ const AiToolCard: React.FC<AiToolCardProps> = ({
         
         {/* Feature Highlights */}
         <div className="mb-4">
-          <h4 className="font-medium text-sm mb-2">Key Features:</h4>
+          <h3 className="font-medium text-sm mb-2">Key Features:</h3>
           <ul className="text-xs text-muted-foreground space-y-1">
             {tool.features.map((feature, idx) => <li key={idx} className="flex items-start gap-2">
                 <span className="h-4 w-4 text-primary flex-shrink-0">•</span>
