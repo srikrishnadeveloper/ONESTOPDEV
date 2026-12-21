@@ -402,7 +402,7 @@ export const webTools: WebTool[] = [
   {
     id: "tool-54",
     name: "HTML Entity Encoder / Decoder",
-    description: "Lossless entity conversion — named, decimal and hex forms with unknown entities left literal, never guessed",
+    description: "Spec-correct entity conversion — complete named, decimal and hex forms with unknown entities left literal",
     tags: ["html", "encoding", "entities", "converter"],
     slug: "html-entity-encoder",
     icon: "Code",

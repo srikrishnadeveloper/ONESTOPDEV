@@ -63,7 +63,7 @@ const SlugGenerator: React.FC = () => {
                   onChange={(e) => setMaxLength(Number(e.target.value) || 0)}
                   className="w-20 rounded-md border bg-background px-2 py-1 text-sm"
                 />
-                <span className="text-xs text-muted-foreground">(0 = unlimited)</span>
+                <span className="text-xs text-muted-foreground">(0 = unlimited; Unicode characters count as one)</span>
               </label>
             </div>
 
@@ -78,7 +78,7 @@ const SlugGenerator: React.FC = () => {
               <p className="mt-2 text-xs text-muted-foreground">
                 {analysis.charsIn} characters in → {analysis.charsOut} out
                 {analysis.folded > 0 && `, ${analysis.folded} diacritic${analysis.folded === 1 ? "" : "s"} folded`}
-                {analysis.stripped > 0 && `, ${analysis.stripped} stripped`}
+                {analysis.stripped > 0 && `, ${analysis.stripped} unsupported removed`}
               </p>
             </div>
           </CardContent>

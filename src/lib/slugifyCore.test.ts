@@ -56,6 +56,12 @@ describe('maxLength truncation', () => {
     const r = slugify('abcdefghijklmnop', { maxLength: 8 });
     expect(r).toBe('abcdefgh');
   });
+  it('counts maxLength in code points and never leaves surrogate halves', () => {
+    const r = slugify('𐐀𐐀𐐀𐐀', { maxLength: 3 });
+    expect(r).toBe('𐐨𐐨𐐨');
+    expect([...r]).toHaveLength(3);
+    for (const ch of r) expect(ch.codePointAt(0)!).toBeGreaterThan(0xffff);
+  });
 });
 
 describe('analyzeSlug honesty', () => {
@@ -66,5 +72,15 @@ describe('analyzeSlug honesty', () => {
   it('reports folded characters', () => {
     const r = analyzeSlug('café');
     expect(r.folded).toBe(1);
+  });
+  it('counts only characters actually removed by filtering or normalization', () => {
+    const r = analyzeSlug('abc  def!!!');
+    expect(r.slug).toBe('abc-def');
+    expect(r.stripped).toBe(3);
+  });
+  it('does not count truncation or separator collapse as stripped characters', () => {
+    const r = analyzeSlug('alpha beta gamma', { maxLength: 8 });
+    expect(r.slug).toBe('alpha');
+    expect(r.stripped).toBe(0);
   });
 });

@@ -30,9 +30,10 @@ const HtmlEntitiesTool: React.FC = () => {
         <ToolNavigation currentToolSlug="html-entity-encoder" />
         <h1 className="mb-2 mt-4 text-2xl font-bold">HTML Entity Encoder / Decoder</h1>
         <p className="mb-6 text-muted-foreground">
-          Convert between text and HTML entities. Unknown entities are left literal rather
-          than guessed, astral characters encode as single entities (never broken surrogate
-          pairs), and round-trips are lossless.
+          Convert between text and semicolon-terminated HTML entities using the complete
+          HTML named-reference table. Unknown entities are left literal rather than guessed,
+          malformed numeric references follow the HTML replacement rules, and astral characters
+          encode as single entities (never broken surrogate pairs).
         </p>
 
         <Card>
@@ -93,6 +94,7 @@ const HtmlEntitiesTool: React.FC = () => {
                 <p className="mt-2 text-xs text-muted-foreground">
                   {decoded.entities} entit{decoded.entities === 1 ? "y" : "ies"} found
                   {decoded.unknown > 0 && ` — ${decoded.unknown} unknown, left literal`}
+                  {decoded.replaced > 0 && ` — ${decoded.replaced} malformed numeric replaced as U+FFFD`}
                 </p>
               )}
             </div>

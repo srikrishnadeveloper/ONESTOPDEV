@@ -85,10 +85,10 @@ describe('adversarial input handling', () => {
     expect(analyzeSelector('  ').error).toBeTruthy();
   });
   it('rejects unclosed attribute bracket', () => {
-    expect(analyzeSelector('div[class="x').error).toMatch(/unclosed/i);
+    expect(analyzeSelector('div[class="x').error).toMatch(/invalid selector/i);
   });
   it('rejects unclosed pseudo parenthesis', () => {
-    expect(analyzeSelector(':not(.a').error).toMatch(/unclosed/i);
+    expect(analyzeSelector(':not(.a').error).toMatch(/invalid selector/i);
   });
   it('handles quoted brackets inside attribute selectors', () => {
     const r = analyzeSelector('[data-x="]"]');
@@ -99,5 +99,29 @@ describe('adversarial input handling', () => {
     const r = analyzeSelector(':not(:is(.a))');
     expect(r.error).toBeUndefined();
     expect(r.specificity).toEqual({ a: 0, b: 1, c: 0 });
+  });
+  it('accepts valid escaped identifiers', () => {
+    expect(analyzeSelector('.\\31 23').specificity).toEqual({ a: 0, b: 1, c: 0 });
+    expect(analyzeSelector('.caf\\e9').specificity).toEqual({ a: 0, b: 1, c: 0 });
+  });
+  it('accepts valid Unicode identifiers', () => {
+    expect(analyzeSelector('#उदाहरण').specificity).toEqual({ a: 1, b: 0, c: 0 });
+  });
+  it('accepts namespace type selectors', () => {
+    expect(analyzeSelector('svg|a').specificity).toEqual({ a: 0, b: 0, c: 1 });
+  });
+  it('counts slotted pseudo-element arguments', () => {
+    expect(analyzeSelector('::slotted(span)').specificity).toEqual({ a: 0, b: 0, c: 2 });
+  });
+  it('counts nth-child of-selector arguments', () => {
+    expect(analyzeSelector('li:nth-child(2n+1 of .x,#y)').specificity).toEqual({ a: 1, b: 1, c: 1 });
+  });
+  it('serializes negative nth coefficients without malformed signs', () => {
+    const r = analyzeSelector('li:nth-child(2n-1)');
+    expect(r.error).toBeUndefined();
+    expect(r.parts.some((part) => part.token.includes('2n-1'))).toBe(true);
+  });
+  it('rejects comma-separated selector lists rather than combining them', () => {
+    expect(analyzeSelector('div, span').error).toMatch(/one selector per line/i);
   });
 });

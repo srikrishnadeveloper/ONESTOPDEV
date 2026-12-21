@@ -1,10 +1,8 @@
 // CSS specificity calculation per the Selectors Level 4 spec.
-// (a, b, c) = (ID selectors, class/attribute/pseudo-class, type/pseudo-element).
-// Key exactness rules pinned from the spec:
-//   :where() contributes zero; :is()/:not()/:has() contribute their most
-//   specific argument; pseudo-elements count in (c); the universal selector
-//   and combinators contribute nothing; pseudo-classes with no arguments
-//   count in (b).
+// Parsing and tuple calculation are delegated to @bramus/specificity (backed by
+// css-tree); this module adds the UI-facing token breakdown and input errors.
+
+import Specificity from '@bramus/specificity';
 
 export interface Specificity {
   a: number;
@@ -19,13 +17,22 @@ export interface SelectorBreakdown {
   error?: string;
 }
 
-const PSEUDO_ELEMENTS_ALWAYS = new Set([
-  'before', 'after', 'first-line', 'first-letter', 'selection', 'backdrop',
-  'marker', 'placeholder', 'file-selector-button', 'cue', 'part', 'slotted',
-  'grammar-error', 'spelling-error', 'target-text', 'highlight',
-]);
+interface AstList {
+  first?: AstNode;
+  forEach(callback: (node: AstNode) => void): void;
+}
 
-// pseudo-classes that take a selector-list argument and inherit max specificity
+interface AstNode {
+  type: string;
+  name?: string | { name?: string };
+  children?: AstList | null;
+  matcher?: string | null;
+  value?: { type?: string; value?: string; name?: string } | null;
+  flags?: string | null;
+  nth?: { type?: string; name?: string; a?: string | null; b?: string | null } | null;
+  selector?: AstNode | null;
+}
+
 const NESTING_PSEUDO_CLASSES = new Set(['is', 'not', 'has', 'where', 'matches', 'any']);
 
 export function compareSpecificity(x: Specificity, y: Specificity): number {
@@ -38,27 +45,134 @@ export function formatSpecificity(s: Specificity): string {
   return `(${s.a},${s.b},${s.c})`;
 }
 
-function add(x: Specificity, y: Specificity): Specificity {
-  return { a: x.a + y.a, b: x.b + y.b, c: x.c + y.c };
+function listNodes(list: AstList | null | undefined): AstNode[] {
+  const nodes: AstNode[] = [];
+  list?.forEach((node) => nodes.push(node));
+  return nodes;
 }
 
-// split a selector list on top-level commas (not inside parens/brackets)
-function splitTopLevel(input: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let current = '';
-  for (const ch of input) {
-    if (ch === '(' || ch === '[') depth++;
-    if (ch === ')' || ch === ']') depth--;
-    if (ch === ',' && depth === 0) {
-      parts.push(current);
-      current = '';
-    } else {
-      current += ch;
+function nodeName(node: AstNode | undefined): string {
+  if (!node) return '';
+  if (typeof node.name === 'string') return node.name;
+  return node.name?.name ?? '';
+}
+
+function serializeSelector(node: AstNode): string {
+  return listNodes(node.children).map(serializeNode).join('');
+}
+
+function serializeNth(node: AstNode): string {
+  let base = '';
+  if (node.nth?.type === 'Identifier') {
+    base = node.nth.name ?? '';
+  } else if (node.nth?.type === 'AnPlusB') {
+    const a = node.nth.a;
+    const b = node.nth.b;
+    const aText = a === '1' ? 'n' : a === '-1' ? '-n' : `${a ?? ''}n`;
+    if (a && b) base = `${aText}${b.startsWith('-') ? '' : '+'}${b}`;
+    else if (a) base = aText;
+    else base = b ?? '';
+  }
+  if (node.selector) return `${base} of ${serializeNode(node.selector)}`;
+  return base;
+}
+
+function serializeNode(node: AstNode): string {
+  switch (node.type) {
+    case 'Selector':
+      return serializeSelector(node);
+    case 'SelectorList':
+      return listNodes(node.children).map(serializeSelector).join(', ');
+    case 'TypeSelector':
+    case 'UniversalSelector':
+      return String(node.name ?? '*');
+    case 'IdSelector':
+      return `#${nodeName(node)}`;
+    case 'ClassSelector':
+      return `.${nodeName(node)}`;
+    case 'Combinator':
+      return node.name === ' ' ? ' ' : ` ${node.name ?? ''} `;
+    case 'AttributeSelector': {
+      let value = '';
+      if (node.value) {
+        const raw = node.value.type === 'String' ? JSON.stringify(node.value.value ?? '') : (node.value.name ?? node.value.value ?? '');
+        value = `${node.matcher ?? ''}${raw}`;
+      }
+      return `[${nodeName(node)}${value}${node.flags ? ` ${node.flags}` : ''}]`;
+    }
+    case 'PseudoClassSelector':
+    case 'PseudoElementSelector': {
+      const colon = node.type === 'PseudoElementSelector' ? '::' : ':';
+      const args = listNodes(node.children).map(serializeNode).join('');
+      return `${colon}${nodeName(node)}${node.children ? `(${args})` : ''}`;
+    }
+    case 'Nth':
+      return serializeNth(node);
+    case 'Raw':
+      return String(node.value?.value ?? '');
+    case 'Identifier':
+      return String(node.name ?? '');
+    default:
+      return String(node.name ?? node.value?.value ?? node.value?.name ?? node.type);
+  }
+}
+
+function firstChild(node: AstNode): AstNode | undefined {
+  return listNodes(node.children)[0];
+}
+
+function maxOfSelectorList(selectorList: AstNode): Specificity {
+  const calculated = Specificity.calculate(selectorList as object);
+  let best: Specificity = { a: 0, b: 0, c: 0 };
+  for (const item of calculated) {
+    const value = item.toObject();
+    if (compareSpecificity(value, best) > 0) best = value;
+  }
+  return best;
+}
+
+function pseudoContribution(node: AstNode): string {
+  const name = nodeName(node).toLowerCase();
+  const child = firstChild(node);
+  if (node.type === 'PseudoClassSelector') {
+    if (NESTING_PSEUDO_CLASSES.has(name) && child?.type === 'SelectorList') {
+      if (name === 'where') return 'zero (:where)';
+      return `max of args ${formatSpecificity(maxOfSelectorList(child))}`;
+    }
+    if ((name === 'nth-child' || name === 'nth-last-child') && child?.type === 'Nth' && child.selector) {
+      return `+1 b plus max of args ${formatSpecificity(maxOfSelectorList(child.selector))}`;
+    }
+    return '+1 b';
+  }
+  if (child?.type === 'Selector') {
+    const argument = Specificity.calculateForAST(child as object).toObject();
+    return `+1 c plus argument ${formatSpecificity(argument)}`;
+  }
+  return '+1 c';
+}
+
+function breakdownParts(selectorAst: AstNode): SelectorBreakdown['parts'] {
+  const parts: SelectorBreakdown['parts'] = [];
+  for (const node of listNodes(selectorAst.children)) {
+    const token = serializeNode(node);
+    if (node.type === 'IdSelector') {
+      parts.push({ token, kind: 'id', contribution: '+1 a' });
+    } else if (node.type === 'ClassSelector') {
+      parts.push({ token, kind: 'class', contribution: '+1 b' });
+    } else if (node.type === 'AttributeSelector') {
+      parts.push({ token, kind: 'attribute', contribution: '+1 b' });
+    } else if (node.type === 'PseudoClassSelector') {
+      parts.push({ token, kind: 'pseudo-class', contribution: pseudoContribution(node) });
+    } else if (node.type === 'PseudoElementSelector') {
+      parts.push({ token, kind: 'pseudo-element', contribution: pseudoContribution(node) });
+    } else if (node.type === 'TypeSelector') {
+      if (node.name === '*') parts.push({ token, kind: 'universal', contribution: 'zero' });
+      else parts.push({ token, kind: 'type', contribution: '+1 c' });
+    } else if (node.type === 'UniversalSelector') {
+      parts.push({ token, kind: 'universal', contribution: 'zero' });
     }
   }
-  if (current.trim() !== '') parts.push(current);
-  return parts.map((p) => p.trim()).filter((p) => p !== '');
+  return parts;
 }
 
 export function analyzeSelector(selector: string): SelectorBreakdown {
@@ -67,152 +181,29 @@ export function analyzeSelector(selector: string): SelectorBreakdown {
     return { selector, specificity: { a: 0, b: 0, c: 0 }, parts: [], error: 'Empty selector.' };
   }
   try {
-    const parts: SelectorBreakdown['parts'] = [];
-    const total = scanSelector(input, parts);
-    return { selector, specificity: total, parts };
+    const calculated = Specificity.calculate(input);
+    if (calculated.length !== 1) {
+      return {
+        selector,
+        specificity: { a: 0, b: 0, c: 0 },
+        parts: [],
+        error: 'Enter one selector per line; comma-separated selector lists are not combined.',
+      };
+    }
+    const result = calculated[0];
+    return {
+      selector,
+      specificity: result.toObject(),
+      parts: breakdownParts(result.selector as AstNode),
+    };
   } catch (e) {
+    const raw = e instanceof Error ? e.message : 'Unparseable selector.';
+    const detail = raw.includes(' to SelectorList: ') ? raw.slice(raw.indexOf(' to SelectorList: ') + ' to SelectorList: '.length) : raw;
     return {
       selector,
       specificity: { a: 0, b: 0, c: 0 },
       parts: [],
-      error: e instanceof Error ? e.message : 'Unparseable selector.',
+      error: `Invalid selector: ${detail}`,
     };
   }
-}
-
-function scanSelector(input: string, parts: SelectorBreakdown['parts']): Specificity {
-  let spec: Specificity = { a: 0, b: 0, c: 0 };
-  let i = 0;
-  const n = input.length;
-
-  while (i < n) {
-    const ch = input[i];
-
-    // combinators and whitespace — zero contribution
-    if (ch === ' ' || ch === '>' || ch === '+' || ch === '~' || ch === '\t' || ch === '\n') {
-      i++;
-      continue;
-    }
-
-    // ID selectors
-    if (ch === '#') {
-      const m = /^#(-?[_a-zA-Z][\w-]*)/.exec(input.slice(i));
-      if (!m) throw new Error(`Malformed ID selector at position ${i}.`);
-      parts.push({ token: m[0], kind: 'id', contribution: '+1 a' });
-      spec.a++;
-      i += m[0].length;
-      continue;
-    }
-
-    // classes
-    if (ch === '.') {
-      const m = /^\.(-?[_a-zA-Z][\w-]*)/.exec(input.slice(i));
-      if (!m) throw new Error(`Malformed class selector at position ${i}.`);
-      parts.push({ token: m[0], kind: 'class', contribution: '+1 b' });
-      spec.b++;
-      i += m[0].length;
-      continue;
-    }
-
-    // attribute selectors — scan to matching ] respecting quotes
-    if (ch === '[') {
-      let j = i + 1;
-      let quote: string | null = null;
-      while (j < n) {
-        const c = input[j];
-        if (quote) {
-          if (c === quote) quote = null;
-        } else if (c === '"' || c === "'") {
-          quote = c;
-        } else if (c === ']') {
-          break;
-        }
-        j++;
-      }
-      if (j >= n) throw new Error(`Unclosed attribute selector at position ${i}.`);
-      const token = input.slice(i, j + 1);
-      parts.push({ token, kind: 'attribute', contribution: '+1 b' });
-      spec.b++;
-      i = j + 1;
-      continue;
-    }
-
-    // pseudo-classes and pseudo-elements
-    if (ch === ':') {
-      const isDoubleColon = input[i + 1] === ':';
-      const nameStart = i + (isDoubleColon ? 2 : 1);
-      const m = /^[a-zA-Z-][\w-]*/.exec(input.slice(nameStart));
-      if (!m) throw new Error(`Malformed pseudo selector at position ${i}.`);
-      const name = m[0].toLowerCase();
-      let j = nameStart + m[0].length;
-
-      // does it take an argument?
-      let argument = '';
-      if (input[j] === '(') {
-        let depth = 0;
-        let k = j;
-        while (k < n) {
-          if (input[k] === '(') depth++;
-          if (input[k] === ')') {
-            depth--;
-            if (depth === 0) break;
-          }
-          k++;
-        }
-        if (k >= n) throw new Error(`Unclosed parenthesis in :${name}() at position ${i}.`);
-        argument = input.slice(j + 1, k);
-        j = k + 1;
-      }
-
-      const token = input.slice(i, j);
-
-      if (isDoubleColon || PSEUDO_ELEMENTS_ALWAYS.has(name)) {
-        // double-colon is always a pseudo-element; single-colon legacy names too
-        parts.push({ token, kind: 'pseudo-element', contribution: '+1 c' });
-        spec.c++;
-      } else if (NESTING_PSEUDO_CLASSES.has(name) && argument !== '') {
-        if (name === 'where') {
-          parts.push({ token, kind: 'pseudo-class', contribution: 'zero (:where)' });
-          // :where contributes nothing, regardless of argument
-        } else {
-          // :is/:not/:has — the pseudo-class itself contributes nothing,
-          // but its MOST SPECIFIC argument does
-          let best: Specificity = { a: 0, b: 0, c: 0 };
-          for (const arg of splitTopLevel(argument)) {
-            const subParts: SelectorBreakdown['parts'] = [];
-            const sub = scanSelector(arg, subParts);
-            if (compareSpecificity(sub, best) > 0) best = sub;
-          }
-          parts.push({ token, kind: 'pseudo-class', contribution: `max of args ${formatSpecificity(best)}` });
-          spec = add(spec, best);
-        }
-      } else {
-        // functional pseudo-classes with non-selector arguments (nth-child etc.)
-        // and plain pseudo-classes both count in (b) — the pseudo-class itself
-        parts.push({ token, kind: 'pseudo-class', contribution: '+1 b' });
-        spec.b++;
-      }
-      i = j;
-      continue;
-    }
-
-    // universal selector
-    if (ch === '*') {
-      parts.push({ token: '*', kind: 'universal', contribution: 'zero' });
-      i++;
-      continue;
-    }
-
-    // type selector
-    const tm = /^[a-zA-Z][\w-]*/.exec(input.slice(i));
-    if (tm) {
-      parts.push({ token: tm[0], kind: 'type', contribution: '+1 c' });
-      spec.c++;
-      i += tm[0].length;
-      continue;
-    }
-
-    throw new Error(`Unexpected character '${ch}' at position ${i}.`);
-  }
-  return spec;
 }

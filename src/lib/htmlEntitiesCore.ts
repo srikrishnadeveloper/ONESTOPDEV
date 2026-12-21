@@ -1,5 +1,8 @@
-// HTML entity encode/decode with lossless round-trip guarantee.
-// Encode is text → entities; decode reverses named + numeric entities.
+// HTML entity encode/decode with lossless round-trip guarantee for valid input.
+// Encode is text → entities; decode uses the complete semicolon-terminated
+// HTML named-reference table plus HTML numeric-reference replacement rules.
+
+import { decodeHTMLStrict } from 'entities';
 
 const NAMED_ENCODE: Record<string, string> = {
   '&': '&amp;',
@@ -7,21 +10,6 @@ const NAMED_ENCODE: Record<string, string> = {
   '>': '&gt;',
   '"': '&quot;',
   "'": '&#39;',
-};
-
-// complete inverse map for decode; &#39; is canonical for apostrophe
-const NAMED_DECODE: Record<string, string> = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
-  nbsp: ' ', copy: '©', reg: '®', trade: '™',
-  hellip: '…', mdash: '—', ndash: '–', lsquo: '\u2018', rsquo: '\u2019',
-  ldquo: '\u201c', rdquo: '\u201d', laquo: '«', raquo: '»',
-  times: '×', divide: '÷', plusmn: '±', deg: '°', micro: 'µ',
-  para: '¶', sect: '§', middot: '·', bull: '•', dagger: '†', Dagger: '‡',
-  permil: '‰', prime: '′', Prime: '″', euro: '€', pound: '£', yen: '¥', cent: '¢',
-  larr: '←', uarr: '↑', rarr: '→', darr: '↓', harr: '↔',
-  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', pi: 'π', sigma: 'σ', omega: 'ω',
-  Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Pi: 'Π',
-  infin: '∞', ne: '≠', le: '≤', ge: '≥', asymp: '≈', sum: '∑', prod: '∏', radic: '√',
 };
 
 export type EncodeMode = 'minimal' | 'numeric' | 'all';
@@ -44,41 +32,22 @@ export function encodeEntities(input: string, mode: EncodeMode = 'minimal'): str
 }
 
 export function decodeEntities(input: string): string {
-  return input.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (whole, body: string) => {
-    if (body.startsWith('#x') || body.startsWith('#X')) {
-      const cp = parseInt(body.slice(2), 16);
-      return validCodePoint(cp) ? String.fromCodePoint(cp) : whole;
-    }
-    if (body.startsWith('#')) {
-      const cp = parseInt(body.slice(1), 10);
-      return validCodePoint(cp) ? String.fromCodePoint(cp) : whole;
-    }
-    return NAMED_DECODE[body] !== undefined ? NAMED_DECODE[body] : whole;
-  });
+  return decodeHTMLStrict(input);
 }
 
-function validCodePoint(cp: number): boolean {
-  // surrogates are never valid scalar values; beyond-Unicode max is invalid too
-  return Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff);
-}
+const ENTITY_CANDIDATE_RE = /&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g;
 
-// how decode must treat unknown entities: leave them literally — never guess
-export function analyzeEntities(input: string): { entities: number; unknown: number; decoded: string } {
+// Unknown references stay literal. Malformed numeric scalar values follow the
+// HTML replacement rules instead of being silently passed through as if valid.
+export function analyzeEntities(input: string): { entities: number; unknown: number; replaced: number; decoded: string } {
   let entities = 0;
   let unknown = 0;
-  const decoded = input.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (whole, body: string) => {
+  let replaced = 0;
+  for (const [candidate] of input.matchAll(ENTITY_CANDIDATE_RE)) {
     entities++;
-    if (body.startsWith('#')) {
-      const cp = body.startsWith('#x') || body.startsWith('#X')
-        ? parseInt(body.slice(2), 16)
-        : parseInt(body.slice(1), 10);
-      if (validCodePoint(cp)) return String.fromCodePoint(cp);
-      unknown++;
-      return whole;
-    }
-    if (NAMED_DECODE[body] !== undefined) return NAMED_DECODE[body];
-    unknown++;
-    return whole;
-  });
-  return { entities, unknown, decoded };
+    const decodedCandidate = decodeHTMLStrict(candidate);
+    if (decodedCandidate === candidate) unknown++;
+    if (!candidate.includes('\ufffd') && decodedCandidate.includes('\ufffd')) replaced++;
+  }
+  return { entities, unknown, replaced, decoded: decodeHTMLStrict(input) };
 }

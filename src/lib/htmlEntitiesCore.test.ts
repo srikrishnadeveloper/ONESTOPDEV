@@ -47,10 +47,18 @@ describe('decodeEntities', () => {
   it('leaves unknown entities literally — never guesses', () => {
     expect(decodeEntities('&bogus; &notrealentity;')).toBe('&bogus; &notrealentity;');
   });
-  it('leaves invalid code points literally', () => {
-    // 0xD800 is a lone surrogate — not a valid scalar value
-    expect(decodeEntities('&#55296;')).toBe('&#55296;');
-    expect(decodeEntities('&#99999999;')).toBe('&#99999999;');
+  it('decodes uppercase hexadecimal references', () => {
+    expect(decodeEntities('&#X1F389;')).toBe('🎉');
+  });
+  it('decodes the complete HTML named-reference table', () => {
+    expect(decodeEntities('&CounterClockwiseContourIntegral;')).toBe('∳');
+    expect(decodeEntities('&bigtriangleup;')).toBe('△');
+  });
+  it('replaces malformed numeric scalar values per HTML rules', () => {
+    // 0xD800 is a lone surrogate and 99999999 is beyond Unicode's range.
+    // HTML does not silently pass those through as if they were valid.
+    expect(decodeEntities('&#55296;')).toBe('�');
+    expect(decodeEntities('&#99999999;')).toBe('�');
   });
   it('does not double-decode ampersand-first sequences', () => {
     // '&amp;lt;' decodes to '&lt;' — a literal entity reference, NOT '<'
@@ -63,6 +71,14 @@ describe('analyzeEntities', () => {
     const r = analyzeEntities('&lt; &bogus; &#233;');
     expect(r.entities).toBe(3);
     expect(r.unknown).toBe(1);
+    expect(r.replaced).toBe(0);
     expect(r.decoded).toBe('< &bogus; é');
+  });
+  it('counts malformed numeric replacements separately', () => {
+    const r = analyzeEntities('&#55296; &#128512;');
+    expect(r.entities).toBe(2);
+    expect(r.unknown).toBe(0);
+    expect(r.replaced).toBe(1);
+    expect(r.decoded).toBe('� 😀');
   });
 });
