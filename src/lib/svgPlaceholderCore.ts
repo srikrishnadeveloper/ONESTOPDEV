@@ -44,6 +44,12 @@ export function buildPlaceholder(opts: PlaceholderOptions): PlaceholderResult {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${background.toLowerCase()}"/><text x="50%" y="50%" fill="${foreground.toLowerCase()}" font-family="system-ui, sans-serif" font-size="${Math.round(fontSize)}" text-anchor="middle" dominant-baseline="central">${escapeXml(text)}</text></svg>`;
   // Data URIs for SVG must be UTF-8 percent-encoded, not base64-mangled:
   // base64 of non-Latin-1 text corrupts, and btoa throws on astral input.
-  const dataUri = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  // encodeURIComponent deliberately leaves ' ( ) ! ~ * unescaped — fine in an
+  // HTML attribute, but quotes and parens terminate CSS url() tokens, so a
+  // user pasting the URI into a stylesheet gets a broken or truncated image.
+  const dataUri = `data:image/svg+xml,${encodeURIComponent(svg)
+    .replace(/'/g, "%27")
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29")}`;
   return { svg, dataUri };
 }

@@ -19,6 +19,13 @@ describe("buildPlaceholder", () => {
     expect(escapeXml(`&<>"'`)).toBe("&amp;&lt;&gt;&quot;&apos;");
   });
 
+  it("data uri escapes CSS-breaking chars — quotes and parens terminate url() tokens", () => {
+    const r = buildPlaceholder({ width: 100, height: 100, background: "#000000", foreground: "#ffffff", text: "it's (x)" });
+    expect(r.dataUri).not.toMatch(/[()']/);
+    const decoded = decodeURIComponent(r.dataUri!.slice("data:image/svg+xml,".length));
+    expect(decoded).toContain("it&apos;s (x)"); // XML-escaped form — browsers render it correctly
+  });
+
   it("data uri is percent-encoded and handles unicode without btoa corruption", () => {
     const r = buildPlaceholder({ width: 100, height: 100, background: "#000000", foreground: "#ffffff", text: "café ☕" });
     expect(r.dataUri).toMatch(/^data:image\/svg\+xml,/);
