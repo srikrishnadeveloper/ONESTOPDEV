@@ -697,6 +697,15 @@ export const webTools: WebTool[] = [
     url: "/tools/jsonc-to-json",
   },
   {
+    id: "tool-87",
+    name: "SVG Placeholder Generator",
+    description: "Offline placeholder images as SVG or data URI — XML-escaped text, unicode-safe encoding",
+    tags: ["svg", "placeholder", "image", "mockup"],
+    slug: "svg-placeholder-generator",
+    icon: "Image",
+    url: "/tools/svg-placeholder-generator",
+  },
+  {
     id: "tool-43",
     name: "Color Converter",
     description: "Convert colors between hex, RGB and HSL with CSS Color 4 math verified against the specification",

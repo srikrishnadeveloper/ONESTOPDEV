@@ -59,6 +59,7 @@ const TimezoneConverter = lazy(() => import("./pages/TimezoneConverter"));
 const MarkdownTocGenerator = lazy(() => import("./pages/MarkdownTocGenerator"));
 const LineTools = lazy(() => import("./pages/LineTools"));
 const JsoncConverter = lazy(() => import("./pages/JsoncConverter"));
+const SvgPlaceholder = lazy(() => import("./pages/SvgPlaceholder"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -198,6 +199,7 @@ const App = () => (
           <Route path="/tools/markdown-toc-generator" element={<MarkdownTocGenerator />} />
           <Route path="/tools/line-tools" element={<LineTools />} />
           <Route path="/tools/jsonc-to-json" element={<JsoncConverter />} />
+          <Route path="/tools/svg-placeholder-generator" element={<SvgPlaceholder />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
