@@ -23,6 +23,9 @@ const MarkdownTableFormatter = lazy(() => import("./pages/MarkdownTableFormatter
 const InvisibleCharInspector = lazy(() => import("./pages/InvisibleCharInspector"));
 const UrlParser = lazy(() => import("./pages/UrlParser"));
 const CssUnitConverter = lazy(() => import("./pages/CssUnitConverter"));
+const JsonSchemaInfer = lazy(() => import("./pages/JsonSchemaInfer"));
+const XmlFormatter = lazy(() => import("./pages/XmlFormatter"));
+const TextStatistics = lazy(() => import("./pages/TextStatistics"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -126,6 +129,9 @@ const App = () => (
           <Route path="/tools/invisible-char-inspector" element={<InvisibleCharInspector />} />
           <Route path="/tools/url-parser" element={<UrlParser />} />
           <Route path="/tools/css-unit-converter" element={<CssUnitConverter />} />
+          <Route path="/tools/json-schema-infer" element={<JsonSchemaInfer />} />
+          <Route path="/tools/xml-formatter" element={<XmlFormatter />} />
+          <Route path="/tools/text-statistics" element={<TextStatistics />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
