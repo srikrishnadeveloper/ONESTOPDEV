@@ -83,3 +83,26 @@ describe("listUserAgents", () => {
     expect(listUserAgents("USER-AGENT: TestBot\n")).toEqual(["TestBot"]);
   });
 });
+
+describe("RFC 9309 semantics — oracle-pinned during adversarial review", () => {
+  it("user-agent matching is case-insensitive", () => {
+    const txt = "User-agent: Googlebot\nDisallow: /x";
+    expect(testRobots(txt, "https://e.com/x", "googlebot").allowed).toBe(false);
+    expect(testRobots(txt, "https://e.com/x", "GOOGLEBOT").allowed).toBe(false);
+  });
+
+  it("multiple groups for the same product token MERGE — RFC 9309 §2.2.1", () => {
+    const txt = "User-agent: ExampleBot\nDisallow: /foo\n\nUser-agent: ExampleBot\nDisallow: /bar";
+    expect(testRobots(txt, "https://e.com/foo", "ExampleBot").allowed).toBe(false);
+    expect(testRobots(txt, "https://e.com/bar", "ExampleBot").allowed).toBe(false);
+  });
+
+  it("no prefix inheritance: Googlebot-Image does NOT follow Googlebot rules", () => {
+    // Verified against RFC 9309 §2.2.1: matching is on the exact product
+    // token (case-insensitive) — the RFC has no prefix rule. Google's own
+    // crawler does implement prefix fallback in practice, but that is
+    // Google-specific behavior beyond the spec, and this tool pins the RFC.
+    const txt = "User-agent: Googlebot\nDisallow: /x";
+    expect(testRobots(txt, "https://e.com/x", "Googlebot-Image").allowed).toBe(true);
+  });
+});
