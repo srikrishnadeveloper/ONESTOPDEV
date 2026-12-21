@@ -44,6 +44,9 @@ const FileChecksumVerifier = lazy(() => import("./pages/FileChecksumVerifier"));
 const SqlFormatter = lazy(() => import("./pages/SqlFormatter"));
 const UnicodeNormalizationInspector = lazy(() => import("./pages/UnicodeNormalizationInspector"));
 const JsonPathTester = lazy(() => import("./pages/JsonPathTester"));
+const IpSubnetCalculator = lazy(() => import("./pages/IpSubnetCalculator"));
+const DotenvParser = lazy(() => import("./pages/DotenvParser"));
+const PunycodeConverter = lazy(() => import("./pages/PunycodeConverter"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -168,6 +171,9 @@ const App = () => (
           <Route path="/tools/sql-formatter" element={<SqlFormatter />} />
           <Route path="/tools/unicode-normalization-inspector" element={<UnicodeNormalizationInspector />} />
           <Route path="/tools/jsonpath-tester" element={<JsonPathTester />} />
+          <Route path="/tools/ip-subnet-calculator" element={<IpSubnetCalculator />} />
+          <Route path="/tools/dotenv-parser" element={<DotenvParser />} />
+          <Route path="/tools/punycode-converter" element={<PunycodeConverter />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
