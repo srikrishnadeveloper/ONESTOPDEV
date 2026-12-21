@@ -74,8 +74,11 @@ function escapeCell(text: string): string {
 export function formatTable(table: ParsedTable): string {
   const width = table.header.length;
   const colWidths = Array.from({ length: width }, (_, col) => {
-    let w = table.header[col].length;
-    for (const row of table.rows) w = Math.max(w, row[col].length);
+    // Width is source-text width after escaping. Escaped pipes are two source
+    // characters, and ignoring that extra character visibly breaks the columns
+    // this tool exists to align.
+    let w = escapeCell(table.header[col]).length;
+    for (const row of table.rows) w = Math.max(w, escapeCell(row[col]).length);
     return Math.max(w, 3); // delimiter minimum: ---
   });
 
@@ -106,7 +109,7 @@ export function formatTable(table: ParsedTable): string {
 
   const out = [
     renderRow(table.header),
-    '|' + colWidths.map((_, col) => delimCell(col)).join('|') + '|',
+    '| ' + colWidths.map((_, col) => delimCell(col)).join(' | ') + ' |',
     ...table.rows.map(renderRow),
   ];
   return out.join('\n');

@@ -50,6 +50,18 @@ export function parseSymbolic(input: string): { bits: PermissionBits; special: n
   if (!/^[rwxtsS-]{9}$/.test(cleaned)) {
     return { error: 'Enter exactly 9 symbolic characters, e.g. rwxr-xr-x.' };
   }
+  // Validate positional meaning rather than silently dropping impossible bits:
+  // read/write positions admit only r/w or -; s belongs to owner/group execute,
+  // and t belongs to other execute in ls-style output.
+  for (const pos of [0, 3, 6]) {
+    if (!/^[r-]$/.test(cleaned[pos])) return { error: `Position ${pos + 1} must be r or -.` };
+  }
+  for (const pos of [1, 4, 7]) {
+    if (!/^[w-]$/.test(cleaned[pos])) return { error: `Position ${pos + 1} must be w or -.` };
+  }
+  if (!/^[xsS-]$/.test(cleaned[2])) return { error: 'Position 3 must be x, s, S, or -.' };
+  if (!/^[xsS-]$/.test(cleaned[5])) return { error: 'Position 6 must be x, s, S, or -.' };
+  if (!/^[xtT-]$/.test(cleaned[8])) return { error: 'Position 9 must be x, t, T, or -.' };
   const cls = (slice: string) => ({
     r: slice[0] === 'r',
     w: slice[1] === 'w',

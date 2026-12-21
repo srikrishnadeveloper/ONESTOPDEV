@@ -77,4 +77,11 @@ describe('toOctal/toSymbolic round trips', () => {
     expect('error' in parseSymbolic('rwxr-xr')).toBe(true);
     expect('error' in parseSymbolic('rwxr-xr-x!')).toBe(true);
   });
+
+  it('rejects impossible special-bit placements instead of silently dropping them', () => {
+    expect('error' in parseSymbolic('swxr-xr-x')).toBe(true);
+    expect('error' in parseSymbolic('rwxr-xrws')).toBe(true);
+    expect('error' in parseSymbolic('rwtr-xr-x')).toBe(true);
+    expect('error' in parseSymbolic('rwxr-xrwT')).toBe(true);
+  });
 });

@@ -107,7 +107,7 @@ const ChmodCalculator: React.FC = () => {
 
         <Card className="mb-6">
           <CardContent className="pt-6">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="mb-3 text-sm font-medium">Permissions</legend>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[24rem] text-sm">
@@ -141,7 +141,7 @@ const ChmodCalculator: React.FC = () => {
               </div>
             </fieldset>
 
-            <fieldset className="mt-5">
+            <fieldset className="mt-5 min-w-0">
               <legend className="mb-2 text-sm font-medium">Special bits</legend>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
                 {SPECIAL.map((s) => (

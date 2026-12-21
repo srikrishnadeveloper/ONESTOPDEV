@@ -60,13 +60,24 @@ describe('formatTable', () => {
     expect(second.output).toBe(first.output);
   });
 
-  it('preserves alignment semantics in the delimiter', () => {
+  it('preserves alignment semantics in a padded delimiter row', () => {
     const t = parseTable('| a | b | c |\n| :--- | :---: | ---: |\n| 1 | 2 | 3 |');
     if ('error' in t) throw new Error(t.error);
-    const delim = formatTable(t).split('\n')[1];
-    expect(delim.startsWith('|:')).toBe(true);
-    expect(delim).toContain('|:-:');
-    expect(delim.endsWith(':|'));
+    const lines = formatTable(t).split('\n');
+    expect(lines[1]).toBe('| :-- | :-: | --: |');
+    expect(lines.every((line) => line.length === lines[0].length)).toBe(true);
+  });
+
+  it('counts escaped pipes when computing uniform source widths', () => {
+    const out = formatMarkdownTable('| a \\| b | c |\n| --- | --- |\n| x | yy |');
+    if ('error' in out) throw new Error(out.error);
+    const lines = out.output.split('\n');
+    expect(lines).toEqual([
+      '| a \\| b | c   |',
+      '| ------ | --- |',
+      '| x      | yy  |',
+    ]);
+    expect(lines.every((line) => line.length === 16)).toBe(true);
   });
 
   it('re-escapes pipes in output', () => {
