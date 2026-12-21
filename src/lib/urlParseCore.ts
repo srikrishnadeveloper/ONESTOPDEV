@@ -17,6 +17,17 @@ export interface ParsedUrl {
   duplicateKeys: string[];
 }
 
+// URL components may contain percent bytes that do not form valid UTF-8.
+// The platform parser accepts them; display decoding must not turn that valid
+// URL into a renderer crash. Undecodable bytes stay percent-encoded instead.
+function safeDecodeURIComponent(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export function parseUrl(input: string): ParsedUrl | { error: string } {
   const trimmed = input.trim();
   if (!trimmed) return { error: 'Enter a URL to parse.' };
@@ -40,13 +51,13 @@ export function parseUrl(input: string): ParsedUrl | { error: string } {
 
   return {
     protocol: url.protocol.replace(/:$/, ''),
-    username: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
+    username: safeDecodeURIComponent(url.username),
+    password: safeDecodeURIComponent(url.password),
     hostname: url.hostname,
     port: url.port || (url.protocol === 'https:' ? '443 (default)' : '80 (default)'),
     pathname: url.pathname,
     search: url.search,
-    hash: url.hash ? decodeURIComponent(url.hash.slice(1)) : '',
+    hash: url.hash ? safeDecodeURIComponent(url.hash.slice(1)) : '',
     origin: url.origin,
     isIdn: url.hostname.includes('xn--'),
     params,
@@ -68,6 +79,7 @@ export function buildUrl(parts: {
   try {
     const url = new URL(`${proto}://${parts.hostname.trim()}`);
     if (parts.port && !/^\d+$/.test(parts.port)) return { error: 'Port must be numeric.' };
+    if (parts.port && Number(parts.port) > 65535) return { error: 'Port must be between 0 and 65535.' };
     if (parts.port) url.port = parts.port;
     if (parts.pathname) {
       url.pathname = parts.pathname.startsWith('/') ? parts.pathname : `/${parts.pathname}`;

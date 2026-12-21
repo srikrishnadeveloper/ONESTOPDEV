@@ -64,6 +64,24 @@ describe('formatXml', () => {
     const r = formatXml('<broken');
     expect('error' in r).toBe(true);
   });
+
+
+  it('preserves comments, CDATA, processing instructions, and doctype instead of dropping them', () => {
+    const input = '<?xml version="1.0"?><!DOCTYPE root [<!ELEMENT root ANY>]><?pi go?><root><!--keep--><a><![CDATA[x<y]]></a></root><!--tail-->';
+    const r = formatXml(input);
+    if ('error' in r) throw new Error(r.error);
+    expect(r.formatted).toContain('<!DOCTYPE root [<!ELEMENT root ANY>]>');
+    expect(r.formatted).toContain('<?pi go?>');
+    expect(r.formatted).toContain('<!--keep-->');
+    expect(r.formatted).toContain('<![CDATA[x<y]]>');
+    expect(r.formatted).toContain('<!--tail-->');
+  });
+
+  it('preserves whitespace inside text-only elements because XML whitespace can be significant', () => {
+    const r = formatXml('<root><b> spaced  text </b></root>');
+    if ('error' in r) throw new Error(r.error);
+    expect(r.formatted).toContain('<b> spaced  text </b>');
+  });
 });
 
 describe('escapeXmlText', () => {

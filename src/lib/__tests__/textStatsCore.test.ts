@@ -36,6 +36,13 @@ describe('analyzeText counts', () => {
     const r = analyzeText('héllo wörld');
     expect(r.words).toBe(2);
   });
+
+
+  it('counts emoji as user-visible characters rather than UTF-16 halves', () => {
+    const r = analyzeText('😀 emoji test.');
+    expect(r.characters).toBe([...'😀 emoji test.'].length);
+    expect(r.characters).toBeLessThan('😀 emoji test.'.length);
+  });
 });
 
 describe('countSyllables (heuristic — pinned behaviors, not exactness)', () => {

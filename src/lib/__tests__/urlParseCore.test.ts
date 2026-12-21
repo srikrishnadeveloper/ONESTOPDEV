@@ -68,6 +68,14 @@ describe('parseUrl', () => {
     expect(r.params).toContainEqual({ key: 'flag', value: '' });
     expect(r.params).toContainEqual({ key: 'empty', value: '' });
   });
+
+
+  it('does not crash on valid URLs with undecodable percent bytes', () => {
+    const r = parseUrl('https://%zz@x.test/#%zz');
+    if ('error' in r) throw new Error('unexpected');
+    expect(r.username).toBe('%zz');
+    expect(r.hash).toBe('%zz');
+  });
 });
 
 describe('buildUrl', () => {
@@ -95,6 +103,14 @@ describe('buildUrl', () => {
     });
     if (typeof r !== 'string') throw new Error('expected build success');
     expect(r).toContain('q=a+b%26c');
+  });
+
+
+
+  it('rejects out-of-range ports instead of silently dropping them', () => {
+    const r = buildUrl({ protocol: 'https', hostname: 'x.com', port: '65536' });
+    if (typeof r !== 'object' || !('error' in r)) throw new Error('expected rejection');
+    expect(r.error).toMatch(/65535/);
   });
 
   it('parse∘build round trip preserves params', () => {

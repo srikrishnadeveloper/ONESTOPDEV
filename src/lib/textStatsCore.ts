@@ -18,15 +18,25 @@ export interface TextStats {
   fleschKincaidGrade: number | null;
 }
 
+type GraphemeSegmenter = { segment(text: string): Iterable<unknown> };
+
+function countCharacters(text: string): number {
+  const SegmenterCtor = (Intl as unknown as {
+    Segmenter?: new (locales?: string | string[], options?: { granularity: 'grapheme' }) => GraphemeSegmenter;
+  }).Segmenter;
+  if (SegmenterCtor) {
+    return [...new SegmenterCtor(undefined, { granularity: 'grapheme' }).segment(text)].length;
+  }
+  return [...text].length;
+}
+
 export function countSyllables(word: string): number {
   const w = word.toLowerCase().replace(/[^a-z]/g, '');
   if (!w) return 0;
   if (w.length <= 3) return 1;
   // count vowel groups, subtract silent-e and common endings
   const groups = w.replace(/e$/, '').match(/[aeiouy]+/g);
-  let count = groups ? groups.length : 1;
-  // corrections for double vowels that split (e.g. 'create' is 2 not 1)
-  if (/[aeiouy]le$/.test(w) && w.length > 2) count += 0; // already counted
+  const count = groups ? groups.length : 1;
   return Math.max(1, count);
 }
 
@@ -52,11 +62,13 @@ export function analyzeText(text: string): TextStats {
     fleschKincaidGrade = 0.39 * wps + 11.8 * spw - 15.59;
   }
 
-  const longestWord = words.reduce((best, w) => (w.length > best.length ? w : best), '');
+  const longestWord = words.reduce((best, w) => ([...w].length > [...best].length ? w : best), '');
 
   return {
-    characters: text.length,
-    charactersNoSpaces: text.replace(/\s/g, '').length,
+    // User-facing character counts mean what a person sees as characters,
+    // not JavaScript UTF-16 code units (astral emoji would otherwise count twice).
+    characters: countCharacters(text),
+    charactersNoSpaces: countCharacters(text.replace(/\s/g, '')),
     words: wordCount,
     sentences: sentenceCount,
     paragraphs: paragraphs.length,
