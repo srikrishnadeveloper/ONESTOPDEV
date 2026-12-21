@@ -26,7 +26,7 @@ const Hero = () => {
     <section className="border-b bg-[linear-gradient(180deg,hsl(var(--background)),hsl(var(--muted)/0.34))] py-5 sm:py-8 lg:py-10">
       <div className="container mx-auto max-w-6xl px-4">
         <div className="grid gap-6 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
-          <div className="max-w-xl lg:col-start-1 lg:row-start-1">
+          <div className="min-w-0 max-w-xl lg:col-start-1 lg:row-start-1">
             <p className="text-sm font-medium text-muted-foreground">Developer utility launcher</p>
             <h1 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.025em] text-foreground sm:text-4xl lg:text-[2.35rem] lg:leading-[1.08]">
               Open developer tools without hunting through bookmarks.
@@ -37,7 +37,7 @@ const Hero = () => {
 
           </div>
 
-          <div className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <div className="min-w-0 rounded-2xl border bg-card p-4 shadow-sm sm:p-5 lg:col-start-2 lg:row-start-1 lg:row-span-2">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-card-foreground">Quick search</h2>
@@ -90,7 +90,7 @@ const Hero = () => {
           </div>
 
 
-          <div className="max-w-xl lg:col-start-1 lg:row-start-2">
+          <div className="min-w-0 max-w-xl lg:col-start-1 lg:row-start-2">
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Button className="h-11 px-5" asChild>
                 <Link to="/tools">

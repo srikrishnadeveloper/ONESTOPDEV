@@ -34,7 +34,10 @@ export function generateToc(markdown: string, opts: TocOptions): TocResult {
   const lines = visible.map((h) => {
     const indent = "  ".repeat(Math.max(0, h.depth - base));
     const bullet = opts.ordered ? "1." : "-";
-    return `${indent}${bullet} [${h.heading}](#${h.slug})`;
+    // Literal brackets in heading text terminate the markdown link label early;
+    // escape them so a heading like "Array [x]" produces a navigable TOC entry.
+    const label = h.heading.replace(/\\/g, "\\\\").replace(/\[/g, "\\[").replace(/\]/g, "\\]");
+    return `${indent}${bullet} [${label}](#${h.slug})`;
   });
   return { toc: lines.join("\n"), count: visible.length };
 }

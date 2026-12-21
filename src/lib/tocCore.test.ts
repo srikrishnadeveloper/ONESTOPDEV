@@ -52,6 +52,12 @@ describe("generateToc", () => {
     expect(r.toc).toBe("- [Title](#title)\n  - [Sub](#sub)");
   });
 
+
+  it("escapes literal brackets in heading link labels", () => {
+    const r = generateToc("# Array [x] options\n", { maxDepth: 6, ordered: false });
+    expect(r.toc).toBe("- [Array \\[x\\] options](#array-x-options)");
+  });
+
   it("rejects empty input and headingless docs", () => {
     expect(generateToc("", { maxDepth: 6, ordered: false }).error).toBeTruthy();
     expect(generateToc("just text", { maxDepth: 6, ordered: false }).error).toBeTruthy();
