@@ -25,5 +25,14 @@ export default tseslint.config(
       ],
       "@typescript-eslint/no-unused-vars": "off",
     },
+  },
+  {
+    // shadcn/ui vendored components intentionally export cva variant helpers
+    // alongside components, and context files colocate provider+hook — both
+    // are the canonical upstream patterns, so fast-refresh purity is off here.
+    files: ["src/components/ui/**", "src/hooks/useAuth.tsx", "src/hooks/useRouteSeo.tsx", "src/providers/ThemeProvider.tsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
   }
 );
