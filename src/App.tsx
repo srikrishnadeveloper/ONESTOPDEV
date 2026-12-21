@@ -35,6 +35,9 @@ const SemverTester = lazy(() => import("./pages/SemverTester"));
 const Utf8Inspector = lazy(() => import("./pages/Utf8Inspector"));
 const CssClampGenerator = lazy(() => import("./pages/CssClampGenerator"));
 const ColorBlindSimulator = lazy(() => import("./pages/ColorBlindSimulator"));
+const YamlJsonConverter = lazy(() => import("./pages/YamlJsonConverter"));
+const CubicBezierTool = lazy(() => import("./pages/CubicBezierTool"));
+const HtmlMarkdownConverter = lazy(() => import("./pages/HtmlMarkdownConverter"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -150,6 +153,9 @@ const App = () => (
           <Route path="/tools/utf8-inspector" element={<Utf8Inspector />} />
           <Route path="/tools/css-clamp-generator" element={<CssClampGenerator />} />
           <Route path="/tools/color-blindness-simulator" element={<ColorBlindSimulator />} />
+          <Route path="/tools/yaml-json-converter" element={<YamlJsonConverter />} />
+          <Route path="/tools/cubic-bezier-visualizer" element={<CubicBezierTool />} />
+          <Route path="/tools/html-markdown-converter" element={<HtmlMarkdownConverter />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />

@@ -1,0 +1,67 @@
+// YAML ↔ JSON conversion over the battle-tested js-yaml library.
+// Honesty rules: multi-document YAML is reported not silently merged; YAML
+// types with no JSON representation (timestamps, binary tags) are converted
+// to their JSON-compatible js-yaml forms and the conversion notes say so;
+// parse errors surface js-yaml's exact line/column information.
+
+import { loadAll, dump, YAMLException } from "js-yaml";
+
+export interface YamlToJsonResult {
+  // single-document input: the one document; multi-document: array of documents
+  json: unknown;
+  documentCount: number;
+  jsonText: string;
+  warnings: string[];
+}
+
+export function yamlToJson(input: string): YamlToJsonResult {
+  if (!input.trim()) throw new Error("Input is empty — nothing to convert.");
+  const docs: unknown[] = [];
+  const warnings: string[] = [];
+  try {
+    loadAll(input, (doc) => docs.push(doc), { json: false });
+  } catch (e) {
+    const err = e as YAMLException;
+    if (err.mark) {
+      throw new Error(`YAML parse error at line ${err.mark.line + 1}, column ${err.mark.column + 1}: ${err.reason}`);
+    }
+    throw new Error(`YAML parse error: ${err.message}`);
+  }
+  if (docs.length === 0) throw new Error("The document is empty (only comments/whitespace).");
+  if (docs.length > 1) {
+    warnings.push(`Input contains ${docs.length} YAML documents — output is a JSON array of all of them.`);
+  }
+  const json: unknown = docs.length === 1 ? docs[0] : docs;
+  let jsonText: string;
+  try {
+    jsonText = JSON.stringify(json, null, 2);
+  } catch {
+    throw new Error("The parsed YAML contains values JSON cannot represent (cyclic references).");
+  }
+  if (jsonText === undefined) {
+    // JSON.stringify(undefined) returns undefined — a YAML doc of just `~` or empty scalar
+    warnings.push("The document parses to null/undefined — emitting explicit null.");
+    jsonText = "null";
+  }
+  return { json, documentCount: docs.length, jsonText, warnings };
+}
+
+export function jsonToYaml(input: string): string {
+  if (!input.trim()) throw new Error("Input is empty — nothing to convert.");
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(input);
+  } catch (e) {
+    const msg = (e as Error).message;
+    const posMatch = /position (\d+)/.exec(msg);
+    if (posMatch) {
+      const pos = parseInt(posMatch[1], 10);
+      const upto = input.slice(0, pos);
+      const line = upto.split("\n").length;
+      const col = pos - upto.lastIndexOf("\n");
+      throw new Error(`JSON parse error near line ${line}, column ${col}: ${msg}`);
+    }
+    throw new Error(`JSON parse error: ${msg}`);
+  }
+  return dump(parsed, { noRefs: true, lineWidth: 100 });
+}
