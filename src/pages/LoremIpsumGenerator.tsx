@@ -25,6 +25,58 @@ const loremIpsumWords = [
   "amet", "mauris", "commodo", "quis", "imperdiet", "massa", "tincidunt", "nunc", "pulvinar"
 ];
 
+// Pure generation helpers — module level so hook dependency lists can be
+// honest (they close over nothing but the module-level word list).
+const capitalizeFirstLetter = (string: string): string => {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+};
+
+const generateWords = (count: number): string => {
+  const words: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const randomIndex = Math.floor(Math.random() * loremIpsumWords.length);
+    words.push(loremIpsumWords[randomIndex]);
+  }
+
+  // Capitalize first word
+  if (words.length > 0) {
+    words[0] = capitalizeFirstLetter(words[0]);
+  }
+
+  return words.join(" ");
+};
+
+const generateSentences = (count: number): string => {
+  const sentences: string[] = [];
+  for (let i = 0; i < count; i++) {
+    // Generate between 5 to 15 words per sentence
+    const wordsCount = Math.floor(Math.random() * 11) + 5;
+    let sentence = generateWords(wordsCount);
+
+    // Add period at the end
+    if (!sentence.endsWith(".")) {
+      sentence += ".";
+    }
+
+    sentences.push(sentence);
+  }
+
+  return sentences.join(" ");
+};
+
+const generateParagraphs = (count: number): string => {
+  const paragraphs: string[] = [];
+  for (let i = 0; i < count; i++) {
+    // Generate between 3 to 7 sentences per paragraph
+    const sentencesCount = Math.floor(Math.random() * 5) + 3;
+    const paragraph = generateSentences(sentencesCount);
+    paragraphs.push(paragraph);
+  }
+
+  return paragraphs.join("\n\n");
+};
+
+
 // Related tools for recommendations
 const relatedTools: WebTool[] = [
   {
@@ -63,9 +115,11 @@ const LoremIpsumGenerator = () => {
   const [copied, setCopied] = useState<boolean>(false);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
-  // Generate text on initial load
+  // Generate once on mount with the initial settings — deliberately not
+  // re-run when generateType/quantity change: the Generate button owns
+  // regeneration, and auto-regenerating on every slider tick would spam.
   useEffect(() => {
-    generateLoremIpsum();
+    setGeneratedText(generateParagraphs(3));
   }, []);
 
   // Function to generate Lorem Ipsum text
@@ -95,58 +149,9 @@ const LoremIpsumGenerator = () => {
     }
   };
 
-  // Generate random words
-  const generateWords = (count: number): string => {
-    const words: string[] = [];
-    for (let i = 0; i < count; i++) {
-      const randomIndex = Math.floor(Math.random() * loremIpsumWords.length);
-      words.push(loremIpsumWords[randomIndex]);
-    }
-    
-    // Capitalize first word
-    if (words.length > 0) {
-      words[0] = capitalizeFirstLetter(words[0]);
-    }
-    
-    return words.join(" ");
-  };
 
-  // Generate random sentences
-  const generateSentences = (count: number): string => {
-    const sentences: string[] = [];
-    for (let i = 0; i < count; i++) {
-      // Generate between 5 to 15 words per sentence
-      const wordsCount = Math.floor(Math.random() * 11) + 5;
-      let sentence = generateWords(wordsCount);
-      
-      // Add period at the end
-      if (!sentence.endsWith(".")) {
-        sentence += ".";
-      }
-      
-      sentences.push(sentence);
-    }
-    
-    return sentences.join(" ");
-  };
 
-  // Generate random paragraphs
-  const generateParagraphs = (count: number): string => {
-    const paragraphs: string[] = [];
-    for (let i = 0; i < count; i++) {
-      // Generate between 3 to 7 sentences per paragraph
-      const sentencesCount = Math.floor(Math.random() * 5) + 3;
-      const paragraph = generateSentences(sentencesCount);
-      paragraphs.push(paragraph);
-    }
-    
-    return paragraphs.join("\n\n");
-  };
 
-  // Utility function to capitalize the first letter
-  const capitalizeFirstLetter = (string: string): string => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  };
 
   // Copy generated text to clipboard
   const copyToClipboard = () => {
