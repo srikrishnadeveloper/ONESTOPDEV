@@ -47,6 +47,9 @@ const JsonPathTester = lazy(() => import("./pages/JsonPathTester"));
 const IpSubnetCalculator = lazy(() => import("./pages/IpSubnetCalculator"));
 const DotenvParser = lazy(() => import("./pages/DotenvParser"));
 const PunycodeConverter = lazy(() => import("./pages/PunycodeConverter"));
+const TomlJsonConverter = lazy(() => import("./pages/TomlJsonConverter"));
+const Ipv6Tool = lazy(() => import("./pages/Ipv6Tool"));
+const RobotsTxtTester = lazy(() => import("./pages/RobotsTxtTester"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -174,6 +177,9 @@ const App = () => (
           <Route path="/tools/ip-subnet-calculator" element={<IpSubnetCalculator />} />
           <Route path="/tools/dotenv-parser" element={<DotenvParser />} />
           <Route path="/tools/punycode-converter" element={<PunycodeConverter />} />
+          <Route path="/tools/toml-json-converter" element={<TomlJsonConverter />} />
+          <Route path="/tools/ipv6-canonical-tool" element={<Ipv6Tool />} />
+          <Route path="/tools/robots-txt-tester" element={<RobotsTxtTester />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
