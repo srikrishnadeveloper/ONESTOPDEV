@@ -40,19 +40,10 @@ const TextCaseConverter = () => {
   const [isCopied, setIsCopied] = useState(false);
   const { toast } = useToast();
 
-  // Effect to convert text whenever input changes
-  useEffect(() => {
-    if (inputText) {
-      convertText();
-    } else {
-      setConvertedTexts([]);
-      setSelectedConversion(null);
-    }
-  }, [inputText]);
 
-
-  // Main conversion function
-  const convertText = () => {
+  // Main conversion function — reads inputText and toast only, so the
+  // useCallback deps are honest and the input-change effect can depend on it.
+  const convertText = useCallback(() => {
     if (!inputText.trim()) {
       toast({
         title: "No Text Provided",
@@ -117,7 +108,18 @@ const TextCaseConverter = () => {
 
     setConvertedTexts(conversions);
     setSelectedConversion(0); // Select the first conversion by default
-  };
+  }, [inputText, toast]);
+
+  // Convert whenever input changes — convertText identity tracks inputText
+  // honestly through its useCallback deps.
+  useEffect(() => {
+    if (inputText) {
+      convertText();
+    } else {
+      setConvertedTexts([]);
+      setSelectedConversion(null);
+    }
+  }, [inputText, convertText]);
 
   // Reset function
   const resetAll = () => {
