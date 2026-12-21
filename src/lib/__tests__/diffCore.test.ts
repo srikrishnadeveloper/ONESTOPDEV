@@ -111,3 +111,23 @@ describe('collapseUnchanged', () => {
     expect(collapsed.every((l) => l.type !== 'collapsed')).toBe(true);
   });
 });
+
+describe('line-ending normalization (the CRLF trap)', () => {
+  it('CRLF vs LF twins do NOT light up every line', () => {
+    const r = diffLines('a\nb\nc', 'a\r\nb\r\nc');
+    if ('lines' in r) {
+      expect(r.addedCount).toBe(0);
+      expect(r.removedCount).toBe(0);
+    }
+  });
+
+  it('a real change inside CRLF input is still detected', () => {
+    const r = diffLines('a\r\nb\r\nc', 'a\r\nX\r\nc');
+    if ('lines' in r) {
+      expect(r.removedCount).toBe(1);
+      expect(r.addedCount).toBe(1);
+      const sameLines = r.lines.filter((l) => l.type === 'same').map((l) => l.text);
+      expect(sameLines).toEqual(['a', 'c']);
+    }
+  });
+});

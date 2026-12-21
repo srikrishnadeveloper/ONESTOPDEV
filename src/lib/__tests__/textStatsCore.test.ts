@@ -53,7 +53,18 @@ describe('countSyllables (heuristic — pinned behaviors, not exactness)', () =>
 
   it('silent-e words count correctly', () => {
     expect(countSyllables('cake')).toBe(1);
-    expect(countSyllables('table')).toBe(1);
+  });
+
+  it('final consonant+le is its own syllable — ta-ble, puz-zle, syl-la-ble', () => {
+    // This pin used to assert table = 1, enshrining the miss as behavior:
+    // stripping the silent e erased the -le syllable from the vowel-group
+    // count. These are two/three-syllable words in any dictionary.
+    expect(countSyllables('table')).toBe(2);
+    expect(countSyllables('puzzle')).toBe(2);
+    expect(countSyllables('syllable')).toBe(3);
+    // vowel+le endings count through their vowel group already — no doubling
+    expect(countSyllables('vile')).toBe(1);
+    expect(countSyllables('mobile')).toBe(2);
   });
 
   it('multisyllabic words count vowel groups', () => {

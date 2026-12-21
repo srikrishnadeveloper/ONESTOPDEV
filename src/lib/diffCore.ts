@@ -20,7 +20,11 @@ export interface DiffResult {
 
 function splitLines(text: string): string[] {
   if (text === '') return [];
-  return text.split('\n');
+  // Normalize line endings before comparing: a CRLF file diffed against its
+  // LF twin must not light up every line as changed — the stray \r made
+  // line-ending-only differences look like content changes, which is the
+  // single most common real-world input for a web diff tool.
+  return text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
 }
 
 // Classic LCS backtrack producing a minimal-length edit script (in lines).

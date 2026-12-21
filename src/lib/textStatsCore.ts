@@ -36,7 +36,11 @@ export function countSyllables(word: string): number {
   if (w.length <= 3) return 1;
   // count vowel groups, subtract silent-e and common endings
   const groups = w.replace(/e$/, '').match(/[aeiouy]+/g);
-  const count = groups ? groups.length : 1;
+  let count = groups ? groups.length : 1;
+  // Final consonant+le is its own syllable (ta-ble, syl-la-ble, puz-zle):
+  // stripping the silent e erases it from the vowel-group count entirely.
+  // Vowel+le endings (vile, mobile) already count through the vowel group.
+  if (/[^aeiouy]le$/.test(w)) count += 1;
   return Math.max(1, count);
 }
 
