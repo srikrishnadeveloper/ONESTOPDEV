@@ -213,7 +213,7 @@ const PerkCard = ({
         </p>
         
         <CardFooter className="p-0 pt-4">
-          <Button className="w-full group" variant={perk.comingSoon ? "secondary" : "outline"} onClick={onClick} disabled={perk.comingSoon} aria-label={perk.comingSoon ? `${perk.name} is coming soon` : `Open ${perk.name} website`}>
+          <Button className="w-full group" variant={perk.comingSoon ? "secondary" : "outline"} onClick={onClick} disabled={perk.comingSoon} aria-label={perk.comingSoon ? `Coming soon: ${perk.name}` : `Claim Perk — ${perk.name}`}>
             {perk.comingSoon ? "Coming Soon" : "Claim Perk"}
             {!perk.comingSoon && <ExternalLink className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
           </Button>
