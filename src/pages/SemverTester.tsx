@@ -59,7 +59,7 @@ const SemverTester: React.FC = () => {
               spellCheck={false}
             />
             {rows.error && (
-              <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{rows.error}</p>
+              <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">{rows.error}</p>
             )}
 
             <label htmlFor="semver-versions" className="mb-1 mt-4 block text-sm font-medium">Versions (one per line)</label>
@@ -77,7 +77,7 @@ const SemverTester: React.FC = () => {
                 {rows.rows.map((r) => (
                   <li key={r.version} className="flex items-center justify-between px-3 py-1.5 text-sm">
                     <code>{r.version}</code>
-                    <span className={r.satisfies ? "font-medium text-green-600 dark:text-green-400" : "text-muted-foreground"}>
+                    <span className={r.satisfies ? "font-medium text-green-700 dark:text-green-400" : "text-muted-foreground"}>
                       {r.satisfies ? "satisfies" : "no"}
                     </span>
                   </li>
@@ -108,7 +108,7 @@ const SemverTester: React.FC = () => {
               />
             </div>
             {comparison.error && (
-              <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{comparison.error}</p>
+              <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">{comparison.error}</p>
             )}
             {comparison.text && (
               <p className="mt-3 font-mono text-sm" data-testid="semver-comparison">{comparison.text}</p>

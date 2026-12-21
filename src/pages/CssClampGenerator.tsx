@@ -114,6 +114,7 @@ const CssClampGenerator: React.FC = () => {
           </CardContent>
         </Card>
 
+        <h2 className="sr-only">Related tools</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {relatedTools.map((tool) => (
             <WebToolCard key={tool.id} {...tool} />

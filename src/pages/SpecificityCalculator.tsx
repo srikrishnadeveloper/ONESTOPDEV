@@ -59,14 +59,14 @@ const SpecificityCalculator: React.FC = () => {
                         <span
                           key={pi}
                           className={`rounded px-1.5 py-0.5 font-mono text-xs ${
-                            p.kind === 'id' ? 'bg-red-500/15 text-red-600 dark:text-red-400'
-                            : p.kind === 'class' || p.kind === 'attribute' || p.kind === 'pseudo-class' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                            : p.kind === 'type' || p.kind === 'pseudo-element' ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+                            p.kind === 'id' ? 'bg-red-500/15 text-red-800 dark:text-red-400'
+                            : p.kind === 'class' || p.kind === 'attribute' || p.kind === 'pseudo-class' ? 'bg-amber-500/15 text-amber-800 dark:text-amber-400'
+                            : p.kind === 'type' || p.kind === 'pseudo-element' ? 'bg-blue-500/15 text-blue-800 dark:text-blue-400'
                             : 'bg-muted text-muted-foreground'
                           }`}
                           title={p.contribution}
                         >
-                          {p.token} <span className="opacity-70">{p.contribution}</span>
+                          {p.token} <span>{p.contribution}</span>
                         </span>
                       ))}
                     </div>

@@ -20,7 +20,7 @@ interface Evaluation {
 const VerdictRow = ({ label, pass, threshold }: { label: string; pass: boolean; threshold: string }) => (
   <div className="flex items-center justify-between py-2">
     <span className="text-sm">{label}</span>
-    <span className={`flex items-center gap-1.5 text-sm font-medium ${pass ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+    <span className={`flex items-center gap-1.5 text-sm font-medium ${pass ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
       {pass ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <XCircle className="h-4 w-4" aria-hidden="true" />}
       {pass ? 'Pass' : 'Fail'}
       <span className="text-xs font-normal text-muted-foreground">({threshold})</span>
