@@ -1,0 +1,53 @@
+import { describe, it, expect } from "vitest";
+import { slugifyMarkdownHeadings } from "./sluggerCore";
+
+// Oracle outputs pinned against github-slugger — the same algorithm GitHub
+// uses for markdown anchor links.
+
+describe("slugifyMarkdownHeadings", () => {
+  it("lowercases and hyphenates", () => {
+    const r = slugifyMarkdownHeadings("# Hello World");
+    expect(r.entries![0].slug).toBe("hello-world");
+  });
+
+  it("strips punctuation the GitHub way", () => {
+    const r = slugifyMarkdownHeadings("# What's new: v2.0!");
+    expect(r.entries![0].slug).toBe("whats-new-v20");
+  });
+
+  it("deduplicates repeated headings with numeric suffixes", () => {
+    const r = slugifyMarkdownHeadings("# Intro\n## Details\n# Intro");
+    expect(r.entries!.map((e) => e.slug)).toEqual(["intro", "details", "intro-1"]);
+  });
+
+  it("strips inline formatting but keeps the text", () => {
+    const r = slugifyMarkdownHeadings("# Using `npm install` and **bold** words");
+    expect(r.entries![0].slug).toBe("using-npm-install-and-bold-words");
+  });
+
+  it("link syntax keeps only the link text", () => {
+    const r = slugifyMarkdownHeadings("# See [the docs](https://x.com) here");
+    expect(r.entries![0].slug).toBe("see-the-docs-here");
+  });
+
+  it("preserves unicode letters", () => {
+    const r = slugifyMarkdownHeadings("# Café Über");
+    expect(r.entries![0].slug).toBe("café-über");
+  });
+
+  it("handles all six heading levels", () => {
+    const md = "# a\n## b\n### c\n#### d\n##### e\n###### f";
+    const r = slugifyMarkdownHeadings(md);
+    expect(r.entries).toHaveLength(6);
+  });
+
+  it("ignores non-heading lines", () => {
+    const r = slugifyMarkdownHeadings("paragraph text\n# Real\n#not-a-heading-no-space");
+    expect(r.entries).toHaveLength(1);
+  });
+
+  it("rejects empty input honestly", () => {
+    expect(slugifyMarkdownHeadings("").error).toBeTruthy();
+    expect(slugifyMarkdownHeadings("no headings here").error).toBeTruthy();
+  });
+});
