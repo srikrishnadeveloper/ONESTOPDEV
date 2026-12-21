@@ -13,7 +13,12 @@ export interface LineResult {
 }
 
 export function splitLines(text: string): string[] {
-  return text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  // Text-file semantics: a trailing newline TERMINATES the last line rather
+  // than starting a phantom empty one. Without this, sorting input that ends
+  // with a newline (the common paste case) emits a spurious blank first line
+  // that did not exist in the input.
+  return normalized.endsWith("\n") ? normalized.slice(0, -1).split("\n") : normalized.split("\n");
 }
 
 // Shuffle is seeded (xorshift32): the caller owns randomness by generating a

@@ -7,6 +7,18 @@ describe("splitLines", () => {
   });
 });
 
+describe("splitLines trailing-newline semantics", () => {
+  it("a trailing newline terminates rather than creating a phantom line", () => {
+    expect(splitLines("a\nb\n")).toEqual(["a", "b"]);
+  });
+  it("an intentional trailing blank line survives", () => {
+    expect(splitLines("a\n\n")).toEqual(["a", ""]);
+  });
+  it("sorting newline-terminated input emits no spurious blank first line", () => {
+    expect(applyLineOp("b\na\n", "sort-asc").output).toBe("a\nb");
+  });
+});
+
 describe("applyLineOp", () => {
   it("sorts ascending with localeCompare semantics", () => {
     const r = applyLineOp("banana\napple\ncherry", "sort-asc");
