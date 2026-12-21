@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import MainLayout from "@/layouts/MainLayout";
 import { Card, CardContent } from "@/components/ui/card";
@@ -118,21 +118,21 @@ const BorderRadiusGenerator = () => {
   };
 
   // Alternative formats for the CSS code
-  const cssAsRem = () => {
+  const cssAsRem = useCallback(() => {
     if (uniform) {
       return `border-radius: ${(uniformValue / 16).toFixed(2)}rem;`;
     }
     return `border-radius: ${(topLeft / 16).toFixed(2)}rem ${(topRight / 16).toFixed(2)}rem ${(bottomRight / 16).toFixed(2)}rem ${(bottomLeft / 16).toFixed(2)}rem;`;
-  };
+  }, [uniform, uniformValue, topLeft, topRight, bottomLeft, bottomRight]);
 
-  const cssAsPercent = () => {
+  const cssAsPercent = useCallback(() => {
     if (uniform) {
       return `border-radius: ${uniformValue}%;`;
     }
     return `border-radius: ${topLeft}% ${topRight}% ${bottomRight}% ${bottomLeft}%;`;
-  };
+  }, [uniform, uniformValue, topLeft, topRight, bottomLeft, bottomRight]);
 
-  const cssAsShorthand = () => {
+  const cssAsShorthand = useCallback(() => {
     if (topLeft === topRight && bottomLeft === bottomRight && topLeft === bottomLeft) {
       return `border-radius: ${topLeft}px;`;
     } else if (topLeft === bottomRight && topRight === bottomLeft) {
@@ -142,15 +142,15 @@ const BorderRadiusGenerator = () => {
     } else {
       return `border-radius: ${topLeft}px ${topRight}px ${bottomRight}px ${bottomLeft}px;`;
     }
-  };
+  }, [topLeft, topRight, bottomLeft, bottomRight]);
 
   // Generate individual property values
-  const cssAsIndividual = () => {
+  const cssAsIndividual = useCallback(() => {
     return `border-top-left-radius: ${topLeft}px;
 border-top-right-radius: ${topRight}px;
 border-bottom-right-radius: ${bottomRight}px;
 border-bottom-left-radius: ${bottomLeft}px;`;
-  };
+  }, [topLeft, topRight, bottomLeft, bottomRight]);
 
   // Set the active CSS code based on the selected tab
   useEffect(() => {
@@ -170,7 +170,7 @@ border-bottom-left-radius: ${bottomLeft}px;`;
       default:
         setCssCode(cssAsShorthand());
     }
-  }, [activeTab, topLeft, topRight, bottomLeft, bottomRight, uniformValue, uniform]);
+  }, [activeTab, topLeft, topRight, bottomLeft, bottomRight, uniformValue, uniform, cssAsShorthand, cssAsRem, cssAsPercent, cssAsIndividual]);
   
   return (
     <MainLayout>
