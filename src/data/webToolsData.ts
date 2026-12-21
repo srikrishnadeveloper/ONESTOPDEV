@@ -688,6 +688,15 @@ export const webTools: WebTool[] = [
     url: "/tools/line-tools",
   },
   {
+    id: "tool-86",
+    name: "JSONC to JSON",
+    description: "Strip comments and trailing commas into strict JSON — Microsoft's reference parser, string-safe",
+    tags: ["json", "jsonc", "tsconfig", "converter"],
+    slug: "jsonc-to-json",
+    icon: "Braces",
+    url: "/tools/jsonc-to-json",
+  },
+  {
     id: "tool-43",
     name: "Color Converter",
     description: "Convert colors between hex, RGB and HSL with CSS Color 4 math verified against the specification",
