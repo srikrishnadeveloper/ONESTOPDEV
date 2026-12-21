@@ -19,9 +19,15 @@ if ! grep -q "$ORIGIN_REWRITE" dist/index.html; then
   echo "build-mirror: FAIL — expected canonical origin not found in built index.html" >&2
   exit 1
 fi
-sed -i "s|$ORIGIN_REWRITE|$SITE_ORIGIN|g" dist/index.html
+# Rewrite every dist file, not just index.html: robots.txt and sitemap.xml
+# bake the same canonical origin and are the files crawlers actually read —
+# leaving them pointed at the Vercel host tells search engines the mirror is
+# not the canonical site.
+grep -rl --binary-files=without-match "$ORIGIN_REWRITE" dist/ | while read -r f; do
+  sed -i "s|$ORIGIN_REWRITE|$SITE_ORIGIN|g" "$f"
+done
 
-if grep -q "$ORIGIN_REWRITE" dist/index.html; then
+if grep -rq --binary-files=without-match "$ORIGIN_REWRITE" dist/; then
   echo "build-mirror: FAIL — canonical origin still present after rewrite" >&2
   exit 1
 fi
