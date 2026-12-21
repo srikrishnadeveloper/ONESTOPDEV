@@ -418,6 +418,15 @@ export const webTools: WebTool[] = [
     url: "/tools/slug-generator",
   },
   {
+    id: "tool-56",
+    name: "CSS Specificity Calculator",
+    description: "(a,b,c) specificity per Selectors Level 4 — :where() zero rules, :is()/:not() max-argument exactness, per-token breakdown",
+    tags: ["css", "specificity", "debugging", "validator"],
+    slug: "specificity-calculator",
+    icon: "Layers",
+    url: "/tools/specificity-calculator",
+  },
+  {
     id: "tool-43",
     name: "Color Converter",
     description: "Convert colors between hex, RGB and HSL with CSS Color 4 math verified against the specification",

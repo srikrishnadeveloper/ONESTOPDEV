@@ -28,6 +28,7 @@ const XmlFormatter = lazy(() => import("./pages/XmlFormatter"));
 const TextStatistics = lazy(() => import("./pages/TextStatistics"));
 const HtmlEntitiesTool = lazy(() => import("./pages/HtmlEntitiesTool"));
 const SlugGenerator = lazy(() => import("./pages/SlugGenerator"));
+const SpecificityCalculator = lazy(() => import("./pages/SpecificityCalculator"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -136,6 +137,7 @@ const App = () => (
           <Route path="/tools/text-statistics" element={<TextStatistics />} />
           <Route path="/tools/html-entity-encoder" element={<HtmlEntitiesTool />} />
           <Route path="/tools/slug-generator" element={<SlugGenerator />} />
+          <Route path="/tools/specificity-calculator" element={<SpecificityCalculator />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
