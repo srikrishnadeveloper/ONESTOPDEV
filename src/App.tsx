@@ -56,6 +56,8 @@ const CronNextRuns = lazy(() => import("./pages/CronNextRuns"));
 const UserAgentParser = lazy(() => import("./pages/UserAgentParser"));
 const HmacGenerator = lazy(() => import("./pages/HmacGenerator"));
 const TimezoneConverter = lazy(() => import("./pages/TimezoneConverter"));
+const MarkdownTocGenerator = lazy(() => import("./pages/MarkdownTocGenerator"));
+const LineTools = lazy(() => import("./pages/LineTools"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -192,6 +194,8 @@ const App = () => (
           <Route path="/tools/user-agent-parser" element={<UserAgentParser />} />
           <Route path="/tools/hmac-generator" element={<HmacGenerator />} />
           <Route path="/tools/timezone-converter" element={<TimezoneConverter />} />
+          <Route path="/tools/markdown-toc-generator" element={<MarkdownTocGenerator />} />
+          <Route path="/tools/line-tools" element={<LineTools />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />

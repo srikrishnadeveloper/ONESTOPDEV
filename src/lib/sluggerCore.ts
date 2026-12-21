@@ -17,18 +17,20 @@ export interface SlugResult {
 
 // Mirrors GitHub's behavior across a whole document: repeated headings get
 // -1, -2 suffixes because the slugger instance is stateful.
-export function slugifyMarkdownHeadings(markdown: string): SlugResult {
-  if (!markdown.trim()) return { error: "Paste markdown with headings" };
-  const slugger = new Slugger();
-  const entries: SlugEntry[] = [];
+export interface HeadingExtract {
+  heading: string;
+  depth: number;
+}
+
+// Single shared extraction implementation — fence-aware, indent-aware,
+// ATX + setext. TOC generation and slug extraction must never drift apart.
+export function extractMarkdownHeadings(markdown: string): HeadingExtract[] {
+  const out: HeadingExtract[] = [];
   const lines = markdown.split("\n");
   const stripInline = (raw: string) =>
     raw
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links keep their text
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
       .replace(/[*_`~]/g, "");
-  // Fenced code blocks (``` or ~~~) are literal text in markdown — a `# foo`
-  // line inside one is code, not a heading, and GitHub gives it no anchor.
-  // Track fence state; the closing fence must use the same character.
   let fenceChar: string | null = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -42,23 +44,28 @@ export function slugifyMarkdownHeadings(markdown: string): SlugResult {
       continue;
     }
     if (fenceChar !== null) continue;
-    // ATX headings: # through ######
     const m = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
     if (m) {
-      const text = stripInline(m[2]);
-      entries.push({ heading: text, slug: slugger.slug(text) });
+      out.push({ heading: stripInline(m[2]), depth: m[1].length });
       continue;
     }
-    // Setext headings (GitHub renders them too): text underlined with === or ---
-    // === is h1, --- is h2. The underline must be ONLY equals/dashes.
     if (/^\s*=+\s*$/.test(line) || /^\s*-+\s*$/.test(line)) {
       const prev = lines[i - 1];
       if (prev && prev.trim() && !/^\s{0,3}(#{1,6})\s/.test(prev) && !/^\s*(=+|-+)\s*$/.test(prev) && !/^\s{0,3}(`{3,}|~{3,})/.test(prev)) {
-        const text = stripInline(prev.trim());
-        entries.push({ heading: text, slug: slugger.slug(text) });
+        out.push({ heading: stripInline(prev.trim()), depth: line.trim()[0] === "=" ? 1 : 2 });
       }
     }
   }
+  return out;
+}
+
+export function slugifyMarkdownHeadings(markdown: string): SlugResult {
+  if (!markdown.trim()) return { error: "Paste markdown with headings" };
+  const slugger = new Slugger();
+  const entries: SlugEntry[] = extractMarkdownHeadings(markdown).map((h) => ({
+    heading: h.heading,
+    slug: slugger.slug(h.heading),
+  }));
   if (entries.length === 0) return { error: "No markdown headings found — lines starting with #" };
   return { entries };
 }
