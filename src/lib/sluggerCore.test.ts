@@ -51,3 +51,26 @@ describe("slugifyMarkdownHeadings", () => {
     expect(slugifyMarkdownHeadings("no headings here").error).toBeTruthy();
   });
 });
+
+describe("setext headings — GitHub renders these too", () => {
+  it("extracts === underlined headings", () => {
+    const r = slugifyMarkdownHeadings("Title Text\n==========");
+    expect(r.entries![0].heading).toBe("Title Text");
+    expect(r.entries![0].slug).toBe("title-text");
+  });
+
+  it("extracts --- underlined headings", () => {
+    const r = slugifyMarkdownHeadings("Subtitle\n--------");
+    expect(r.entries![0].slug).toBe("subtitle");
+  });
+
+  it("does not treat a bare dash line as a heading without preceding text", () => {
+    const r = slugifyMarkdownHeadings("# Real\n---");
+    expect(r.entries).toHaveLength(1);
+  });
+
+  it("dedup counters span both heading styles", () => {
+    const r = slugifyMarkdownHeadings("# Intro\nIntro\n=====");
+    expect(r.entries!.map((e) => e.slug)).toEqual(["intro", "intro-1"]);
+  });
+});
