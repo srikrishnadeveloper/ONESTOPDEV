@@ -362,7 +362,7 @@ const MetaTagGenerator = () => {
                     <h3 className="text-lg font-medium">Open Graph Tags</h3>
                     <div className="flex items-center space-x-2">
                       <Switch
-                        id="include-og"
+                        id="include-og" aria-label="Include"
                         checked={includeOG}
                         onCheckedChange={setIncludeOG}
                       />
@@ -422,7 +422,7 @@ const MetaTagGenerator = () => {
                     <h3 className="text-lg font-medium">Twitter Card Tags</h3>
                     <div className="flex items-center space-x-2">
                       <Switch
-                        id="include-twitter"
+                        aria-label="Include" id="include-twitter"
                         checked={includeTwitter}
                         onCheckedChange={setIncludeTwitter}
                       />

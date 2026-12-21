@@ -174,7 +174,7 @@ html {
                 {/* Scrollbar Width */}
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <Label htmlFor="scrollbar-width">Scrollbar Width</Label>
+                    <Label htmlFor="scrollbar-width" id="scrollbar-width-label">Scrollbar Width</Label>
                     <Input
                       id="scrollbar-width-input"
                       aria-label="Scrollbar width in pixels"
@@ -198,7 +198,7 @@ html {
                 
                 {/* Track Color */}
                 <div className="space-y-2">
-                  <Label htmlFor="track-color">Track Color</Label>
+                  <Label htmlFor="track-color" id="track-color-label">Track Color</Label>
                   <div className="flex items-center gap-3">
                     <div 
                       className="w-8 h-8 rounded-md border border-border"
@@ -222,7 +222,7 @@ html {
                 
                 {/* Thumb Color */}
                 <div className="space-y-2">
-                  <Label htmlFor="thumb-color">Thumb Color</Label>
+                  <Label htmlFor="thumb-color" id="thumb-color-label">Thumb Color</Label>
                   <div className="flex items-center gap-3">
                     <div 
                       className="w-8 h-8 rounded-md border border-border"
@@ -246,7 +246,7 @@ html {
                 
                 {/* Thumb Hover Color */}
                 <div className="space-y-2">
-                  <Label htmlFor="thumb-hover-color">Thumb Hover Color</Label>
+                  <Label htmlFor="thumb-hover-color" id="thumb-hover-color-label">Thumb Hover Color</Label>
                   <div className="flex items-center gap-3">
                     <div 
                       className="w-8 h-8 rounded-md border border-border"
@@ -271,7 +271,7 @@ html {
                 {/* Thumb Border Radius */}
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <Label htmlFor="thumb-radius">Thumb Border Radius</Label>
+                    <Label htmlFor="thumb-radius" id="thumb-radius-label">Thumb Border Radius</Label>
                     <Input
                       id="thumb-radius-input"
                       aria-label="Thumb border radius in pixels"
@@ -297,7 +297,7 @@ html {
                 {/* Track Border Radius */}
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <Label htmlFor="track-radius">Track Border Radius</Label>
+                    <Label htmlFor="track-radius" id="track-radius-label">Track Border Radius</Label>
                     <Input
                       id="track-radius-input"
                       aria-label="Track border radius in pixels"

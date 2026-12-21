@@ -57,7 +57,7 @@ const InvisibleCharInspector: React.FC = () => {
 
             <div className="mt-4 flex items-center gap-3 text-sm">
               {input && hits.length === 0 ? (
-                <p role="status" className="text-green-600 dark:text-green-400">
+                <p role="status" className="text-green-700 dark:text-green-400">
                   clean — no invisible characters found
                 </p>
               ) : (
@@ -102,7 +102,6 @@ const InvisibleCharInspector: React.FC = () => {
                   <button
                     type="button"
                     onClick={copyStripped}
-                    aria-label="Copy text with invisible characters removed"
                     className="inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
                   >
                     {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}

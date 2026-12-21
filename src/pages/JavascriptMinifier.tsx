@@ -254,7 +254,7 @@ console.log('Total price:', calculateTotalPrice(shoppingCart));`;
               <div className="flex items-center gap-2">
                 <div className="flex items-center space-x-2">
                   <Switch
-                    id="beautify-mode"
+                    id="beautify-mode" aria-label="Beautify Mode"
                     checked={beautifyMode}
                     onCheckedChange={setBeautifyMode}
                     className="data-[state=checked]:bg-green-500"

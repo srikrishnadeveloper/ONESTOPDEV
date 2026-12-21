@@ -185,7 +185,7 @@ useEffect(() => {
             
             <div className="space-y-4">
               <div>
-                <Label htmlFor="buttonText">Button Text</Label>
+                <Label htmlFor="buttonText" id="buttonText-label">Button Text</Label>
                 <Input
                   id="buttonText"
                   value={buttonText}
@@ -195,7 +195,7 @@ useEffect(() => {
               </div>
 
               <div>
-                <Label htmlFor="buttonType">Button Type</Label>
+                <Label htmlFor="buttonType" id="buttonType-label">Button Type</Label>
                 <div className="flex flex-wrap gap-2 mt-2">
                   <Button
                     type="button"
@@ -225,9 +225,9 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="fontSize">Font Size: {fontSize}px</Label>
+                <Label htmlFor="fontSize" id="fontSize-label">Font Size: {fontSize}px</Label>
                 <Slider
-                  id="fontSize"
+                  id="fontSize" aria-labelledby="fontSize-label"
                   value={[fontSize]}
                   min={10}
                   max={32}
@@ -238,7 +238,7 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="backgroundColor">Background Color</Label>
+                <Label htmlFor="backgroundColor" id="backgroundColor-label">Background Color</Label>
                 <div className="flex items-center gap-2 mt-2">
                   <div 
                     className="w-10 h-10 rounded border border-border" 
@@ -255,7 +255,7 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="textColor">Text Color</Label>
+                <Label htmlFor="textColor" id="textColor-label">Text Color</Label>
                 <div className="flex items-center gap-2 mt-2">
                   <div 
                     className="w-10 h-10 rounded border border-border" 
@@ -272,9 +272,9 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="borderRadius">Border Radius: {borderRadius}px</Label>
+                <Label htmlFor="borderRadius" id="borderRadius-label">Border Radius: {borderRadius}px</Label>
                 <Slider
-                  id="borderRadius"
+                  id="borderRadius" aria-labelledby="borderRadius-label"
                   value={[borderRadius]}
                   min={0}
                   max={50}
@@ -285,9 +285,9 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="paddingX">Horizontal Padding: {paddingX}px</Label>
+                <Label htmlFor="paddingX" id="paddingX-label">Horizontal Padding: {paddingX}px</Label>
                 <Slider
-                  id="paddingX"
+                  id="paddingX" aria-labelledby="paddingX-label"
                   value={[paddingX]}
                   min={0}
                   max={50}
@@ -298,9 +298,9 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="paddingY">Vertical Padding: {paddingY}px</Label>
+                <Label htmlFor="paddingY" id="paddingY-label">Vertical Padding: {paddingY}px</Label>
                 <Slider
-                  id="paddingY"
+                  id="paddingY" aria-labelledby="paddingY-label"
                   value={[paddingY]}
                   min={0}
                   max={50}
@@ -311,7 +311,7 @@ useEffect(() => {
               </div>
               
               <div>
-                <Label htmlFor="hoverEffect">Hover Effect</Label>
+                <Label htmlFor="hoverEffect" id="hoverEffect-label">Hover Effect</Label>
                 <div className="flex flex-wrap gap-2 mt-2">
                   <Button
                     type="button"
@@ -430,7 +430,7 @@ useEffect(() => {
             <h2 className="text-xl font-semibold mb-4">Generated Code</h2>
             
             <div>
-              <Label htmlFor="htmlCode">HTML</Label>
+              <Label htmlFor="htmlCode" id="htmlCode-label">HTML</Label>
               <div className="relative">
                 <Textarea
                   id="htmlCode"
@@ -442,7 +442,7 @@ useEffect(() => {
             </div>
             
             <div>
-              <Label htmlFor="cssCode">CSS</Label>
+              <Label htmlFor="cssCode" id="cssCode-label">CSS</Label>
               <div className="relative">
                 <Textarea
                   id="cssCode"

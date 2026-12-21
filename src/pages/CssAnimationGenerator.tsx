@@ -378,9 +378,10 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                   {/* Duration */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <Label>Duration: {duration}s</Label>
+                      <Label id="duration-label">Duration: {duration}s</Label>
                     </div>
                     <Slider
+                      aria-labelledby="duration-label"
                       value={[duration]}
                       min={0.1}
                       max={5}
@@ -392,9 +393,10 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                   {/* Delay */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <Label>Delay: {delay}s</Label>
+                      <Label id="delay-label">Delay: {delay}s</Label>
                     </div>
                     <Slider
+                      aria-labelledby="delay-label"
                       value={[delay]}
                       min={0}
                       max={3}

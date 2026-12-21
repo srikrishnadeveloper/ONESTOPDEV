@@ -120,10 +120,11 @@ const BoxShadowGenerator = () => {
               {/* Horizontal Offset */}
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label>Horizontal Offset</Label>
+                  <Label id="h-offset-label">Horizontal Offset</Label>
                   <span className="text-sm text-muted-foreground">{horizontalOffset}px</span>
                 </div>
                 <Slider 
+                      aria-labelledby="h-offset-label"
                   value={[horizontalOffset]} 
                   min={-50} 
                   max={50} 
@@ -135,10 +136,11 @@ const BoxShadowGenerator = () => {
               {/* Vertical Offset */}
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label>Vertical Offset</Label>
+                  <Label id="v-offset-label">Vertical Offset</Label>
                   <span className="text-sm text-muted-foreground">{verticalOffset}px</span>
                 </div>
                 <Slider 
+                      aria-labelledby="v-offset-label"
                   value={[verticalOffset]} 
                   min={-50} 
                   max={50} 
@@ -150,10 +152,11 @@ const BoxShadowGenerator = () => {
               {/* Blur Radius */}
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label>Blur Radius</Label>
+                  <Label id="blur-label">Blur Radius</Label>
                   <span className="text-sm text-muted-foreground">{blurRadius}px</span>
                 </div>
                 <Slider 
+                      aria-labelledby="blur-label"
                   value={[blurRadius]} 
                   min={0} 
                   max={100} 
@@ -165,10 +168,11 @@ const BoxShadowGenerator = () => {
               {/* Spread Radius */}
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label>Spread Radius</Label>
+                  <Label id="spread-label">Spread Radius</Label>
                   <span className="text-sm text-muted-foreground">{spreadRadius}px</span>
                 </div>
                 <Slider 
+                      aria-labelledby="spread-label"
                   value={[spreadRadius]} 
                   min={-50} 
                   max={50} 
@@ -208,10 +212,11 @@ const BoxShadowGenerator = () => {
               {/* Shadow Opacity */}
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label>Shadow Opacity</Label>
+                  <Label id="opacity-label">Shadow Opacity</Label>
                   <span className="text-sm text-muted-foreground">{shadowOpacity.toFixed(2)}</span>
                 </div>
                 <Slider 
+                      aria-labelledby="opacity-label"
                   value={[shadowOpacity * 100]} 
                   min={0} 
                   max={100} 
@@ -224,9 +229,10 @@ const BoxShadowGenerator = () => {
               <div className="pt-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <ToggleRight className="w-4 h-4 text-muted-foreground" />
-                  <Label>Inset Shadow</Label>
+                  <Label id="inset-label">Inset Shadow</Label>
                 </div>
                 <Switch 
+                  aria-labelledby="inset-label"
                   checked={isInset} 
                   onCheckedChange={setIsInset} 
                 />

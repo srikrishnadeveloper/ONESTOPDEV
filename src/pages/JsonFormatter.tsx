@@ -222,7 +222,7 @@ const JsonFormatter = () => {
                   
                   <div className="flex items-center space-x-2">
                     <Switch
-                      id="auto-format"
+                      id="auto-format" aria-label="Auto-format as I type"
                       checked={autoFormat}
                       onCheckedChange={handleAutoFormatToggle}
                     />

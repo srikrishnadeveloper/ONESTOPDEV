@@ -208,7 +208,7 @@ useEffect(() => {
                 
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="position-type">Position Type</Label>
+                    <Label htmlFor="position-type" id="position-type-label">Position Type</Label>
                     <Select 
                       value={positionType} 
                       onValueChange={setPositionType}
@@ -237,9 +237,9 @@ useEffect(() => {
                   {positionType !== "static" && (
                     <>
                       <div className="space-y-2">
-                        <Label htmlFor="top-value">Top: {topValue}px</Label>
+                        <Label htmlFor="top-value" id="top-value-label">Top: {topValue}px</Label>
                         <Slider
-                          id="top-value"
+                          id="top-value" aria-labelledby="top-value-label"
                           min={-200}
                           max={200}
                           step={1}
@@ -249,9 +249,9 @@ useEffect(() => {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="right-value">Right: {rightValue}px</Label>
+                        <Label htmlFor="right-value" id="right-value-label">Right: {rightValue}px</Label>
                         <Slider
-                          id="right-value"
+                          id="right-value" aria-labelledby="right-value-label"
                           min={-200}
                           max={200}
                           step={1}
@@ -261,9 +261,9 @@ useEffect(() => {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="bottom-value">Bottom: {bottomValue}px</Label>
+                        <Label htmlFor="bottom-value" id="bottom-value-label">Bottom: {bottomValue}px</Label>
                         <Slider
-                          id="bottom-value"
+                          id="bottom-value" aria-labelledby="bottom-value-label"
                           min={-200}
                           max={200}
                           step={1}
@@ -273,9 +273,9 @@ useEffect(() => {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="left-value">Left: {leftValue}px</Label>
+                        <Label htmlFor="left-value" id="left-value-label">Left: {leftValue}px</Label>
                         <Slider
-                          id="left-value"
+                          id="left-value" aria-labelledby="left-value-label"
                           min={-200}
                           max={200}
                           step={1}
@@ -285,9 +285,9 @@ useEffect(() => {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="z-index-value">Z-Index: {zIndexValue}</Label>
+                        <Label htmlFor="z-index-value" id="z-index-value-label">Z-Index: {zIndexValue}</Label>
                         <Slider
-                          id="z-index-value"
+                          id="z-index-value" aria-labelledby="z-index-value-label"
                           min={0}
                           max={9999}
                           step={1}
@@ -306,7 +306,7 @@ useEffect(() => {
                   
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="parent-position-type">Parent Position</Label>
+                      <Label htmlFor="parent-position-type" id="parent-position-type-label">Parent Position</Label>
                       <Select 
                         value={parentPositionType} 
                         onValueChange={setParentPositionType}
@@ -324,11 +324,11 @@ useEffect(() => {
                     
                     <div className="flex items-center space-x-2">
                       <Switch
-                        id="overflow-toggle"
+                        id="overflow-toggle" aria-label="Overflow Hidden"
                         checked={overflow}
                         onCheckedChange={setOverflow}
                       />
-                      <Label htmlFor="overflow-toggle">Overflow Hidden</Label>
+                      <Label htmlFor="overflow-toggle" id="overflow-toggle-label">Overflow Hidden</Label>
                     </div>
                   </div>
                 </div>

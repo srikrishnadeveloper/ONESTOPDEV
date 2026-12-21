@@ -133,10 +133,10 @@ useEffect(() => {
               <div className="space-y-8">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="elements">Number of Elements: {numberOfElements}</Label>
+                    <Label htmlFor="elements" id="elements-label">Number of Elements: {numberOfElements}</Label>
                   </div>
-                  <Slider 
-                    id="elements"
+                  <Slider
+                    id="elements" aria-labelledby="elements-label"
                     min={1} 
                     max={10} 
                     step={1} 
@@ -146,7 +146,7 @@ useEffect(() => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="float-direction">Float Direction</Label>
+                  <Label htmlFor="float-direction" id="float-direction-label">Float Direction</Label>
                   <Select value={floatDirection} onValueChange={setFloatDirection}>
                     <SelectTrigger id="float-direction">
                       <SelectValue placeholder="Select float direction" />
@@ -161,10 +161,10 @@ useEffect(() => {
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="container-width">Container Width: {containerWidth}px</Label>
+                    <Label htmlFor="container-width" id="container-width-label">Container Width: {containerWidth}px</Label>
                   </div>
-                  <Slider 
-                    id="container-width"
+                  <Slider
+                    id="container-width" aria-labelledby="container-width-label"
                     min={300} 
                     max={1200} 
                     step={10} 
@@ -175,10 +175,10 @@ useEffect(() => {
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="element-width">Element Width: {elementWidth}px</Label>
+                    <Label htmlFor="element-width" id="element-width-label">Element Width: {elementWidth}px</Label>
                   </div>
-                  <Slider 
-                    id="element-width"
+                  <Slider
+                    id="element-width" aria-labelledby="element-width-label"
                     min={50} 
                     max={300} 
                     step={5} 
@@ -189,10 +189,10 @@ useEffect(() => {
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="margin">Margin: {margin}px</Label>
+                    <Label htmlFor="margin" id="margin-label">Margin: {margin}px</Label>
                   </div>
-                  <Slider 
-                    id="margin"
+                  <Slider
+                    id="margin" aria-labelledby="margin-label"
                     min={0} 
                     max={30} 
                     step={1} 
@@ -203,10 +203,10 @@ useEffect(() => {
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="padding">Container Padding: {padding}px</Label>
+                    <Label htmlFor="padding" id="padding-label">Container Padding: {padding}px</Label>
                   </div>
-                  <Slider 
-                    id="padding"
+                  <Slider
+                    id="padding" aria-labelledby="padding-label"
                     min={0} 
                     max={50} 
                     step={1} 
@@ -217,10 +217,11 @@ useEffect(() => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label htmlFor="clearfix">Clearfix</Label>
+                    <Label htmlFor="clearfix" id="clearfix-label">Clearfix</Label>
                     <p className="text-sm text-muted-foreground">Prevent container collapse</p>
                   </div>
                   <Switch 
+                    aria-label="Clearfix"
                     id="clearfix"
                     checked={clearfix} 
                     onCheckedChange={setClearfix} 

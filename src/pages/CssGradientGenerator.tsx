@@ -248,6 +248,7 @@ useEffect(() => {
                       <span>Linear</span>
                     </div>
                     <Switch 
+                  aria-label="Gradient Type"
                       checked={gradientType === "radial"}
                       onCheckedChange={(checked) => setGradientType(checked ? "radial" : "linear")}
                     />
@@ -260,7 +261,7 @@ useEffect(() => {
 
                 {gradientType === "linear" && (
                   <div className="space-y-2">
-                    <Label htmlFor="direction">Direction</Label>
+                    <Label htmlFor="direction" id="direction-label">Direction</Label>
                     <Select
                       value={direction}
                       onValueChange={setDirection}
@@ -331,10 +332,10 @@ useEffect(() => {
                       </div>
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <Label htmlFor={`stop-${index}`}>Position ({colorStop.stop}%)</Label>
+                          <Label htmlFor={`stop-${index}`} id={`stop-label-${index}`}>Position ({colorStop.stop}%)</Label>
                         </div>
                         <Slider
-                          id={`stop-${index}`}
+                          id={`stop-${index}`} aria-labelledby={`stop-label-${index}`}
                           min={0}
                           max={100}
                           step={1}

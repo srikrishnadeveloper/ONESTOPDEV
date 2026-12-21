@@ -194,11 +194,11 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                   </h2>
                   <div className="flex items-center space-x-2">
                     <Switch 
-                      id="uniform-mode" 
+                      id="uniform-mode" aria-label="Uniform" 
                       checked={uniform} 
                       onCheckedChange={handleUniformToggle}
                     />
-                    <Label htmlFor="uniform-mode" className="text-sm">Uniform</Label>
+                    <Label htmlFor="uniform-mode" id="uniform-mode-label" className="text-sm">Uniform</Label>
                   </div>
                 </div>
 
@@ -208,10 +208,10 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                   <div className="space-y-4">
                     <div>
                       <div className="flex justify-between">
-                        <Label htmlFor="uniform-radius" className="text-sm">All Corners: {uniformValue}px</Label>
+                        <Label htmlFor="uniform-radius" id="uniform-radius-label" className="text-sm">All Corners: {uniformValue}px</Label>
                       </div>
                       <Slider
-                        id="uniform-radius"
+                        id="uniform-radius" aria-labelledby="uniform-radius-label"
                         value={[uniformValue]}
                         onValueChange={handleUniformChange}
                         max={100}
@@ -224,10 +224,10 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                   <div className="space-y-6">
                     <div>
                       <div className="flex justify-between">
-                        <Label htmlFor="top-left" className="text-sm">Top Left: {topLeft}px</Label>
+                        <Label htmlFor="top-left" id="top-left-label" className="text-sm">Top Left: {topLeft}px</Label>
                       </div>
                       <Slider
-                        id="top-left"
+                        id="top-left" aria-labelledby="top-left-label"
                         value={[topLeft]}
                         onValueChange={handleTopLeftChange}
                         max={100}
@@ -238,10 +238,10 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                     
                     <div>
                       <div className="flex justify-between">
-                        <Label htmlFor="top-right" className="text-sm">Top Right: {topRight}px</Label>
+                        <Label htmlFor="top-right" id="top-right-label" className="text-sm">Top Right: {topRight}px</Label>
                       </div>
                       <Slider
-                        id="top-right"
+                        id="top-right" aria-labelledby="top-right-label"
                         value={[topRight]}
                         onValueChange={handleTopRightChange}
                         max={100}
@@ -252,10 +252,10 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                     
                     <div>
                       <div className="flex justify-between">
-                        <Label htmlFor="bottom-left" className="text-sm">Bottom Left: {bottomLeft}px</Label>
+                        <Label htmlFor="bottom-left" id="bottom-left-label" className="text-sm">Bottom Left: {bottomLeft}px</Label>
                       </div>
                       <Slider
-                        id="bottom-left"
+                        id="bottom-left" aria-labelledby="bottom-left-label"
                         value={[bottomLeft]}
                         onValueChange={handleBottomLeftChange}
                         max={100}
@@ -266,10 +266,10 @@ border-bottom-left-radius: ${bottomLeft}px;`;
                     
                     <div>
                       <div className="flex justify-between">
-                        <Label htmlFor="bottom-right" className="text-sm">Bottom Right: {bottomRight}px</Label>
+                        <Label htmlFor="bottom-right" id="bottom-right-label" className="text-sm">Bottom Right: {bottomRight}px</Label>
                       </div>
                       <Slider
-                        id="bottom-right"
+                        id="bottom-right" aria-labelledby="bottom-right-label"
                         value={[bottomRight]}
                         onValueChange={handleBottomRightChange}
                         max={100}

@@ -56,7 +56,7 @@ const XmlFormatter: React.FC = () => {
 
             {input.trim() && (
               analysis.valid ? (
-                <p role="status" className="mt-2 text-sm text-green-600 dark:text-green-400">
+                <p role="status" className="mt-2 text-sm text-green-700 dark:text-green-400">
                   valid — root &lt;{analysis.rootTag}&gt;, {analysis.elementCount} elements, depth {analysis.depth}
                 </p>
               ) : (

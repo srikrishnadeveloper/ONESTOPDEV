@@ -234,9 +234,9 @@ const SvgWaveGenerator = () => {
             <Card>
               <CardContent className="p-6 space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="wave-height">Wave Height ({waveHeight}%)</Label>
+                  <Label htmlFor="wave-height" id="wave-height-label">Wave Height ({waveHeight}%)</Label>
                   <Slider
-                    id="wave-height"
+                    id="wave-height" aria-labelledby="wave-height-label"
                     min={10}
                     max={100}
                     step={1}
@@ -246,9 +246,9 @@ const SvgWaveGenerator = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="wave-intensity">Wave Intensity ({waveIntensity}%)</Label>
+                  <Label htmlFor="wave-intensity" id="wave-intensity-label">Wave Intensity ({waveIntensity}%)</Label>
                   <Slider
-                    id="wave-intensity"
+                    id="wave-intensity" aria-labelledby="wave-intensity-label"
                     min={0}
                     max={100}
                     step={1}
@@ -258,9 +258,9 @@ const SvgWaveGenerator = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="segments">Wave Segments ({segments})</Label>
+                  <Label htmlFor="segments" id="segments-label">Wave Segments ({segments})</Label>
                   <Slider
-                    id="segments"
+                    id="segments" aria-labelledby="segments-label"
                     min={2}
                     max={10}
                     step={1}
@@ -270,7 +270,7 @@ const SvgWaveGenerator = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="primary-color">Primary Color</Label>
+                  <Label htmlFor="primary-color" id="primary-color-label">Primary Color</Label>
                   <div className="flex space-x-2">
                     <div 
                       className="h-10 w-12 rounded-md border border-input"
@@ -293,7 +293,7 @@ const SvgWaveGenerator = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="secondary-color">Secondary Color</Label>
+                  <Label htmlFor="secondary-color" id="secondary-color-label">Secondary Color</Label>
                   <div className="flex space-x-2">
                     <div 
                       className="h-10 w-12 rounded-md border border-input"
@@ -316,7 +316,7 @@ const SvgWaveGenerator = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="wave-direction">Wave Direction</Label>
+                  <Label htmlFor="wave-direction" id="wave-direction-label">Wave Direction</Label>
                   <Select
                     value={waveDirection}
                     onValueChange={setWaveDirection}

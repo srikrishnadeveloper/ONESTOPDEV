@@ -305,7 +305,7 @@ const ImageCompressor = () => {
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <Label htmlFor="quality">Quality: {quality}%</Label>
+                    <Label htmlFor="quality" id="quality-label">Quality: {quality}%</Label>
                     <span className="text-xs text-muted-foreground">
                       Lower = smaller file
                     </span>
@@ -328,7 +328,7 @@ const ImageCompressor = () => {
                 </div>
                 
                 <div>
-                  <Label htmlFor="format" className="mb-2 block">Output Format</Label>
+                  <Label htmlFor="format" id="format-label" className="mb-2 block">Output Format</Label>
                   <Select value={format} onValueChange={setFormat}>
                     <SelectTrigger aria-label="Output format">
                       <SelectValue placeholder="Select format" />

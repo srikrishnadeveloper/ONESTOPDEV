@@ -248,7 +248,7 @@ const GridGenerator = () => {
                   <TabsContent forceMount value="basic" className="space-y-4 pt-4">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="columns">Columns: {columns}</Label>
+                        <Label htmlFor="columns" id="columns-label">Columns: {columns}</Label>
                         <div className="flex items-center gap-1">
                           <Button aria-label="Decrease columns"  
                             variant="outline" 
@@ -281,7 +281,7 @@ const GridGenerator = () => {
                     
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="rows">Rows: {rows}</Label>
+                        <Label htmlFor="rows" id="rows-label">Rows: {rows}</Label>
                         <div className="flex items-center gap-1">
                           <Button aria-label="Decrease rows"  
                             variant="outline" 
@@ -313,7 +313,7 @@ const GridGenerator = () => {
                     </div>
                     
                     <div className="space-y-2">
-                      <Label htmlFor="column-gap">Column Gap: {columnGap}px</Label>
+                      <Label htmlFor="column-gap" id="column-gap-label">Column Gap: {columnGap}px</Label>
                       <Slider 
                         aria-label="Column gap" id="column-gap"
                         value={[columnGap]} 
@@ -325,7 +325,7 @@ const GridGenerator = () => {
                     </div>
                     
                     <div className="space-y-2">
-                      <Label htmlFor="row-gap">Row Gap: {rowGap}px</Label>
+                      <Label htmlFor="row-gap" id="row-gap-label">Row Gap: {rowGap}px</Label>
                       <Slider 
                         aria-label="Row gap" id="row-gap"
                         value={[rowGap]} 
@@ -352,10 +352,11 @@ const GridGenerator = () => {
                       
                       <div className="flex items-center justify-between">
                         <div className="space-y-0.5">
-                          <Label htmlFor="auto-fit">Auto-fit</Label>
+                          <Label htmlFor="auto-fit" id="auto-fit-label">Auto-fit</Label>
                           <p className="text-xs text-muted-foreground">Fit items into available space</p>
                         </div>
                         <Switch 
+                    aria-label="Auto-fit"
                           id="auto-fit" 
                           checked={autoFit} 
                           onCheckedChange={(checked) => {
@@ -367,11 +368,12 @@ const GridGenerator = () => {
                       
                       <div className="flex items-center justify-between">
                         <div className="space-y-0.5">
-                          <Label htmlFor="auto-fill">Auto-fill</Label>
+                          <Label htmlFor="auto-fill" id="auto-fill-label">Auto-fill</Label>
                           <p className="text-xs text-muted-foreground">Fill available space with as many items as possible</p>
                         </div>
+                  aria-label="Auto-fill"
                         <Switch 
-                          id="auto-fill" 
+                          id="auto-fill" aria-label="Auto-fill" 
                           checked={autoFill} 
                           onCheckedChange={(checked) => {
                             setAutoFill(checked);
@@ -382,7 +384,7 @@ const GridGenerator = () => {
                       
                       {(autoFit || autoFill) && (
                         <div className="space-y-2 mt-2">
-                          <Label htmlFor="min-max-width">Min column width</Label>
+                          <Label htmlFor="min-max-width" id="min-max-width-label">Min column width</Label>
                           <Input 
                             id="min-max-width" 
                             value={minMaxWidth} 
@@ -401,9 +403,10 @@ const GridGenerator = () => {
                       
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <Label htmlFor="manual-columns">Custom grid-template-columns</Label>
-                          <Switch 
-                            id="manual-columns" 
+                          <Label htmlFor="manual-columns" id="manual-columns-label">Custom grid-template-columns</Label>
+                          <Switch
+                            id="manual-columns"
+                            aria-label="Custom grid-template-columns"
                             checked={useManualColumns} 
                             onCheckedChange={setUseManualColumns}
                           />
@@ -421,9 +424,10 @@ const GridGenerator = () => {
                       
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <Label htmlFor="manual-rows">Custom grid-template-rows</Label>
-                          <Switch 
-                            id="manual-rows" 
+                          <Label htmlFor="manual-rows" id="manual-rows-label">Custom grid-template-rows</Label>
+                          <Switch
+                            id="manual-rows"
+                            aria-label="Custom grid-template-rows"
                             checked={useManualRows} 
                             onCheckedChange={setUseManualRows}
                           />

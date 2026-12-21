@@ -187,7 +187,7 @@ useEffect(() => {
 
             {/* Preview Text Input */}
             <div className="space-y-2">
-              <Label htmlFor="preview-text">Preview Text</Label>
+              <Label htmlFor="preview-text" id="preview-text-label">Preview Text</Label>
               <Input 
                 id="preview-text"
                 value={previewText}
@@ -219,10 +219,11 @@ useEffect(() => {
                   {/* Horizontal Offset */}
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label>Horizontal Offset</Label>
+                      <Label id={`h-offset-label-${index}`}>Horizontal Offset</Label>
                       <span className="text-sm text-muted-foreground">{shadow.horizontalOffset}px</span>
                     </div>
                     <Slider 
+                      aria-labelledby={`h-offset-label-${index}`}
                       value={[shadow.horizontalOffset]} 
                       min={-50} 
                       max={50} 
@@ -234,10 +235,11 @@ useEffect(() => {
                   {/* Vertical Offset */}
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label>Vertical Offset</Label>
+                      <Label id={`v-offset-label-${index}`}>Vertical Offset</Label>
                       <span className="text-sm text-muted-foreground">{shadow.verticalOffset}px</span>
                     </div>
                     <Slider 
+                      aria-labelledby={`v-offset-label-${index}`}
                       value={[shadow.verticalOffset]} 
                       min={-50} 
                       max={50} 
@@ -249,10 +251,11 @@ useEffect(() => {
                   {/* Blur Radius */}
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label>Blur Radius</Label>
+                      <Label id={`blur-label-${index}`}>Blur Radius</Label>
                       <span className="text-sm text-muted-foreground">{shadow.blurRadius}px</span>
                     </div>
                     <Slider 
+                      aria-labelledby={`blur-label-${index}`}
                       value={[shadow.blurRadius]} 
                       min={0} 
                       max={100} 
@@ -292,10 +295,11 @@ useEffect(() => {
                   {/* Shadow Opacity */}
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label>Shadow Opacity</Label>
+                      <Label id={`opacity-label-${index}`}>Shadow Opacity</Label>
                       <span className="text-sm text-muted-foreground">{shadow.shadowOpacity.toFixed(2)}</span>
                     </div>
                     <Slider 
+                      aria-labelledby={`opacity-label-${index}`}
                       value={[shadow.shadowOpacity * 100]} 
                       min={0} 
                       max={100} 

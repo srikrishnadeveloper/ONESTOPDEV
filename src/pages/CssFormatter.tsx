@@ -251,7 +251,7 @@ const CssFormatter = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-2 pb-4">
                 <div className="flex items-center space-x-2">
                   <Switch
-                    id="minify-mode"
+                    id="minify-mode" aria-label="Minify Mode"
                     checked={isMinifyMode}
                     onCheckedChange={toggleMinifyMode}
                   />

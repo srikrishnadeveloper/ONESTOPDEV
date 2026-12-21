@@ -71,7 +71,7 @@ const ColorBlindSimulator: React.FC = () => {
                     <td className="py-2 pr-4 font-medium">Normal vision</td>
                     {colors.filter(c => c.valid).map((c, i) => (
                       <td key={i} className="py-1 pr-2">
-                        <div className="h-10 w-16 rounded" style={{ backgroundColor: c.hex }} aria-label={`${c.hex} normal`} />
+                        <div className="h-10 w-16 rounded" style={{ backgroundColor: c.hex }} role="img" aria-label={`${c.hex} normal`} />
                       </td>
                     ))}
                   </tr>
@@ -85,7 +85,7 @@ const ColorBlindSimulator: React.FC = () => {
                             <div
                               className="h-10 w-16 rounded border border-black/10"
                               style={{ backgroundColor: sim.hex }}
-                              aria-label={`${c.hex} as ${type}: ${sim.hex}`}
+                              role="img" aria-label={`${c.hex} as ${type}: ${sim.hex}`}
                               title={sim.hex}
                             />
                           </td>
