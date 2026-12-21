@@ -113,7 +113,7 @@ const DeveloperApis = () => {
             <PopoverContent className="w-80">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-medium">Categories</h4>
+                  <h2 className="font-medium">Categories</h2>
                   {selectedCategories.length > 0 && (
                     <Button 
                       variant="ghost" 
@@ -196,7 +196,7 @@ const DeveloperApis = () => {
                         <IconComponent className="h-5 w-5" />
                       </div>
                       <div className="w-full overflow-hidden">
-                        <h3 className="font-medium text-lg truncate">{api.name}</h3>
+                        <h2 className="font-medium text-lg truncate">{api.name}</h2>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {api.tags.map((tag) => (
                             <Badge key={tag} variant="secondary" className="text-xs">
@@ -238,7 +238,7 @@ const DeveloperApis = () => {
           // Empty state
           <div className="flex flex-col items-center justify-center p-12 text-center border rounded-lg">
             <Search className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">No APIs found</h3>
+            <h2 className="text-lg font-medium mb-2">No APIs found</h2>
             <p className="text-muted-foreground mb-4">
               Try adjusting your search or filter criteria.
             </p>

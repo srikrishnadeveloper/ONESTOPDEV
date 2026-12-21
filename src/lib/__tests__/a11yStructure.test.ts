@@ -92,4 +92,19 @@ describe('heading-order structural pins', () => {
     expect(hub).toMatch(/<h2[^>]*>Filter Tools<\/h2>/);
     expect(hub).not.toMatch(/<h4/);
   });
+
+
+  it('developer api cards use h2 directly under the page h1', () => {
+    const page = read('src/pages/DeveloperApis.tsx');
+    expect(page).toMatch(/<h2[^>]*>\{api\.name\}<\/h2>/);
+    expect(page).toMatch(/<h2[^>]*>No APIs found<\/h2>/);
+    expect(page).not.toMatch(/<h[3-6][^>]*>\{api\.name\}<\/h[3-6]>/);
+  });
+
+  it('developer perk cards use h2 and never fade text-bearing cards below contrast', () => {
+    const page = read('src/pages/DevPerks.tsx');
+    expect(page).toMatch(/<h2[^>]*>\{perk\.name\}<\/h2>/);
+    expect(page).toMatch(/<h2[^>]*>No perks found<\/h2>/);
+    expect(page).not.toMatch(/perk\.comingSoon \? "opacity-75"/);
+  });
 });

@@ -18,7 +18,7 @@ const Login = () => {
       <div className="container max-w-md mx-auto px-4 py-16">
         <Card className="shadow-lg">
           <CardHeader className="space-y-1 text-center">
-            <h1 className="text-2xl font-bold font-semibold leading-none tracking-tight">Welcome to OneStopDev</h1>
+            <h1 className="text-2xl font-semibold leading-none tracking-tight">Welcome to OneStopDev</h1>
             <CardDescription>
               Sign in to access your account
             </CardDescription>

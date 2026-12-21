@@ -122,7 +122,7 @@ const DevPerks = () => {
                 <PopoverContent className="w-72 p-4" align="end">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-medium">Filter Perks</h3>
+                      <h2 className="font-medium">Filter Perks</h2>
                       {selectedTags.length > 0 && <Button variant="ghost" size="sm" onClick={clearFilters} className="text-sm text-muted-foreground hover:text-foreground">
                           Clear all
                         </Button>}
@@ -164,7 +164,7 @@ const DevPerks = () => {
             {filteredPerks.map(perk => <PerkCard key={perk.id} perk={perk} onClick={() => handlePerkClick(perk)} />)}
           </div> : <div className="text-center py-16">
             <AlertCircle className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">No perks found</h3>
+            <h2 className="text-lg font-medium mb-2">No perks found</h2>
             <p className="text-muted-foreground mb-6">
               Try adjusting your search or filter criteria
             </p>
@@ -183,7 +183,7 @@ const PerkCard = ({
   onClick: () => void;
 }) => {
   const IconComponent = lucideIconMap[perk.icon] as LucideIcon;
-  return <Card className={cn("h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg", perk.comingSoon ? "opacity-75" : "cursor-pointer")}>
+  return <Card className={cn("h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg", perk.comingSoon ? "border-dashed bg-muted/30" : "cursor-pointer")}>
       <CardContent className="p-6 flex flex-col h-full">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-start gap-3">
@@ -192,7 +192,7 @@ const PerkCard = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-medium text-sm py-0 mx-0 my-[8px]">{perk.name}</h3>
+                <h2 className="font-medium text-sm py-0 mx-0 my-[8px]">{perk.name}</h2>
                 {perk.isVerified}
                 {perk.isNew && <Badge variant="default" className="text-xs">New</Badge>}
               </div>
