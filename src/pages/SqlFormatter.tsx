@@ -32,7 +32,7 @@ const SqlFormatter: React.FC = () => {
         <h1 className="mb-2 mt-4 text-2xl font-bold">SQL Formatter</h1>
         <p className="mb-6 text-muted-foreground">
           Beautify SQL with the sql-formatter library — multi-dialect, uppercase keywords, standard indentation.
-          Invalid SQL surfaces parse errors honestly rather than producing garbage output.
+          Formatting is best-effort, not SQL validation: parse errors are shown when detected, but malformed text can still be rearranged.
         </p>
 
         <Card>

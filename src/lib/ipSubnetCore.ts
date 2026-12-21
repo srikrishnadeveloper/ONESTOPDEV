@@ -3,15 +3,16 @@
 
 export interface SubnetInfo {
   network: string;
-  broadcast: string;
+  broadcast: string | null; // null on RFC 3021 /31 point-to-point links
   firstHost: string;
   lastHost: string;
-  hostCount: number;        // usable hosts — can be 0 for /31, 1 for /32
+  hostCount: number;        // usable hosts under the displayed RFC-aware semantics
   totalAddresses: number;
   netmask: string;
   wildcard: string;
   prefixLength: number;
-  isPrivate: boolean;
+  isPrivate: boolean; // RFC 1918 private ranges only — loopback/link-local are separate scopes
+  scope: string;
   ipClass: string;
   note?: string;
 }
@@ -76,16 +77,25 @@ export function calculateSubnet(input: string): SubnetInfo | { error: string } {
   const isPrivate =
     firstOctet === 10 ||
     (firstOctet === 172 && secondOctet >= 16 && secondOctet <= 31) ||
-    (firstOctet === 192 && secondOctet === 168) ||
-    (firstOctet === 169 && secondOctet === 254) || // link-local
-    firstOctet === 127; // loopback
+    (firstOctet === 192 && secondOctet === 168);
+  const scope = isPrivate
+    ? "private (RFC 1918)"
+    : firstOctet === 169 && secondOctet === 254
+      ? "link-local (RFC 3927)"
+      : firstOctet === 127
+        ? "loopback (RFC 1122)"
+        : firstOctet >= 224 && firstOctet < 240
+          ? "multicast"
+          : firstOctet >= 240
+            ? "reserved"
+            : "public or otherwise unreserved";
 
   const ipClass =
     firstOctet < 128 ? "A" : firstOctet < 192 ? "B" : firstOctet < 224 ? "C" : firstOctet < 240 ? "D (multicast)" : "E (reserved)";
 
   return {
     network: intToIp(network),
-    broadcast: intToIp(broadcast),
+    broadcast: prefix === 31 ? null : intToIp(broadcast),
     firstHost,
     lastHost,
     hostCount,
@@ -94,6 +104,7 @@ export function calculateSubnet(input: string): SubnetInfo | { error: string } {
     wildcard: intToIp(~mask >>> 0),
     prefixLength: prefix,
     isPrivate,
+    scope,
     ipClass,
     ...(note ? { note } : {}),
   };

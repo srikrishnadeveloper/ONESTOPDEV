@@ -21,6 +21,17 @@ export function evaluateJsonPath(jsonText: string, pathExpression: string): Json
   } catch (e) {
     return { jsonError: `Document is not valid JSON: ${(e as Error).message}` };
   }
+  const rootOnly = pathExpression.trim() === "$";
+  if (rootOnly) {
+    // jsonpath-plus drops falsy scalar roots (null/false/0/""), but `$` is a
+    // valid root match for every JSON document, scalar or otherwise.
+    return { matches: [{ path: "$", value: json }], matchCount: 1 };
+  }
+  if (json === null || typeof json !== "object") {
+    // A scalar root has no object members or array items to descend into.
+    return { matches: [], matchCount: 0 };
+  }
+
   let result;
   try {
     result = JSONPath({
@@ -32,7 +43,7 @@ export function evaluateJsonPath(jsonText: string, pathExpression: string): Json
   } catch (e) {
     return { error: `Invalid JSONPath expression: ${(e as Error).message.split("\n")[0]}` };
   }
-  const items = (result as { path: string; value: unknown }[]);
+  const items = Array.isArray(result) ? (result as { path: string; value: unknown }[]) : [];
   const truncated = items.length > MAX_MATCHES;
   const shown = truncated ? items.slice(0, MAX_MATCHES) : items;
   return {

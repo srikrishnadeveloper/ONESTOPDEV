@@ -537,7 +537,7 @@ export const webTools: WebTool[] = [
   {
     id: "tool-69",
     name: "SQL Formatter",
-    description: "Multi-dialect SQL beautifier over the sql-formatter library — honest parse errors, idempotent output",
+    description: "Multi-dialect SQL beautifier over the sql-formatter library — best-effort formatting with parse-error disclosure",
     tags: ["sql", "formatter", "database", "postgres", "mysql"],
     slug: "sql-formatter",
     icon: "Database",
@@ -582,7 +582,7 @@ export const webTools: WebTool[] = [
   {
     id: "tool-74",
     name: "Punycode / IDN Converter",
-    description: "RFC 3492 internationalized domain conversion — per-label breakdown, round-trip verification",
+    description: "RFC 3492 internationalized domain conversion with structural DNS checks — per-label breakdown, round-trip verification",
     tags: ["punycode", "idn", "domain", "unicode", "dns"],
     slug: "punycode-converter",
     icon: "Languages",

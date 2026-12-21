@@ -10,14 +10,22 @@ const PunycodeConverter: React.FC = () => {
   const [input, setInput] = useState("münchen.de");
   const ascii = useMemo(() => toAscii(input), [input]);
   const unicode = useMemo(() => toUnicode(input), [input]);
-  // show whichever direction is meaningful: if input contains xn-- or pure ascii, show unicode conversion
-  const showAscii = !/^([a-z0-9-]+\.)*[a-z0-9-]+$/.test(input.trim().toLowerCase()) || !input.includes("xn--");
+  const looksPunycode = /(?:^|\.)xn--/i.test(input.trim());
 
   const relatedTools = webTools.filter((t) =>
     ["url-parser", "url-encoder-decoder", "unicode-normalization-inspector"].includes(t.slug)
   );
 
-  const active = input.includes("xn--") ? unicode : ascii;
+  const active = looksPunycode ? unicode : ascii;
+  const roundTrip = useMemo(() => {
+    if (!active.output || !active.labels) return null;
+    const reverse = looksPunycode ? toAscii(active.output) : toUnicode(active.output);
+    const source = active.labels.map((label) => label.input).join(".");
+    return {
+      output: reverse.output,
+      ok: Boolean(reverse.output && reverse.output.toLowerCase() === source.toLowerCase()),
+    };
+  }, [active, looksPunycode]);
 
   return (
     <MainLayout>
@@ -26,7 +34,8 @@ const PunycodeConverter: React.FC = () => {
         <h1 className="mb-2 mt-4 text-2xl font-bold">Punycode / IDN Converter</h1>
         <p className="mb-6 text-muted-foreground">
           Convert internationalized domain names to their ASCII-compatible encoding (xn-- prefix)
-          and back, using the RFC 3492 reference implementation. Per-label breakdown included.
+          and back, using RFC 3492 conversion with structural DNS checks. Per-label breakdown and
+          round-trip verification included; this is not a full registry or IDNA policy validator.
         </p>
 
         <Card>
@@ -54,7 +63,7 @@ const PunycodeConverter: React.FC = () => {
             )}
             {active.output && (
               <div className="mt-4" data-testid="puny-output">
-                <p className="text-sm font-medium">{input.includes("xn--") ? "Unicode form" : "ASCII (punycode) form"}</p>
+                <p className="text-sm font-medium">{looksPunycode ? "Unicode form" : "ASCII (punycode) form"}</p>
                 <p className="mt-1 rounded-md border bg-muted/40 px-3 py-2 font-mono text-sm" data-testid="puny-result">
                   {active.output}
                 </p>
@@ -78,9 +87,10 @@ const PunycodeConverter: React.FC = () => {
                 )}
               </div>
             )}
-            {showAscii && unicode.output && unicode.output !== input && (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Round-trip check: {unicode.output}
+            {roundTrip && (
+              <p className={`mt-2 text-sm ${roundTrip.ok ? "text-muted-foreground" : "text-amber-700 dark:text-amber-400"}`} data-testid="puny-roundtrip">
+                Round-trip check: {roundTrip.ok ? "verified" : "not verified"}
+                {roundTrip.output ? ` — ${roundTrip.output}` : ""}
               </p>
             )}
           </CardContent>

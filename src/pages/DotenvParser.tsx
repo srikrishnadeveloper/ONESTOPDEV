@@ -27,7 +27,7 @@ const DotenvParser: React.FC = () => {
         <ToolNavigation currentToolSlug="dotenv-parser" />
         <h1 className="mb-2 mt-4 text-2xl font-bold">.env Parser</h1>
         <p className="mb-6 text-muted-foreground">
-          Parse and lint dotenv files with exact reference-library semantics (v17): quoting rules,
+          Parse and lint dotenv files with dotenv reference semantics (v18 default parser): quoting rules,
           escapes, colon syntax, multiline values. Diagnostics the library won't give you:
           duplicate keys, dropped bare keys, silently-discarded invalid lines.
         </p>

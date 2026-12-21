@@ -16,7 +16,7 @@ const IpSubnetCalculator: React.FC = () => {
 
   const rows = "error" in result ? [] : ([
     ["Network address", result.network],
-    ["Broadcast address", result.broadcast],
+    ["Broadcast address", result.broadcast ?? "not applicable on /31"],
     ["First usable host", result.firstHost],
     ["Last usable host", result.lastHost],
     ["Usable hosts", result.hostCount.toLocaleString()],
@@ -24,7 +24,7 @@ const IpSubnetCalculator: React.FC = () => {
     ["Netmask", result.netmask],
     ["Wildcard mask", result.wildcard],
     ["Address class", result.ipClass],
-    ["Private range", result.isPrivate ? "yes" : "no"],
+    ["Address scope", result.scope],
   ] as const);
 
   return (

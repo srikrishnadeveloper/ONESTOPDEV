@@ -65,7 +65,10 @@ export function parseDotenv(input: string): DotenvParse {
   let match: RegExpExecArray | null;
   while ((match = LINE.exec(src)) != null) {
     const key = match[1];
-    let value = match[2] || "";
+    // Match the reference exactly: trim whitespace outside the value before
+    // quote detection, then strip matching quotes without trimming whitespace
+    // that belongs inside them.
+    let value = (match[2] || "").trim();
     let quoted: EnvEntry["quoted"] = "none";
     if (value.length > 0) {
       const firstChar = value[0];
@@ -81,7 +84,6 @@ export function parseDotenv(input: string): DotenvParse {
         value = value.slice(1, -1);
       }
     }
-    value = value.trim();
     const line = lineOf(match.index + match[0].indexOf(key));
     if (seen.has(key)) {
       duplicates.add(key);

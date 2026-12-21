@@ -37,6 +37,15 @@ describe("calculateSubnet — published reference cases", () => {
     if ("error" in r) throw new Error(r.error);
     expect(r.isPrivate).toBe(false);
   });
+  it("link-local and loopback are not mislabeled as RFC 1918 private", () => {
+    const linkLocal = calculateSubnet("169.254.1.1/16");
+    const loopback = calculateSubnet("127.0.0.1/8");
+    if ("error" in linkLocal || "error" in loopback) throw new Error("unexpected parse failure");
+    expect(linkLocal.isPrivate).toBe(false);
+    expect(linkLocal.scope).toMatch(/link-local/);
+    expect(loopback.isPrivate).toBe(false);
+    expect(loopback.scope).toMatch(/loopback/);
+  });
   it("/30 — four addresses, two usable", () => {
     const r = calculateSubnet("192.168.1.5/30");
     if ("error" in r) throw new Error(r.error);
@@ -44,10 +53,13 @@ describe("calculateSubnet — published reference cases", () => {
     expect(r.hostCount).toBe(2);
     expect(r.network).toBe("192.168.1.4");
   });
-  it("/31 point-to-point — RFC 3021 honesty note", () => {
+  it("/31 point-to-point — RFC 3021 honesty note and no broadcast fiction", () => {
     const r = calculateSubnet("10.0.0.0/31");
     if ("error" in r) throw new Error(r.error);
     expect(r.hostCount).toBe(2);
+    expect(r.broadcast).toBeNull();
+    expect(r.firstHost).toBe("10.0.0.0");
+    expect(r.lastHost).toBe("10.0.0.1");
     expect(r.note).toMatch(/RFC 3021/);
   });
   it("/32 single host — network equals broadcast", () => {

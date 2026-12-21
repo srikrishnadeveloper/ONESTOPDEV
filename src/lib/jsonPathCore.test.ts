@@ -60,6 +60,17 @@ describe("honesty boundaries", () => {
     expect(r.error).toBeUndefined();
     expect(r.matchCount).toBe(0);
   });
+  it("scalar JSON documents do not crash: $ is the root match even when falsy", () => {
+    for (const [source, value] of [["null", null], ["false", false], ["0", 0], ['""', ""]] as const) {
+      const root = evaluateJsonPath(source, "$");
+      expect(root.error).toBeUndefined();
+      expect(root.matchCount).toBe(1);
+      expect(root.matches![0]).toEqual({ path: "$", value });
+      const descendant = evaluateJsonPath(source, "$.x");
+      expect(descendant.error).toBeUndefined();
+      expect(descendant.matchCount).toBe(0);
+    }
+  });
   it("constructor-chain escape blocked even though filters work", () => {
     // safe-eval mode: filters/scripts enabled, constructor access blocked
     const r = evaluateJsonPath('{"a":1}', "$..[?(@.constructor.constructor('return 1')())]");

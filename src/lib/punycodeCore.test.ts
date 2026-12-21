@@ -41,7 +41,29 @@ describe("honest input handling", () => {
     expect(toAscii("  ").error).toMatch(/Enter a domain/);
   });
   it("malformed punycode errors rather than garbage", () => {
-    const r = toUnicode("xn--!!!.de");
-    expect(typeof r.error === "string" || typeof r.output === "string").toBe(true);
+    expect(toUnicode("xn--!!!.de").error).toMatch(/letters, digits, and interior hyphens/);
+  });
+  it("rejects malformed punycode that would decode to control characters", () => {
+    expect(toUnicode("xn--a.de").error).toMatch(/control-character/);
+    expect(toUnicode("xn--.de").error).toBeTruthy();
+  });
+  it("rejects spaces and empty labels rather than encoding them into fake domains", () => {
+    expect(toAscii("mün chen.de").error).toMatch(/whitespace/);
+    expect(toAscii("münchen..de").error).toMatch(/empty/);
+  });
+  it("rejects invalid DNS label edges and overlong labels", () => {
+    expect(toAscii("-bad.de").error).toMatch(/interior hyphens/);
+    expect(toAscii("bad-.de").error).toMatch(/interior hyphens/);
+    expect(toAscii(`${"a".repeat(64)}.de`).error).toMatch(/63-character/);
+  });
+  it("rejects unpaired UTF-16 surrogates instead of encoding invalid Unicode", () => {
+    expect(toAscii("\ud800.de").error).toMatch(/surrogate/);
+    expect(toAscii("a\udfff.de").error).toMatch(/surrogate/);
+    expect(toAscii("😀.de").error).toBeUndefined();
+  });
+  it("normalizes Unicode dot separators for correct per-label conversion", () => {
+    const r = toAscii("www。日本語。jp");
+    expect(r.output).toBe("www.xn--wgv71a119e.jp");
+    expect(r.labels!.map((label) => label.input)).toEqual(["www", "日本語", "jp"]);
   });
 });
