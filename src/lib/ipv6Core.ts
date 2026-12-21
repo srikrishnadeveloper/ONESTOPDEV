@@ -16,8 +16,9 @@ export interface Ipv6Info {
 export function analyzeIpv6(input: string): Ipv6Info {
   const trimmed = input.trim();
   if (!trimmed) return { error: "Enter an IPv6 address (e.g. 2001:db8::1)" };
-  // Zone ids (fe80::1%eth0) parse in some libraries but are not part of the
-  // address itself — ipaddr.js rejects them, which is the correct strictness.
+  // Zone ids (fe80::1%eth0) are RFC 6874 link-local scoping notation — not
+  // part of the 128-bit address, but valid input. ipaddr.js accepts and
+  // preserves them through canonicalization (verified, pinned in tests).
   if (!ipaddr.IPv6.isValid(trimmed)) {
     return { error: "Not a valid IPv6 address. IPv4 addresses and hostnames are out of scope for this tool." };
   }

@@ -62,3 +62,13 @@ describe("analyzeIpv6", () => {
     expect(analyzeIpv6("").error).toBeTruthy();
   });
 });
+
+describe("RFC 6874 zone ids", () => {
+  it("link-local zone ids parse and survive canonicalization", () => {
+    const r = analyzeIpv6("fe80::1%eth0");
+    expect(r.error).toBeUndefined();
+    expect(r.canonical).toBe("fe80::1%eth0");
+    expect(r.expanded).toBe("fe80:0:0:0:0:0:0:1%eth0");
+    expect(r.range).toBe("linkLocal");
+  });
+});

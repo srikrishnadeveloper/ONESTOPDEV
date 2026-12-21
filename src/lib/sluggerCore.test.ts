@@ -74,3 +74,31 @@ describe("setext headings — GitHub renders these too", () => {
     expect(r.entries!.map((e) => e.slug)).toEqual(["intro", "intro-1"]);
   });
 });
+
+describe("fidelity escapes — fenced code and indentation", () => {
+  it("headings inside fenced code blocks are not headings on GitHub", () => {
+    const r = slugifyMarkdownHeadings("# real\n\n```\n# not a heading\n## also code\n```\n\n## real too");
+    const headings = r.entries!.map((e) => e.heading);
+    expect(headings).toEqual(["real", "real too"]);
+  });
+
+  it("tilde fences are code too, and fences must match character", () => {
+    const r = slugifyMarkdownHeadings("~~~\n# hidden\n~~~\n# visible");
+    expect(r.entries!.map((e) => e.heading)).toEqual(["visible"]);
+  });
+
+  it("up to 3 leading spaces is still a heading (CommonMark)", () => {
+    const r = slugifyMarkdownHeadings("  ## indented two\n   # three spaces");
+    expect(r.entries!.length).toBe(2);
+  });
+
+  it("four leading spaces is an indented code block, not a heading", () => {
+    const r = slugifyMarkdownHeadings("# top\n\n    # code not heading");
+    expect(r.entries!.map((e) => e.heading)).toEqual(["top"]);
+  });
+
+  it("setext underline inside fence does not promote", () => {
+    const r = slugifyMarkdownHeadings("```\nsome text\n---\n```\n# real");
+    expect(r.entries!.map((e) => e.heading)).toEqual(["real"]);
+  });
+});
