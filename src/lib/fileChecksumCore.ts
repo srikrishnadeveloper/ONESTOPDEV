@@ -1,7 +1,6 @@
 // File checksum computation and verification — honest about algorithm tradeoffs.
-// Uses the browser's crypto.subtle (SHA family) — streaming is not available in
-// subtle, so large files are read in chunks through a progressive manual digest
-// only for SHA-256 via chunked buffering; we honestly cap and report file size.
+// Uses the browser's crypto.subtle (SHA family). WebCrypto does not expose an
+// incremental streaming digest, so the practical size ceiling is browser memory.
 
 export type HashAlgorithm = "SHA-1" | "SHA-256" | "SHA-384" | "SHA-512";
 

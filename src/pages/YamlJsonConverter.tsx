@@ -36,7 +36,8 @@ const YamlJsonConverter: React.FC = () => {
         <h1 className="mb-2 mt-4 text-2xl font-bold">YAML ↔ JSON Converter</h1>
         <p className="mb-6 text-muted-foreground">
           Convert between YAML and JSON with the battle-tested js-yaml parser. Multi-document YAML
-          is reported, never silently merged. Parse errors carry exact line and column.
+          is reported, never silently merged. Parse errors carry exact line and column. YAML 1.2
+          semantics apply: unquoted <code>yes</code>/<code>no</code> remain strings, while <code>true</code>/<code>false</code> are booleans.
         </p>
 
         <Card>

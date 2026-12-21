@@ -1,4 +1,8 @@
 // CSS :nth-child(an+b) parsing and matching — spec: https://www.w3.org/TR/selectors-4/#the-nth-child-pseudo-class
+// Parsing is delegated to css-tree because nth is a real CSS grammar whose
+// whitespace/sign tokenization is easy to get subtly wrong by hand.
+
+import parseSelector from "css-tree/selector-parser";
 
 export interface NthExpr {
   a: number;
@@ -6,22 +10,42 @@ export interface NthExpr {
 }
 
 export function parseNth(input: string): NthExpr {
-  const raw = input.trim().toLowerCase().replace(/\s+/g, "");
-  if (raw === "even") return { a: 2, b: 0 };
-  if (raw === "odd") return { a: 2, b: 1 };
-  // integer only: "3", "-2"
-  if (/^[+-]?\d+$/.test(raw)) return { a: 0, b: parseInt(raw, 10) };
-  // an+b forms — the n must be present; coefficient optional (n, -n, 2n, +3n, -2n+4, n-1)
-  const m = /^([+-]?\d*)n(?:([+-]\d+))?$/.exec(raw);
-  if (!m) {
-    throw new Error(`Invalid nth expression: "${input}". Use forms like 3, odd, even, n, 2n+1, -n+3.`);
+  const invalid = () => new Error(`Invalid nth expression: "${input}". Use forms like 3, odd, even, n, 2n+1, -n+3.`);
+  const raw = input.trim();
+  if (!raw) throw invalid();
+  try {
+    const list = parseSelector(`:nth-child(${raw})`);
+    if (list.type !== "SelectorList") throw invalid();
+    const selectors = list.children.toArray();
+    if (selectors.length !== 1 || selectors[0].type !== "Selector") throw invalid();
+    const parts = selectors[0].children.toArray();
+    if (parts.length !== 1) throw invalid();
+    const pseudo = parts[0];
+    if (!pseudo || pseudo.type !== "PseudoClassSelector" || pseudo.name.toLowerCase() !== "nth-child") throw invalid();
+    const pseudoChildren = pseudo.children?.toArray() ?? [];
+    if (pseudoChildren.length !== 1) throw invalid();
+    const nthNode = pseudoChildren[0];
+    if (!nthNode || nthNode.type !== "Nth") throw invalid();
+    if (nthNode.selector) {
+      throw new Error("The Selectors Level 4 `of selector` form is valid CSS but is not supported by this visual child-index tester.");
+    }
+    const nth = nthNode.nth;
+    if (nth.type === "Identifier") {
+      const name = nth.name.toLowerCase();
+      if (name === "even") return { a: 2, b: 0 };
+      if (name === "odd") return { a: 2, b: 1 };
+      throw invalid();
+    }
+    const a = nth.a === null ? 0 : parseInt(nth.a, 10);
+    const b = nth.b === null ? 0 : parseInt(nth.b, 10);
+    if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b)) {
+      throw new Error("nth coefficients are too large for exact integer matching.");
+    }
+    return { a, b };
+  } catch (e) {
+    if (e instanceof Error && (e.message.startsWith("Invalid nth expression") || e.message.includes("not supported") || e.message.includes("too large"))) throw e;
+    throw invalid();
   }
-  let a: number;
-  if (m[1] === "" || m[1] === "+") a = 1;
-  else if (m[1] === "-") a = -1;
-  else a = parseInt(m[1], 10);
-  const b = m[2] ? parseInt(m[2], 10) : 0;
-  return { a, b };
 }
 
 // Is the 1-based index selected by the expression? Elements match when

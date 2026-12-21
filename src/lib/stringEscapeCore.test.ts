@@ -33,6 +33,7 @@ describe("unescapeString — malformed input rejected, never guessed", () => {
     ["empty-brace", "\\u{}"],
     ["over-max", "\\u{110000}"],
     ["short-x", "\\x4"],
+    ["digit-after-null", "\\01"],
   ])("rejects %s", (_label, input) => {
     expect(() => unescapeString(input)).toThrow();
   });
@@ -86,5 +87,12 @@ describe("toStringLiteral", () => {
     // verify with JSON.parse for double-quoted — a real parser, not ourselves
     const literal = toStringLiteral("line\nbreak é 😀");
     expect(JSON.parse(literal)).toBe("line\nbreak é 😀");
+  });
+  it("template literals escape interpolation and backticks losslessly", () => {
+    const input = "price ${notCode} and `tick`";
+    const literal = toStringLiteral(input, "`");
+    expect(literal).toBe("`price \\${notCode} and \\`tick\\``");
+    expect(eval(literal)).toBe(input); // static test literal only: verifies real JS semantics
+    expect(unescapeString(escapeString(input, "`"))).toBe(input);
   });
 });

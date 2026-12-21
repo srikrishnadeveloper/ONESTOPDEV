@@ -44,7 +44,8 @@ const FileChecksumVerifier: React.FC = () => {
         <h1 className="mb-2 mt-4 text-2xl font-bold">File Checksum Verifier</h1>
         <p className="mb-6 text-muted-foreground">
           Hash files locally in your browser — nothing uploads. Paste the published checksum to verify
-          a download. {ALGORITHM_INFO[algorithm].note}
+          a download. {ALGORITHM_INFO[algorithm].note} Browser memory is the practical large-file limit
+          because WebCrypto hashes the whole file at once.
         </p>
 
         <Card>

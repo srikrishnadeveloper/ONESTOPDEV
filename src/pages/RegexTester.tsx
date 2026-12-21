@@ -111,7 +111,7 @@ const RegexTester = () => {
                       value={pattern}
                       onChange={(e) => setPattern(e.target.value)}
                       placeholder="Enter regex pattern"
-                      className="pl-6 pr-6 py-2 w-full rounded-md border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                      className="pl-6 pr-6 py-2 w-full rounded-md border bg-background text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                     />
                     <span className="absolute right-12 top-2 text-muted-foreground">/</span>
                     <input
@@ -119,7 +119,7 @@ const RegexTester = () => {
                       aria-label="Regex flags"
                       value={flags}
                       onChange={(e) => setFlags(e.target.value)}
-                      className="absolute right-0 top-0 w-10 h-full rounded-r-md border-l border-y focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-center"
+                      className="absolute right-0 top-0 w-10 h-full rounded-r-md border-l border-y bg-background text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-center"
                       maxLength={5}
                     />
                   </div>
@@ -149,7 +149,7 @@ const RegexTester = () => {
                 id="testString"
                 value={testString}
                 onChange={(e) => setTestString(e.target.value)}
-                className="w-full h-32 p-3 rounded-md border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="w-full h-32 p-3 rounded-md border bg-background text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 placeholder="Enter text to test against your regex pattern"
               />
             </div>

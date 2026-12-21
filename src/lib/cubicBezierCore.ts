@@ -8,16 +8,29 @@ export interface Bezier {
   x2: number; y2: number;
 }
 
+const CSS_NUMBER_RE = /^[+-]?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?$/;
+
 export function parseBezier(input: string): Bezier {
-  const m = /^\s*(?:cubic-bezier\s*\()?(-?[\d.]+)[,\s]+(-?[\d.]+)[,\s]+(-?[\d.]+)[,\s]+(-?[\d.]+)\s*\)?\s*$/.exec(input.trim());
-  if (!m) {
-    throw new Error(`"${input}" is not a valid cubic-bezier — expected four numbers like 0.25, 0.1, 0.25, 1.`);
+  const invalid = () => new Error(`"${input}" is not a valid cubic-bezier — expected four numbers like 0.25, 0.1, 0.25, 1.`);
+  let body = input.trim();
+  if (/^cubic-bezier\s*\(/i.test(body)) {
+    const wrapped = /^cubic-bezier\s*\((.*)\)\s*$/is.exec(body);
+    if (!wrapped) throw invalid();
+    body = wrapped[1].trim();
+  } else if (/[()]/.test(body)) {
+    throw invalid();
   }
-  const [x1, y1, x2, y2] = m.slice(1).map(Number);
+  const parts = body.split(/[\s,]+/).filter(Boolean);
+  if (parts.length !== 4 || parts.some(part => !CSS_NUMBER_RE.test(part))) throw invalid();
+  const [x1, y1, x2, y2] = parts.map(Number);
   if ([x1, x2].some(v => v < 0 || v > 1)) {
     throw new Error("x values must be between 0 and 1 in CSS cubic-bezier (y values may overshoot freely).");
   }
   return { x1, y1, x2, y2 };
+}
+
+export function formatBezier(b: Bezier): string {
+  return [b.x1, b.y1, b.x2, b.y2].map(String).join(", ");
 }
 
 function sample(b: Bezier, t: number): { x: number; y: number } {

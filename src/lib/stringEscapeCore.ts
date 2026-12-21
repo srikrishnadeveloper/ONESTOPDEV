@@ -9,10 +9,13 @@ const CONTROL_ESCAPES: Record<number, string> = {
 // literal reproduces the input exactly. escapeUnicode additionally escapes non-ASCII.
 export function escapeString(input: string, quote: '"' | "'" | "`" = '"', escapeUnicode = false): string {
   let out = "";
-  for (const ch of input) {
+  const chars = [...input];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
     const cp = ch.codePointAt(0)!;
     if (ch === "\\") { out += "\\\\"; continue; }
     if (ch === quote) { out += "\\" + ch; continue; }
+    if (quote === "`" && ch === "$" && chars[i + 1] === "{") { out += "\\$"; continue; }
     if (cp in CONTROL_ESCAPES) { out += CONTROL_ESCAPES[cp]; continue; }
     if (cp < 0x20 || cp === 0x7f) {
       out += "\\u" + cp.toString(16).padStart(4, "0");
@@ -48,9 +51,12 @@ export function unescapeString(input: string): string {
     }
     const esc = input[i + 1];
     const simple: Record<string, string> = {
-      "\\": "\\", '"': '"', "'": "'", "`": "`", "/": "/",
+      "\\": "\\", '"': '"', "'": "'", "`": "`", "/": "/", "$": "$",
       b: "\b", t: "\t", n: "\n", f: "\f", r: "\r", v: "\v", "0": "\0",
     };
+    if (esc === "0" && /[0-9]/.test(input[i + 2] ?? "")) {
+      throw new Error("Invalid \\0 escape — a null escape may not be followed by another digit in modern JS/JSON strings.");
+    }
     if (esc in simple) { out += simple[esc]; i += 2; continue; }
     if (esc === "u") {
       // \u{...} ES2015 form

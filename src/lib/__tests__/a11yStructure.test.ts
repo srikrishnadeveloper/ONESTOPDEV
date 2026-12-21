@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contrastRatio, parseHexColor } from '../contrastCore';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (p: string) => readFileSync(join(here, '../../..', p), 'utf8');
@@ -36,6 +37,24 @@ describe('accessibility structural pins', () => {
   it('reduced-motion protection present', () => {
     const css = read('src/index.css');
     expect(css).toMatch(/prefers-reduced-motion/);
+  });
+
+  it('button-generator default primary contrast meets WCAG AA', () => {
+    const page = read('src/pages/ButtonGenerator.tsx');
+    const match = /backgroundColor, setBackgroundColor\] = useState\("#([0-9a-fA-F]{6})"\)/.exec(page);
+    expect(match).toBeTruthy();
+    const ratio = contrastRatio(parseHexColor(match![1]), parseHexColor('ffffff'));
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('regex-tester raw inputs pin theme backgrounds in dark mode', () => {
+    const page = read('src/pages/RegexTester.tsx');
+    for (const id of ['pattern', 'testString']) {
+      const input = new RegExp(`id="${id}"[\\s\\S]*?className="([^"]+)"`).exec(page);
+      expect(input?.[1]).toContain('bg-background');
+      expect(input?.[1]).toContain('text-foreground');
+    }
+    expect(page).toMatch(/aria-label="Regex flags"[\s\S]{0,500}bg-background/);
   });
 
   it('error boundary mounted at the app root', () => {

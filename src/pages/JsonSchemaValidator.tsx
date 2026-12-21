@@ -34,7 +34,7 @@ const JsonSchemaValidator: React.FC = () => {
         <h1 className="mb-2 mt-4 text-2xl font-bold">JSON Schema Validator</h1>
         <p className="mb-6 text-muted-foreground">
           Validate JSON data against a JSON Schema using ajv — the reference implementation.
-          Every violation is reported with its exact document path.
+          Draft-07, 2019-09, and 2020-12 are supported; every violation is reported with its exact document path.
         </p>
 
         <Card>

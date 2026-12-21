@@ -17,7 +17,7 @@ const ButtonGenerator = () => {
   // Button customization states
   const [buttonText, setButtonText] = useState("Click me");
   const [fontSize, setFontSize] = useState(16);
-  const [backgroundColor, setBackgroundColor] = useState("#3b82f6");
+  const [backgroundColor, setBackgroundColor] = useState("#2563eb");
   const [textColor, setTextColor] = useState("#ffffff");
   const [borderRadius, setBorderRadius] = useState(4);
   const [paddingX, setPaddingX] = useState(16);

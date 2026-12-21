@@ -22,12 +22,15 @@ describe("parseNth", () => {
     expect(parseNth(input)).toEqual(expected);
   });
 
-  it.each(["", "x", "n+", "2nn", "n++1", "1.5n", "0.5", "n+1.5", "foo(n)"])(
+  it.each(["", "x", "n+", "2nn", "n++1", "1.5n", "0.5", "n+1.5", "foo(n)", "2 n", "+ 2n"])(
     "rejects invalid %s",
     (input) => {
       expect(() => parseNth(input)).toThrow();
     }
   );
+  it("names the valid but unsupported `of selector` form honestly", () => {
+    expect(() => parseNth("2n of .item")).toThrow(/not supported/);
+  });
 });
 
 describe("nthMatches — W3C spec examples", () => {

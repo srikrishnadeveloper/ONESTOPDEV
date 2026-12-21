@@ -34,6 +34,12 @@ describe("validateJson", () => {
     expect(r.valid).toBe(false);
     expect(r.errors.some(e => e.message.includes("uniqueItems"))).toBe(true);
   });
+  it("standard string formats are validated, not silently ignored", () => {
+    const bad = validateJson(SCHEMA, '{"name":"a","age":1,"email":"not-an-email"}');
+    expect(bad.valid).toBe(false);
+    expect(bad.errors.some(e => e.path === "/email" && e.message.includes("format"))).toBe(true);
+    expect(validateJson(SCHEMA, '{"name":"a","age":1,"email":"dev@example.com"}').valid).toBe(true);
+  });
   it("type errors carry instance paths", () => {
     const r = validateJson(SCHEMA, '{"name":"a","age":"three"}');
     expect(r.errors.some(e => e.path === "/age")).toBe(true);
@@ -53,6 +59,17 @@ describe("validateJson", () => {
   it("invalid schema shape rejected honestly", () => {
     const r = validateJson('{"type":"not-a-real-type"}', "{}");
     expect(r.schemaError).toBeTruthy();
+  });
+  it("draft 2020-12 schemas validate instead of being misreported invalid", () => {
+    const schema = JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", type: "string", minLength: 2 });
+    expect(validateJson(schema, '"ok"').valid).toBe(true);
+    expect(validateJson(schema, '"x"').valid).toBe(false);
+  });
+  it("unsupported dialects are named honestly", () => {
+    const schema = JSON.stringify({ $schema: "http://json-schema.org/draft-04/schema#", type: "string" });
+    const r = validateJson(schema, '"x"');
+    expect(r.schemaError).toContain("Unsupported JSON Schema dialect");
+    expect(r.schemaError).toContain("draft-07, 2019-09, and 2020-12");
   });
   it("nested object paths are precise", () => {
     const nested = JSON.stringify({

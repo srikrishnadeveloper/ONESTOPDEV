@@ -56,7 +56,11 @@ describe("jsonToYaml", () => {
     expect(json).toEqual(original);
   });
   it("JSON errors carry line/column", () => {
-    expect(() => jsonToYaml('{"a": 1,\n"bad"}')).toThrow(/line \d+/);
+    expect(() => jsonToYaml('{"a": 1,\n"bad"}')).toThrow(/line 2, column 6/);
+  });
+  it("strict JSON rejects comments and trailing commas portably", () => {
+    expect(() => jsonToYaml('{"a":1 // comment\n}')).toThrow(/line \d+, column \d+/);
+    expect(() => jsonToYaml('{"a":1,}')).toThrow(/line \d+, column \d+/);
   });
   it("rejects empty input", () => {
     expect(() => jsonToYaml("")).toThrow(/empty/);

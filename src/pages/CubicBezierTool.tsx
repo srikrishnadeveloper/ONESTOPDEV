@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import WebToolCard from "@/components/WebToolCard";
 import { webTools } from "@/data/webToolsData";
 import ToolNavigation from "@/components/ToolNavigation";
-import { parseBezier, evaluateAtProgress, sampleCurve, NAMED_EASINGS } from "@/lib/cubicBezierCore";
+import { parseBezier, evaluateAtProgress, sampleCurve, NAMED_EASINGS, formatBezier } from "@/lib/cubicBezierCore";
 
 const CubicBezierTool: React.FC = () => {
   const [input, setInput] = useState("0.25, 0.1, 0.25, 1");
@@ -127,7 +127,7 @@ const CubicBezierTool: React.FC = () => {
                     time, the animated property has covered {(100 * (y ?? 0)).toFixed(1)}% of its journey.
                   </p>
                   <code className="mt-3 block rounded bg-muted/40 px-2 py-1.5 text-xs">
-                    transition-timing-function: cubic-bezier({input.split(",").map(s => s.trim()).join(", ")});
+                    transition-timing-function: cubic-bezier({formatBezier(result.bezier)});
                   </code>
                 </div>
               </div>

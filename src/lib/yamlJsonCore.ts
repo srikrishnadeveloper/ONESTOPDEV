@@ -5,6 +5,7 @@
 // parse errors surface js-yaml's exact line/column information.
 
 import { loadAll, dump, YAMLException } from "js-yaml";
+import { parse as parseJsonc, printParseErrorCode, type ParseError } from "jsonc-parser";
 
 export interface YamlToJsonResult {
   // single-document input: the one document; multi-document: array of documents
@@ -48,20 +49,18 @@ export function yamlToJson(input: string): YamlToJsonResult {
 
 export function jsonToYaml(input: string): string {
   if (!input.trim()) throw new Error("Input is empty — nothing to convert.");
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(input);
-  } catch (e) {
-    const msg = (e as Error).message;
-    const posMatch = /position (\d+)/.exec(msg);
-    if (posMatch) {
-      const pos = parseInt(posMatch[1], 10);
-      const upto = input.slice(0, pos);
-      const line = upto.split("\n").length;
-      const col = pos - upto.lastIndexOf("\n");
-      throw new Error(`JSON parse error near line ${line}, column ${col}: ${msg}`);
-    }
-    throw new Error(`JSON parse error: ${msg}`);
+  const errors: ParseError[] = [];
+  const parsed: unknown = parseJsonc(input, errors, {
+    disallowComments: true,
+    allowTrailingComma: false,
+    allowEmptyContent: false,
+  });
+  if (errors.length > 0) {
+    const first = errors[0];
+    const upto = input.slice(0, first.offset);
+    const line = upto.split("\n").length;
+    const col = first.offset - upto.lastIndexOf("\n");
+    throw new Error(`JSON parse error near line ${line}, column ${col}: ${printParseErrorCode(first.error)}`);
   }
   return dump(parsed, { noRefs: true, lineWidth: 100 });
 }

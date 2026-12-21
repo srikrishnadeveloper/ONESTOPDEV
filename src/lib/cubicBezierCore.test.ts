@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseBezier, evaluateAtProgress, sampleCurve, NAMED_EASINGS } from "./cubicBezierCore";
+import { parseBezier, evaluateAtProgress, sampleCurve, NAMED_EASINGS, formatBezier } from "./cubicBezierCore";
 
 describe("parseBezier", () => {
   it("parses bare and wrapped forms", () => {
@@ -17,6 +17,15 @@ describe("parseBezier", () => {
     expect(() => parseBezier("")).toThrow();
     expect(() => parseBezier("ease")).toThrow();
     expect(() => parseBezier("0.1, 0.2, 0.3")).toThrow();
+    expect(() => parseBezier("., ., ., .")).toThrow();
+    expect(() => parseBezier("0x1, 0, 1, 1")).toThrow();
+    expect(() => parseBezier("cubic-bezier(0.1, 0.2, 0.3, 0.4")).toThrow();
+  });
+  it("accepts CSS exponent number syntax", () => {
+    expect(parseBezier("1e-1, 0, 1, 1").x1).toBeCloseTo(0.1);
+  });
+  it("canonical output uses CSS-required comma separators", () => {
+    expect(formatBezier(parseBezier("1e-1 0 1 1"))).toBe("0.1, 0, 1, 1");
   });
 });
 
