@@ -174,14 +174,23 @@ const JsonFormatter = () => {
     }
   };
   
+  // This effect exists to format once when autoFormat is TOGGLED, using the
+  // content present at that moment — per-keystroke formatting is already the
+  // input handler's debounced job, so depending on rawJson here would
+  // double-format on every keystroke. The ref mirror is the honest "read
+  // current without subscribing" pattern and satisfies exhaustive-deps.
+  const rawJsonRef = useRef(rawJson);
+  rawJsonRef.current = rawJson;
+
   useEffect(() => {
-    if (autoFormat && rawJson) {
-      const result = formatJson(rawJson);
+    const current = rawJsonRef.current;
+    if (autoFormat && current) {
+      const result = formatJson(current);
       setFormattedJson(result.formatted);
       setError(result.error);
       setIsJsonValid(result.error === null);
     }
-    
+
     return () => {
       if (debounceTimerRef.current) {
         clearTimeout(debounceTimerRef.current);
