@@ -42,10 +42,10 @@ const SemverTester: React.FC = () => {
         <ToolNavigation currentToolSlug="semver-range-tester" />
         <h1 className="mb-2 mt-4 text-2xl font-bold">Semver Range Tester</h1>
         <p className="mb-6 text-muted-foreground">
-          Test which versions satisfy an npm-style range (<code>^</code>, <code>~</code>, wildcards,{" "}
-          <code>&gt;=</code> chains, <code>||</code>), with correct prerelease precedence per{" "}
-          <a href="https://semver.org" className="underline" target="_blank" rel="noreferrer">semver.org</a>.
-          Hyphen ranges are not supported — write them as <code>&gt;=1.2.3 &lt;2.0.0</code>.
+          Test which versions satisfy an npm-style range (<code>^</code>, <code>~</code>, wildcards, hyphen{" "}
+          ranges, <code>&gt;=</code> chains, <code>||</code>). Backed by the same <code>semver</code> library{" "}
+          npm itself uses — including the prerelease-exclusion rule: a version like <code>1.0.0-rc.1</code>{" "}
+          only satisfies ranges that name a prerelease in the same version tuple.
         </p>
 
         <Card>

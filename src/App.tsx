@@ -32,6 +32,9 @@ const SpecificityCalculator = lazy(() => import("./pages/SpecificityCalculator")
 const NthChildTester = lazy(() => import("./pages/NthChildTester"));
 const StringEscapeTool = lazy(() => import("./pages/StringEscapeTool"));
 const SemverTester = lazy(() => import("./pages/SemverTester"));
+const Utf8Inspector = lazy(() => import("./pages/Utf8Inspector"));
+const CssClampGenerator = lazy(() => import("./pages/CssClampGenerator"));
+const ColorBlindSimulator = lazy(() => import("./pages/ColorBlindSimulator"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -144,6 +147,9 @@ const App = () => (
           <Route path="/tools/nth-child-tester" element={<NthChildTester />} />
           <Route path="/tools/string-escape-unescape" element={<StringEscapeTool />} />
           <Route path="/tools/semver-range-tester" element={<SemverTester />} />
+          <Route path="/tools/utf8-inspector" element={<Utf8Inspector />} />
+          <Route path="/tools/css-clamp-generator" element={<CssClampGenerator />} />
+          <Route path="/tools/color-blindness-simulator" element={<ColorBlindSimulator />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
