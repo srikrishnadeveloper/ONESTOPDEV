@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -47,13 +47,8 @@ const BoxShadowGenerator = () => {
     )
     .slice(0, 4);
 
-  // Generate CSS code on any state change
-  useEffect(() => {
-    generateCssCode();
-  }, [horizontalOffset, verticalOffset, blurRadius, spreadRadius, shadowColor, shadowOpacity, isInset]);
-
   // Generate the CSS code
-  const generateCssCode = () => {
+  const generateCssCode = useCallback(() => {
     // Convert hex color to rgba
     const hexToRgba = (hex: string, opacity: number) => {
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -70,7 +65,12 @@ const BoxShadowGenerator = () => {
     
     setBoxShadowValue(shadowValue); // Store the raw box-shadow value
     setCssCode(cssCodeValue);
-  };
+  }, [horizontalOffset, verticalOffset, blurRadius, spreadRadius, shadowColor, shadowOpacity, isInset]);
+
+  // Generate CSS code on any state change
+  useEffect(() => {
+    generateCssCode();
+  }, [horizontalOffset, verticalOffset, blurRadius, spreadRadius, shadowColor, shadowOpacity, isInset, generateCssCode]);
 
   // Copy CSS code to clipboard
   const copyToClipboard = () => {
