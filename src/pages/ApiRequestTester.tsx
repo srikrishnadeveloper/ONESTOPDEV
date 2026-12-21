@@ -296,17 +296,18 @@ const ApiRequestTester = () => {
   const getStatusCodeLabel = (code: number | null) => {
     if (code === null) return null;
 
-    let color = "bg-gray-500";
-    const textColor = "text-white";
+    let color = "bg-gray-700";
+    let textColor = "text-white";
 
     if (code >= 200 && code < 300) {
-      color = "bg-green-500";
+      color = "bg-green-700";
     } else if (code >= 300 && code < 400) {
-      color = "bg-blue-500";
+      color = "bg-blue-700";
     } else if (code >= 400 && code < 500) {
-      color = "bg-yellow-500";
+      color = "bg-yellow-300";
+      textColor = "text-black";
     } else if (code >= 500) {
-      color = "bg-red-500";
+      color = "bg-red-700";
     }
 
     return (
@@ -560,7 +561,7 @@ const ApiRequestTester = () => {
 
             {/* Response Display */}
             <div>
-              <Card className="h-full">
+              <Card className="h-full flex flex-col">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-xl flex items-center">
                     <Server className="mr-2 h-5 w-5 text-primary" />
@@ -570,7 +571,7 @@ const ApiRequestTester = () => {
                     View the API response details
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4 h-[calc(100%-150px)] overflow-y-auto">
+                <CardContent className="space-y-4 flex-1 min-h-0 overflow-y-auto">
                   {isLoading ? (
                     <div className="flex items-center justify-center h-64">
                       <div className="text-center">
@@ -619,7 +620,7 @@ const ApiRequestTester = () => {
                             <Copy className="h-3.5 w-3.5 mr-1" /> Copy
                           </Button>
                         </div>
-                        <div className="bg-muted p-3 rounded-md max-h-40 overflow-y-auto">
+                        <div className="bg-muted p-3 rounded-md max-h-40 overflow-y-auto" tabIndex={0} aria-label="Response headers">
                           {Object.keys(responseHeaders).length > 0 ? (
                             <div className="space-y-1 font-mono text-xs">
                               {Object.entries(responseHeaders).map(([key, value]) => (
@@ -660,11 +661,13 @@ const ApiRequestTester = () => {
                                 language="json"
                                 style={atomOneDark}
                                 customStyle={{ margin: 0, borderRadius: 0, maxHeight: "384px" }}
+                                tabIndex={0}
+                                aria-label="Response body"
                               >
                                 {formatJson(response)}
                               </SyntaxHighlighter>
                             ) : (
-                              <div className="bg-muted p-3 font-mono text-xs overflow-auto max-h-96">
+                              <div className="bg-muted p-3 font-mono text-xs overflow-auto max-h-96" tabIndex={0} aria-label="Response body">
                                 {String(response)}
                               </div>
                             )
