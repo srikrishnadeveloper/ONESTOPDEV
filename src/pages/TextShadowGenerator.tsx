@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -67,12 +67,8 @@ const TextShadowGenerator = () => {
     .slice(0, 4);
 
   // Generate CSS code on any state change
-  useEffect(() => {
-    generateCssCode();
-  }, [shadows, previewText]);
-
-  // Generate the CSS code
-  const generateCssCode = () => {
+  
+  const generateCssCode = useCallback(() => {
     // Convert hex color to rgba
     const hexToRgba = (hex: string, opacity: number) => {
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -92,7 +88,15 @@ const TextShadowGenerator = () => {
     
     setTextShadowValue(combinedTextShadow); // Store the raw text-shadow value
     setCssCode(cssCodeValue);
-  };
+  }, [shadows]);
+
+useEffect(() => {
+    generateCssCode();
+  }, [shadows, previewText, generateCssCode]);
+
+
+  // Generate the CSS code
+
 
   // Add a new shadow layer
   const addShadow = () => {

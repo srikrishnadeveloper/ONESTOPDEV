@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -43,12 +43,8 @@ const CssGradientGenerator = () => {
   const debouncedColors = useDebounce(colors, 100);
   
   // Generate CSS gradient code based on parameters
-  useEffect(() => {
-    generateCssCode();
-  }, [debouncedGradientType, debouncedDirection, debouncedColors]);
   
-  // Generate CSS gradient code
-  const generateCssCode = () => {
+  const generateCssCode = useCallback(() => {
     let code = "";
     
     if (debouncedGradientType === "linear") {
@@ -62,7 +58,15 @@ const CssGradientGenerator = () => {
     }
     
     setCssCode(code);
-  };
+  }, [debouncedGradientType, debouncedDirection, debouncedColors]);
+
+useEffect(() => {
+    generateCssCode();
+  }, [debouncedGradientType, debouncedDirection, debouncedColors, generateCssCode]);
+
+  
+  // Generate CSS gradient code
+
   
   // Handle color change
   const handleColorChange = (index: number, newColor: string) => {

@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { WebTool } from "@/data/webToolsData";
 import WebToolCard from "@/components/WebToolCard";
@@ -67,22 +67,8 @@ const ButtonGenerator = () => {
   ];
 
   // Generate button code whenever any style changes
-  useEffect(() => {
-    generateButtonCode();
-  }, [
-    buttonText,
-    fontSize,
-    backgroundColor,
-    textColor,
-    borderRadius,
-    paddingX,
-    paddingY,
-    hoverEffect,
-    buttonType
-  ]);
-
-  // Generate HTML and CSS code for the button
-  const generateButtonCode = () => {
+  
+  const generateButtonCode = useCallback(() => {
     // Generate CSS for the button based on type
     let css = `.my-button {\n`;
     css += `  display: inline-block;\n`;
@@ -132,7 +118,35 @@ const ButtonGenerator = () => {
 
     setGeneratedHTML(html);
     setGeneratedCSS(css);
-  };
+  }, [buttonText,
+    fontSize,
+    backgroundColor,
+    textColor,
+    borderRadius,
+    paddingX,
+    paddingY,
+    hoverEffect,
+    buttonType]);
+
+useEffect(() => {
+    generateButtonCode();
+  }, [
+    
+    buttonText,
+    fontSize,
+    backgroundColor,
+    textColor,
+    borderRadius,
+    paddingX,
+    paddingY,
+    hoverEffect,
+    buttonType,
+    generateButtonCode
+  ]);
+
+
+  // Generate HTML and CSS code for the button
+
 
   // Copy the generated code to clipboard
   const copyCodeToClipboard = async () => {

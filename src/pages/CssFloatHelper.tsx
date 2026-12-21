@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -27,7 +27,21 @@ const CssFloatHelper = () => {
   const elements = Array.from({ length: numberOfElements }).map((_, index) => index + 1);
   
   // Generate CSS code based on current settings
-  const generateCssCode = () => {
+
+
+  // Generate HTML code example
+  const generateHtmlCode = () => {
+    return `<div class="float-container">
+  ${elements.map(num => `<div class="float-item">Item ${num}</div>`).join('\n  ')}${clearfix && floatDirection !== "none" ? `\n  <div class="clear"></div>` : ''}
+</div>`;
+  };
+
+  // Combined code for output
+  const [cssCode, setCssCode] = useState<string>('');
+  
+  // Update CSS code whenever settings change
+  
+  const generateCssCode = useCallback(() => {
     const containerCss = `.float-container {
   width: ${containerWidth}px;
   border: 1px solid #ccc;
@@ -58,23 +72,13 @@ const CssFloatHelper = () => {
 .clear {
   clear: both;
 }` : ''}`;
-  };
+  }, [floatDirection, containerWidth, elementWidth, margin, padding, clearfix]);
 
-  // Generate HTML code example
-  const generateHtmlCode = () => {
-    return `<div class="float-container">
-  ${elements.map(num => `<div class="float-item">Item ${num}</div>`).join('\n  ')}${clearfix && floatDirection !== "none" ? `\n  <div class="clear"></div>` : ''}
-</div>`;
-  };
-
-  // Combined code for output
-  const [cssCode, setCssCode] = useState<string>('');
-  
-  // Update CSS code whenever settings change
-  useEffect(() => {
+useEffect(() => {
     const css = generateCssCode();
     setCssCode(css);
-  }, [numberOfElements, floatDirection, containerWidth, elementWidth, margin, padding, clearfix]);
+  }, [numberOfElements, floatDirection, containerWidth, elementWidth, margin, padding, clearfix, generateCssCode]);
+
 
   // Handle copy to clipboard
   const copyToClipboard = () => {

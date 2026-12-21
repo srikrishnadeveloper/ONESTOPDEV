@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import MainLayout from "@/layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
@@ -71,37 +71,8 @@ const CssPositioningTool = () => {
   }, [positionType]);
   
   // Update CSS based on current settings
-  useEffect(() => {
-    generateCSS();
-  }, [
-    positionType,
-    parentPositionType,
-    overflow,
-    topValue,
-    rightValue,
-    bottomValue,
-    leftValue,
-    zIndexValue,
-    position
-  ]);
   
-  // Handle drag events
-  const handleDrag = (_e: DraggableEvent, data: DraggableData) => {
-    setIsDragging(true);
-    setPosition({ x: data.x, y: data.y });
-    
-    // Update top and left values to match the drag position
-    setTopValue(data.y);
-    setLeftValue(data.x);
-  };
-  
-  const handleDragStop = () => {
-    setIsDragging(false);
-    generateCSS();
-  };
-  
-  // Generate CSS code based on current settings
-  const generateCSS = () => {
+  const generateCSS = useCallback(() => {
     const parentCSS = `.parent-container {
   position: ${parentPositionType};
   overflow: ${overflow ? "hidden" : "visible"};
@@ -131,7 +102,49 @@ const CssPositioningTool = () => {
 }`;
 
     setCssCode(`${parentCSS}\n\n${childCSS}`);
+  }, [positionType,
+    parentPositionType,
+    overflow,
+    topValue,
+    rightValue,
+    bottomValue,
+    leftValue,
+    zIndexValue]);
+
+useEffect(() => {
+    generateCSS();
+  }, [
+    
+    positionType,
+    parentPositionType,
+    overflow,
+    topValue,
+    rightValue,
+    bottomValue,
+    leftValue,
+    zIndexValue,
+    position,
+    generateCSS
+  ]);
+
+  
+  // Handle drag events
+  const handleDrag = (_e: DraggableEvent, data: DraggableData) => {
+    setIsDragging(true);
+    setPosition({ x: data.x, y: data.y });
+    
+    // Update top and left values to match the drag position
+    setTopValue(data.y);
+    setLeftValue(data.x);
   };
+  
+  const handleDragStop = () => {
+    setIsDragging(false);
+    generateCSS();
+  };
+  
+  // Generate CSS code based on current settings
+
   
   // Copy CSS code to clipboard
   const copyToClipboard = () => {
