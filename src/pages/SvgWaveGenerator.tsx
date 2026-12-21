@@ -277,6 +277,7 @@ const SvgWaveGenerator = () => {
                       style={{ backgroundColor: primaryColor }}
                     />
                     <Input
+                      aria-label="Primary Color"
                       id="primary-color"
                       type="text"
                       value={primaryColor}
@@ -284,6 +285,7 @@ const SvgWaveGenerator = () => {
                       className="flex-1"
                     />
                     <Input
+                      aria-label="Primary Color"
                       type="color"
                       value={primaryColor}
                       onChange={(e) => setPrimaryColor(e.target.value)}
@@ -300,6 +302,7 @@ const SvgWaveGenerator = () => {
                       style={{ backgroundColor: secondaryColor }}
                     />
                     <Input
+                      aria-label="Secondary Color"
                       id="secondary-color"
                       type="text"
                       value={secondaryColor}
@@ -307,6 +310,7 @@ const SvgWaveGenerator = () => {
                       className="flex-1"
                     />
                     <Input
+                      aria-label="Secondary Color"
                       type="color"
                       value={secondaryColor}
                       onChange={(e) => setSecondaryColor(e.target.value)}
@@ -321,7 +325,7 @@ const SvgWaveGenerator = () => {
                     value={waveDirection}
                     onValueChange={setWaveDirection}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Wave Direction">
                       <SelectValue placeholder="Select direction" />
                     </SelectTrigger>
                     <SelectContent>
@@ -350,7 +354,7 @@ const SvgWaveGenerator = () => {
             <Card className="flex-1">
               <CardContent className="p-6 flex flex-col items-center justify-center h-full">
                 <div className="text-center mb-4">
-                  <h3 className="font-semibold text-lg">Preview</h3>
+                  <h2 className="font-semibold text-lg">Preview</h2>
                   <p className="text-sm text-muted-foreground">Live preview of your wave</p>
                 </div>
                 
@@ -410,11 +414,11 @@ const SvgWaveGenerator = () => {
             <Card className="flex-1">
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <h3 className="font-semibold text-lg">SVG Code</h3>
+                  <h2 className="font-semibold text-lg">SVG Code</h2>
                   <p className="text-sm text-muted-foreground">Generated SVG markup</p>
                 </div>
                 
-                <div className="w-full h-[400px] bg-muted/50 rounded-lg p-4 overflow-auto">
+                <div className="w-full h-[400px] bg-muted/50 rounded-lg p-4 overflow-auto" tabIndex={0}>
                   <pre className="text-xs font-mono whitespace-pre-wrap">
                     {svgCode}
                   </pre>

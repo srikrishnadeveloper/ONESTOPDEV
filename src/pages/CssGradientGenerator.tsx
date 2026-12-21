@@ -266,7 +266,7 @@ useEffect(() => {
                       value={direction}
                       onValueChange={setDirection}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Direction">
                         <SelectValue placeholder="Select direction" />
                       </SelectTrigger>
                       <SelectContent>
@@ -317,6 +317,7 @@ useEffect(() => {
                           style={{ backgroundColor: colorStop.color }}
                         />
                         <Input
+                          aria-label="Color"
                           id={`color-${index}`}
                           type="text"
                           value={colorStop.color}
@@ -324,6 +325,7 @@ useEffect(() => {
                           className="flex-1"
                         />
                         <Input
+                          aria-label="Color"
                           type="color"
                           value={colorStop.color}
                           onChange={(e) => handleColorChange(index, e.target.value)}
@@ -391,7 +393,7 @@ useEffect(() => {
             <Card className="flex-1">
               <CardContent className="p-6 flex flex-col items-center justify-center h-full">
                 <div className="text-center mb-4">
-                  <h3 className="font-semibold text-lg">Preview</h3>
+                  <h2 className="font-semibold text-lg">Preview</h2>
                   <p className="text-sm text-muted-foreground">Live preview of your gradient</p>
                 </div>
                 
@@ -434,7 +436,7 @@ useEffect(() => {
             <Card className="flex-1">
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <h3 className="font-semibold text-lg">CSS Code</h3>
+                  <h2 className="font-semibold text-lg">CSS Code</h2>
                   <p className="text-sm text-muted-foreground">Generated CSS for your gradient</p>
                 </div>
                 
@@ -444,7 +446,7 @@ useEffect(() => {
                 
                 <div className="space-y-4">
                   <div>
-                    <h4 className="font-medium text-sm mb-2">CSS Usage Example:</h4>
+                    <h3 className="font-medium text-sm mb-2">CSS Usage Example:</h3>
                     <div className="w-full bg-muted/50 rounded-lg p-4 overflow-auto font-mono text-sm">
                       <pre className="whitespace-pre-wrap">{`.element {
   ${cssCode}

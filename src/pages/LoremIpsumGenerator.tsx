@@ -219,7 +219,7 @@ const LoremIpsumGenerator = () => {
                     value={generateType} 
                     onValueChange={(value) => setGenerateType(value as GenerateType)}
                   >
-                    <SelectTrigger id="generate-type">
+                    <SelectTrigger aria-label="Output Type" id="generate-type">
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>

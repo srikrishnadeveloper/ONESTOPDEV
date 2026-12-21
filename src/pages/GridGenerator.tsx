@@ -502,7 +502,7 @@ const GridGenerator = () => {
                               value={item.colStart.toString()}
                               onValueChange={(value) => updateGridItem(item.id, "colStart", parseInt(value))}
                             >
-                              <SelectTrigger id={`col-start-${item.id}`}>
+                              <SelectTrigger aria-label="Column Start" id={`col-start-${item.id}`}>
                                 <SelectValue>{item.colStart}</SelectValue>
                               </SelectTrigger>
                               <SelectContent>
@@ -521,7 +521,7 @@ const GridGenerator = () => {
                               value={item.colEnd.toString()}
                               onValueChange={(value) => updateGridItem(item.id, "colEnd", parseInt(value))}
                             >
-                              <SelectTrigger id={`col-end-${item.id}`}>
+                              <SelectTrigger aria-label="Column End" id={`col-end-${item.id}`}>
                                 <SelectValue>{item.colEnd}</SelectValue>
                               </SelectTrigger>
                               <SelectContent>
@@ -540,7 +540,7 @@ const GridGenerator = () => {
                               value={item.rowStart.toString()}
                               onValueChange={(value) => updateGridItem(item.id, "rowStart", parseInt(value))}
                             >
-                              <SelectTrigger id={`row-start-${item.id}`}>
+                              <SelectTrigger aria-label="Row Start" id={`row-start-${item.id}`}>
                                 <SelectValue>{item.rowStart}</SelectValue>
                               </SelectTrigger>
                               <SelectContent>
@@ -559,7 +559,7 @@ const GridGenerator = () => {
                               value={item.rowEnd.toString()}
                               onValueChange={(value) => updateGridItem(item.id, "rowEnd", parseInt(value))}
                             >
-                              <SelectTrigger id={`row-end-${item.id}`}>
+                              <SelectTrigger aria-label="Row End" id={`row-end-${item.id}`}>
                                 <SelectValue>{item.rowEnd}</SelectValue>
                               </SelectTrigger>
                               <SelectContent>

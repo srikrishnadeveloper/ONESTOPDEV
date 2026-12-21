@@ -510,6 +510,7 @@ const HttpStatusCodes = () => {
           </div>
 
           {/* Status Code Cards */}
+          <h2 className="sr-only">HTTP status code reference</h2>
           {filteredCodes.length > 0 ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredCodes.map(code => <Card key={code.code} className="border-border bg-card hover:shadow-md transition-shadow duration-300">
                   <CardContent className="p-6">

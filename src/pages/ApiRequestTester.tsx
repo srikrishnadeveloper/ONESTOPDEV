@@ -362,7 +362,7 @@ const ApiRequestTester = () => {
                     <div>
                       <Label htmlFor="method">Method</Label>
                       <Select value={method} onValueChange={setMethod}>
-                        <SelectTrigger id="method" className="font-mono">
+                        <SelectTrigger aria-label="Method" id="method" className="font-mono">
                           <SelectValue placeholder="GET" />
                         </SelectTrigger>
                         <SelectContent>

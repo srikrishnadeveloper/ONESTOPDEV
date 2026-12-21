@@ -438,7 +438,7 @@ const MetaTagGenerator = () => {
                           value={twitterCard}
                           onValueChange={setTwitterCard}
                         >
-                          <SelectTrigger id="twitter-card">
+                          <SelectTrigger aria-label="Twitter Card Type" id="twitter-card">
                             <SelectValue placeholder="Select card type" />
                           </SelectTrigger>
                           <SelectContent>

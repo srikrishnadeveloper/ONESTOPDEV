@@ -211,6 +211,7 @@ useEffect(() => {
                       size="icon" 
                       className="h-8 w-8 text-destructive" 
                       onClick={() => removeShadow(shadow.id)}
+                      aria-label="Remove shadow"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -277,13 +278,14 @@ useEffect(() => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <input
+                      <input aria-label="Color"
                         type="color"
                         value={shadow.shadowColor}
                         onChange={(e) => updateShadowProperty(shadow.id, "shadowColor", e.target.value)}
                         className="w-10 h-10 p-0 border-0 rounded-md cursor-pointer"
                       />
                       <Input 
+                        aria-label="Color hex value"
                         type="text" 
                         value={shadow.shadowColor}
                         onChange={(e) => updateShadowProperty(shadow.id, "shadowColor", e.target.value)}

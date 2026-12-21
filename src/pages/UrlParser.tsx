@@ -72,7 +72,7 @@ const UrlParser: React.FC = () => {
                     <h2 className="mb-2 mt-6 text-sm font-medium">
                       Query parameters
                       {result.duplicateKeys.length > 0 && (
-                        <span role="status" className="ml-2 text-amber-600 dark:text-amber-400">
+                        <span role="status" className="ml-2 text-amber-700 dark:text-amber-400">
                           — duplicate keys: {result.duplicateKeys.join(", ")}
                         </span>
                       )}

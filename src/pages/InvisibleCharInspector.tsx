@@ -61,7 +61,7 @@ const InvisibleCharInspector: React.FC = () => {
                   clean — no invisible characters found
                 </p>
               ) : (
-                <p role="status" className="text-amber-600 dark:text-amber-400">
+                <p role="status" className="text-amber-700 dark:text-amber-400">
                   {hits.reduce((n, h) => n + h.count, 0)} invisible character{hits.reduce((n, h) => n + h.count, 0) !== 1 ? "s" : ""} found
                 </p>
               )}

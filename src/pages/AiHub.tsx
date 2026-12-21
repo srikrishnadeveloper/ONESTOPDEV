@@ -281,7 +281,7 @@ const AiHub = () => {
                   value={selectedPricing}
                   onValueChange={(value) => setSelectedPricing(value as PricingModel)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Pricing" className="w-full">
                     <CircleDollarSign className="h-4 w-4 mr-2" />
                     <SelectValue placeholder="All Pricing" />
                   </SelectTrigger>
@@ -300,7 +300,7 @@ const AiHub = () => {
                   value={sortBy}
                   onValueChange={(value) => setSortBy(value as SortOption)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Sort By" className="w-full">
                     <SelectValue placeholder="Sort by" />
                   </SelectTrigger>
                   <SelectContent>

@@ -213,7 +213,7 @@ useEffect(() => {
                       value={positionType} 
                       onValueChange={setPositionType}
                     >
-                      <SelectTrigger id="position-type">
+                      <SelectTrigger aria-label="Position Type" id="position-type">
                         <SelectValue placeholder="Select position type" />
                       </SelectTrigger>
                       <SelectContent>
@@ -311,7 +311,7 @@ useEffect(() => {
                         value={parentPositionType} 
                         onValueChange={setParentPositionType}
                       >
-                        <SelectTrigger id="parent-position-type">
+                        <SelectTrigger aria-label="Parent Position" id="parent-position-type">
                           <SelectValue placeholder="Select parent position" />
                         </SelectTrigger>
                         <SelectContent>
@@ -456,7 +456,7 @@ useEffect(() => {
                   </Button>
                 </div>
                 
-                <div className="bg-muted rounded-md p-4 overflow-auto max-h-[300px]">
+                <div className="bg-muted rounded-md p-4 overflow-auto max-h-[300px]" tabIndex={0}>
                   <pre ref={codeRef} className="text-sm font-mono">
                     {cssCode}
                   </pre>

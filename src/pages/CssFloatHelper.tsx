@@ -148,7 +148,7 @@ useEffect(() => {
                 <div className="space-y-2">
                   <Label htmlFor="float-direction" id="float-direction-label">Float Direction</Label>
                   <Select value={floatDirection} onValueChange={setFloatDirection}>
-                    <SelectTrigger id="float-direction">
+                    <SelectTrigger aria-label="Float Direction" id="float-direction">
                       <SelectValue placeholder="Select float direction" />
                     </SelectTrigger>
                     <SelectContent>

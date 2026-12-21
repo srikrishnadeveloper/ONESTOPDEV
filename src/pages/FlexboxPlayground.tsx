@@ -135,7 +135,7 @@ const FlexboxPlayground = () => {
                     value={flexDirection} 
                     onValueChange={setFlexDirection}
                   >
-                    <SelectTrigger id="flex-direction">
+                    <SelectTrigger aria-label="flex-direction" id="flex-direction">
                       <SelectValue placeholder="Select flex-direction" />
                     </SelectTrigger>
                     <SelectContent>
@@ -154,7 +154,7 @@ const FlexboxPlayground = () => {
                     value={justifyContent} 
                     onValueChange={setJustifyContent}
                   >
-                    <SelectTrigger id="justify-content">
+                    <SelectTrigger aria-label="justify-content" id="justify-content">
                       <SelectValue placeholder="Select justify-content" />
                     </SelectTrigger>
                     <SelectContent>
@@ -175,7 +175,7 @@ const FlexboxPlayground = () => {
                     value={alignItems} 
                     onValueChange={setAlignItems}
                   >
-                    <SelectTrigger id="align-items">
+                    <SelectTrigger aria-label="align-items" id="align-items">
                       <SelectValue placeholder="Select align-items" />
                     </SelectTrigger>
                     <SelectContent>
@@ -195,7 +195,7 @@ const FlexboxPlayground = () => {
                     value={flexWrap} 
                     onValueChange={setFlexWrap}
                   >
-                    <SelectTrigger id="flex-wrap">
+                    <SelectTrigger aria-label="flex-wrap" id="flex-wrap">
                       <SelectValue placeholder="Select flex-wrap" />
                     </SelectTrigger>
                     <SelectContent>
@@ -213,7 +213,7 @@ const FlexboxPlayground = () => {
                     value={gap} 
                     onValueChange={setGap}
                   >
-                    <SelectTrigger id="gap">
+                    <SelectTrigger aria-label="gap" id="gap">
                       <SelectValue placeholder="Select gap" />
                     </SelectTrigger>
                     <SelectContent>

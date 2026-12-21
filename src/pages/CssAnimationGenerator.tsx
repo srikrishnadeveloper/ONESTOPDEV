@@ -362,7 +362,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                       value={animationType} 
                       onValueChange={setAnimationType}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Animation Type">
                         <SelectValue placeholder="Select animation type" />
                       </SelectTrigger>
                       <SelectContent>
@@ -412,7 +412,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                       value={timingFunction} 
                       onValueChange={setTimingFunction}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Timing Function">
                         <SelectValue placeholder="Select timing function" />
                       </SelectTrigger>
                       <SelectContent>
@@ -432,7 +432,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                       value={iterationCount} 
                       onValueChange={setIterationCount}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Iteration Count">
                         <SelectValue placeholder="Select iteration count" />
                       </SelectTrigger>
                       <SelectContent>
@@ -452,7 +452,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                       value={direction} 
                       onValueChange={setDirection}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Direction">
                         <SelectValue placeholder="Select direction" />
                       </SelectTrigger>
                       <SelectContent>
@@ -472,7 +472,7 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                       value={fillMode} 
                       onValueChange={setFillMode}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Fill Mode">
                         <SelectValue placeholder="Select fill mode" />
                       </SelectTrigger>
                       <SelectContent>
@@ -503,10 +503,10 @@ ${keyframesDefinitions[animationType as keyof typeof keyframesDefinitions]}`;
                   {/* Generated CSS */}
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-medium flex items-center gap-2">
+                      <h2 className="text-lg font-medium flex items-center gap-2">
                         <Code size={18} className="text-primary" />
                         Generated CSS
-                      </h3>
+                      </h2>
                       <Button 
                         onClick={handleCopy} 
                         size="sm" 

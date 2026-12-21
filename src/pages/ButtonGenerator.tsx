@@ -245,6 +245,7 @@ useEffect(() => {
                     style={{ backgroundColor }}
                   />
                   <Input
+                    aria-label="Background Color"
                     id="backgroundColor"
                     type="color"
                     value={backgroundColor}
@@ -262,6 +263,7 @@ useEffect(() => {
                     style={{ backgroundColor: textColor }}
                   />
                   <Input
+                    aria-label="Text Color"
                     id="textColor"
                     type="color"
                     value={textColor}

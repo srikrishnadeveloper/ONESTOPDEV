@@ -153,7 +153,7 @@ const UuidGenerator = () => {
                         value={numToGenerate} 
                         onValueChange={setNumToGenerate}
                       >
-                        <SelectTrigger id="count-select" className="w-full">
+                        <SelectTrigger id="count-select" aria-label="Number of UUIDs to generate" className="w-full">
                           <SelectValue placeholder="Select count" />
                         </SelectTrigger>
                         <SelectContent>
