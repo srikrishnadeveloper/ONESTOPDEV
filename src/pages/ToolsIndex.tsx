@@ -115,6 +115,7 @@ const ToolsIndex = () => {
           })}
         </div>
 
+        <h2 className="sr-only">Tool catalog</h2>
         {filteredTools.length > 0 ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredTools.map((tool) => {
