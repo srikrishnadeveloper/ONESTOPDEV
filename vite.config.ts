@@ -22,9 +22,24 @@ export default defineConfig({
     react(),
     {
       name: 'build-identity-meta',
+      apply: 'build',
       transformIndexHtml() {
         return [
           { tag: 'meta', attrs: { name: 'build-commit', content: commit }, injectTo: 'head' },
+          // Static hosts (appwrite) can't set response headers, so the CSP travels
+          // inside the HTML. script-src 'self' is the real XSS defense: injected
+          // inline/event-handler scripts cannot execute. Verified against the
+          // production bundle: zero inline scripts, zero inline handlers.
+          // frame-ancestors is ignored in meta delivery — clickjacking protection
+          // still needs platform header support.
+          {
+            tag: 'meta',
+            attrs: {
+              'http-equiv': 'Content-Security-Policy',
+              content: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'",
+            },
+            injectTo: 'head',
+          },
         ];
       },
     },
