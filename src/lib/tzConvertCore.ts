@@ -62,12 +62,24 @@ export function convertTimezone(
 }
 
 /** The wall-clock interpretation can be impossible (spring-forward gap) or
- *  ambiguous (fall-back overlap). luxon resolves these by shifting forward /
- *  picking the first occurrence — flag both honestly. */
+ *  ambiguous (fall-back overlap — the wall time happens twice, once per
+ *  offset). luxon resolves gaps by shifting forward and picks one occurrence
+ *  for overlaps — flag both honestly rather than presenting a false precision. */
 export function interpretQuality(date: string, time: string, zone: string): string | null {
   if (!validZone(zone) || !date || !time) return null;
   const dt = DateTime.fromISO(`${date}T${time}`, { zone });
   if (!dt.isValid) return null;
-  const roundtrip = dt.toFormat("yyyy-MM-dd'T'HH:mm");
-  return roundtrip === `${date}T${time}` ? null : "This local time falls in a DST transition and was adjusted.";
+  const wall = `${date}T${time}`;
+  if (dt.toFormat("yyyy-MM-dd'T'HH:mm") !== wall) {
+    return "This local time never happens in that zone (DST spring-forward gap) — it was adjusted forward.";
+  }
+  // Ambiguity probe: if the instant one hour before/after renders the SAME
+  // wall time with a DIFFERENT offset, the wall time occurs twice (fall-back).
+  for (const h of [-1, 1]) {
+    const shifted = dt.plus({ hours: h });
+    if (shifted.toFormat("yyyy-MM-dd'T'HH:mm") === wall && shifted.offset !== dt.offset) {
+      return "This local time happens twice in that zone (DST fall-back overlap) — the conversion shows one occurrence; the other is one hour apart.";
+    }
+  }
+  return null;
 }

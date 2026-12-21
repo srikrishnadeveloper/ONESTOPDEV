@@ -41,3 +41,16 @@ describe("convertTimezone — oracle pins from luxon", () => {
     expect(r.targets[0].error).toBeTruthy();
   });
 });
+
+describe("DST overlap honesty", () => {
+  it("fall-back ambiguous wall times are flagged (01:30 happens twice in NY)", () => {
+    expect(interpretQuality("2026-11-01", "01:30", "America/New_York")).toContain("twice");
+  });
+  it("non-transition times are not flagged", () => {
+    expect(interpretQuality("2026-11-01", "10:30", "America/New_York")).toBeNull();
+    expect(interpretQuality("2026-06-15", "01:30", "America/New_York")).toBeNull();
+  });
+  it("spring-forward gap times are flagged as impossible", () => {
+    expect(interpretQuality("2026-03-08", "02:30", "America/New_York")).toContain("never happens");
+  });
+});
