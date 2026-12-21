@@ -41,6 +41,9 @@ const HtmlMarkdownConverter = lazy(() => import("./pages/HtmlMarkdownConverter")
 const ConventionalCommitValidator = lazy(() => import("./pages/ConventionalCommitValidator"));
 const JsonSchemaValidator = lazy(() => import("./pages/JsonSchemaValidator"));
 const FileChecksumVerifier = lazy(() => import("./pages/FileChecksumVerifier"));
+const SqlFormatter = lazy(() => import("./pages/SqlFormatter"));
+const UnicodeNormalizationInspector = lazy(() => import("./pages/UnicodeNormalizationInspector"));
+const JsonPathTester = lazy(() => import("./pages/JsonPathTester"));
 const ColorConverter = lazy(() => import("./pages/ColorConverter"));
 const JsonCsvConverter = lazy(() => import("./pages/JsonCsvConverter"));
 const ContrastChecker = lazy(() => import("./pages/ContrastChecker"));
@@ -162,6 +165,9 @@ const App = () => (
           <Route path="/tools/conventional-commit-validator" element={<ConventionalCommitValidator />} />
           <Route path="/tools/json-schema-validator" element={<JsonSchemaValidator />} />
           <Route path="/tools/file-checksum-verifier" element={<FileChecksumVerifier />} />
+          <Route path="/tools/sql-formatter" element={<SqlFormatter />} />
+          <Route path="/tools/unicode-normalization-inspector" element={<UnicodeNormalizationInspector />} />
+          <Route path="/tools/jsonpath-tester" element={<JsonPathTester />} />
               <Route path="/tools/color-converter" element={<ColorConverter />} />
               <Route path="/tools/json-csv-converter" element={<JsonCsvConverter />} />
               <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
