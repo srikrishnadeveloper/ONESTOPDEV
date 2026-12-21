@@ -1,8 +1,8 @@
 import {
   AlignLeft, Bitcoin, Bot, Box, Braces, Binary, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileDiff, FileText, Film, FilterX,
-  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
-  Layers, Layout, Link, Lock, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
+  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, KeySquare, Languages,
+  Layers, Layout, Link, Lock, Mail, Map, MapPin, MessageCircle, MessageSquare, Monitor, Move, Music,
   Link2, Newspaper, Palette, Ruler, ScanSearch, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } from "lucide-react";
@@ -12,8 +12,8 @@ import {
 export const lucideIconMap = {
   AlignLeft, Bitcoin, Bot, Box, Braces, Binary, Brain, Brush, Building, Clock, Cloud, CloudSun,
   Code, Code2, Cpu, CreditCard, Database, File, FileCode, FileDiff, FileText, Film, FilterX,
-  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, Languages,
-  Layers, Layout, Link, Lock, Mail, Map, MapPin, MessageCircle, MessageSquare, Move, Music,
+  GitPullRequest, Github, Globe, GraduationCap, Grid, Image, ImageIcon, Key, KeyRound, KeySquare, Languages,
+  Layers, Layout, Link, Lock, Mail, Map, MapPin, MessageCircle, MessageSquare, Monitor, Move, Music,
   Link2, Newspaper, Palette, Ruler, ScanSearch, Search, Server, Shield, Square, SquareCode, Terminal, TimerReset, Type,
   Waves, Zap,
 } as const;

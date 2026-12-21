@@ -36,6 +36,7 @@
   <url><loc>https://onestopdev-hub.vercel.app/tools/flexbox-playground</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/grid-generator</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/hash-generator</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onestopdev-hub.vercel.app/tools/hmac-generator</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/html-entity-encoder</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/html-markdown-converter</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/html-to-jsx</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -76,11 +77,13 @@
   <url><loc>https://onestopdev-hub.vercel.app/tools/text-diff</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/text-shadow-generator</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/text-statistics</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onestopdev-hub.vercel.app/tools/timezone-converter</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/toml-json-converter</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/unicode-normalization-inspector</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/unix-timestamp-converter</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/url-encoder-decoder</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/url-parser</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onestopdev-hub.vercel.app/tools/user-agent-parser</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/utf8-inspector</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/uuid-generator</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://onestopdev-hub.vercel.app/tools/xml-formatter</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
