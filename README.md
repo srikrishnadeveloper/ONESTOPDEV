@@ -94,7 +94,7 @@ src/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/onestopdevsk.git
+   git clone https://github.com/srikrishnadeveloper/ONESTOPDEV.git
    cd onestopdevsk
    ```
 
@@ -145,7 +145,7 @@ src/
      supabase secrets set GEMINI_API_KEY=your_gemini_api_key
      supabase functions deploy gemini-chat
      ```
-   - Optional: set `ALLOWED_ORIGINS` to a comma-separated list of deployed frontend origins if they differ from `https://onestopdev-hub.vercel.app`
+   - Optional: set `ALLOWED_ORIGINS` to a comma-separated list of deployed frontend origins if they differ from `https://onestopdev.appwrite.network`
 
 5. **Start the development server**
    ```bash
@@ -239,11 +239,11 @@ If you have any questions or need help, please:
 
 ## 🔗 Links
 
-- [Live Demo](https://onestopdev-hub.vercel.app)
-- [Documentation](https://onestopdev-hub.vercel.app/documentation)
-- [API Hub](https://onestopdev-hub.vercel.app/api-hub)
-- [AI Tools](https://onestopdev-hub.vercel.app/ai-hub)
-- [Developer Perks](https://onestopdev-hub.vercel.app/dev-perks)
+- [Live Demo](https://onestopdev.appwrite.network)
+- [Documentation](https://onestopdev.appwrite.network/documentation)
+- [API Hub](https://onestopdev.appwrite.network/api-hub)
+- [AI Tools](https://onestopdev.appwrite.network/ai-hub)
+- [Developer Perks](https://onestopdev.appwrite.network/dev-perks)
 
 ---
 
