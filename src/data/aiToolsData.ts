@@ -243,23 +243,11 @@ export const aiToolsData: AiTool[] = [
     popularity: 77,
     releaseDate: "2017-09-01"
   },
-  {
-    id: "playht",
-    name: "Play.ht",
-    description: "AI voice generator with 900+ voices in 142 languages",
-    category: "Audio & Music",
-    features: [
-      "Natural-sounding voices",
-      "Voice cloning capabilities",
-      "Multilingual support",
-      "Text-to-speech API"
-    ],
-    pricingModel: "Freemium",
-    link: "https://play.ht",
-    popularity: 81,
-    releaseDate: "2020-05-12"
-  },
-  
+  // Play.ht removed 2026-12-24: the service is dead — play.ht and play.ai
+  // have no DNS records at either Google or Cloudflare resolvers (Meta
+  // acquired PlayAI in 2025 and the product was wound down). A curated
+  // directory must not recommend a service visitors cannot reach.
+
   // Video Generation
   {
     id: "runway-gen2",
