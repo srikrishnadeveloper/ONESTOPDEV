@@ -88,14 +88,15 @@ src/
 
 - Node.js (v18 or higher)
 - npm, yarn, pnpm, or bun
-- Supabase account (for authentication and database)
+
+No accounts or API keys are needed to run the tools — they are entirely client-side. A Supabase project is only required if you want the optional sign-in/sync features (see step 3).
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
    git clone https://github.com/srikrishnadeveloper/ONESTOPDEV.git
-   cd onestopdevsk
+   cd ONESTOPDEV
    ```
 
 2. **Install dependencies**
@@ -109,7 +110,7 @@ src/
    bun install
    ```
 
-3. **Environment Setup**
+3. **Environment Setup** *(optional — only for sign-in/sync features)*
    
    Copy the environment template and configure your API keys:
    ```bash
