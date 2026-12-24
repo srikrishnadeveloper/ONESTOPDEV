@@ -1,0 +1,17 @@
+# One Stop Dev
+
+> One Stop Dev is a free developer-tools hub by Srikrishna S. It combines 80+ client-side web utilities (converters, generators, formatters, validators — all running in the browser with no signup) with curated directories of AI tools, developer APIs, and student/developer perks.
+
+## Main sections
+
+- [Tools](https://onestopdev-hub.vercel.app/tools): 80+ free browser-based utilities — encoders/decoders, CSS generators, cron explainers, contrast checkers, formatters, validators. Everything runs client-side; nothing is uploaded.
+- [AI Hub](https://onestopdev-hub.vercel.app/ai-hub): curated directory of AI tools for developers, with pricing and category metadata.
+- [API Hub](https://onestopdev-hub.vercel.app/developer-apis): curated directory of free and freemium public APIs for developers.
+- [Dev Perks](https://onestopdev-hub.vercel.app/dev-perks): student and developer discounts, credits, and free tiers.
+- [Documentation](https://onestopdev-hub.vercel.app/documentation): usage notes for the tool collection.
+
+## Notes for agents
+
+- All tool pages are static, require no authentication, and work without JavaScript frameworks beyond the site's own bundle.
+- Login/profile/API-vault pages are user-private and intentionally excluded from indexing.
+- Canonical host: https://onestopdev-hub.vercel.app
